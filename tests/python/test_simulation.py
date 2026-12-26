@@ -147,3 +147,20 @@ def test_angle_sensor_alone_cannot_build_an_observer():
 def test_invalid_settings_are_rejected(kwargs):
     with pytest.raises(ValueError):
         simulate(G["PP"], **kwargs)
+
+
+def test_committed_parity_reference_matches_the_current_engine():
+    import json
+
+    from cartpendulum import parity
+    from cartpendulum.config import ROOT
+
+    stored = json.loads((ROOT / "site/data/parity.json").read_text(encoding="utf-8"))
+    fresh = parity.reference()
+    assert [c["id"] for c in stored["cases"]] == [c["id"] for c in fresh["cases"]]
+    for old, new in zip(stored["cases"], fresh["cases"]):
+        assert old["rows"] == new["rows"] and old["metrics"]["status"] == new["metrics"]["status"], old["id"]
+        assert np.array(old["samples"]) == pytest.approx(np.array(new["samples"]), rel=1e-6, abs=1e-6), old["id"]
+    for name, spec in fresh["design"]["controllers"].items():
+        if spec["kind"] == "state":
+            assert stored["design"]["controllers"][name]["K"] == pytest.approx(spec["K"], rel=1e-8), name
