@@ -1,0 +1,22 @@
+<!--
+title: Transfer functions and zeros
+question: Why does the cart first move the wrong way?
+lab: linear
+-->
+<h2>Predict</h2>
+<p>A constant force to the right is applied to the upright system. Where is the cart after half a second, and after one and a half?</p>
+<h2>The idea</h2>
+<p>A transfer function describes one input and one output. Its <strong>poles</strong> are how the system moves by itself. Its <strong>zeros</strong> are properties of that particular pair: input signals that the output does not show.</p>
+<figure><img class="only-dark" src="../assets/figures/fig06-dark.svg" alt="Pole-zero plots for cart position and pole angle"><img class="only-light" src="../assets/figures/fig06-light.svg" alt="Pole-zero plots for cart position and pole angle"><figcaption>The position output keeps four poles and has two real zeros; the angle output loses the pole at the origin.</figcaption></figure>
+<h2>The mathematics</h2>
+$$\frac{P(s)}{F(s)}=\frac{J_ts^2+\gamma s-hg}{D(s)},\qquad\frac{\Theta(s)}{F(s)}=\frac{h\,s^2}{D(s)}$$
+$$D(s)=(M_ts^2+cs)(J_ts^2+\gamma s-hg)-h^2s^4$$
+<p>$D$ has a factor $s$. In $\Theta/F$ it cancels against one of the $s^2$, leaving $hs$ over a cubic: the angle output cannot show the cart-position mode. In $P/F$ there is a zero at $+{{zero}}$, in the right half-plane, and a mirror-image one on the left.</p>
+<h2>Experiment</h2>
+<p>Switch between outputs, then look at the step response and at what the original matrix would have predicted.</p>
+<div id="xp-structure" data-experiment="structure"></div>
+<h2>What it shows, and what it does not</h2>
+<p>A right-half-plane zero means the output first moves away from where it ends up going, and it limits how fast any stabilising loop can move that output. These transfer functions describe an unstable linear model, so a long step response has no physical meaning.</p>
+<h2>Exercise</h2>
+<p>Why can a controller not cancel the right-half-plane zero with a matching pole?</p>
+<details><summary>Show answer</summary><p>The controller would need an unstable pole that the output no longer shows. The signal between controller and plant would grow without limit while the measured position looked fine.</p></details>

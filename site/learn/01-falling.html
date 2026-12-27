@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance a falling system · Balance Control Lab</title>
+<meta name="description" content="Why is standing a pole up so different from letting it hang?">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script src="../assets/js/theme.js"></script>
+<script type="module" src="../assets/js/page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">Balance Control Lab</a>
+<nav aria-label="Sections"><a href="../learn/index.html" aria-current="page">Learn</a><a href="../labs/index.html">Labs</a><a href="../gallery/index.html">Gallery</a><a href="../research/index.html">Research</a><a href="../reference/index.html">Reference</a><a href="../method/index.html">Method</a><button type="button" id="theme" hidden>Theme</button></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<noscript><p class="note">The experiments need JavaScript. The text, figures and data files work without it.</p></noscript>
+<p class="crumbs"><a href="index.html">Learn</a> / Lesson 1 of 14</p>
+<article class="prose">
+<h1>Balance a falling system</h1>
+<p class="lede">Why is standing a pole up so different from letting it hang?</p>
+<h2>Predict</h2>
+<p>The pole leans to the left. To catch it, which way should you first push the cart?</p>
+<h2>The idea</h2>
+<p>A hanging pendulum returns by itself: gravity pulls it back to the lowest point. Upright is also a point of balance, but any lean is amplified by gravity. Nothing returns unless something acts.</p>
+<figure><img class="only-dark" src="../assets/figures/fig01-dark.svg" alt="Cart, pole and sign convention"><img class="only-light" src="../assets/figures/fig01-light.svg" alt="Cart, pole and sign convention"><figcaption>The sign convention used everywhere: position and force positive to the right, angle counter-clockwise from upright.</figcaption></figure>
+<h2>The mathematics</h2>
+<p>Two different lists matter. The <strong>state</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false">[</mo><mi>p</mi><mo separator="true">,</mo><mi>θ</mi><mo separator="true">,</mo><mi>v</mi><mo separator="true">,</mo><mi>ω</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">x=[p,\theta,v,\omega]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal">p</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">ω</span><span class="mclose">]</span></span></span></span> (cart position, pole angle, and their rates) is everything needed to predict the motion. An <strong>output</strong> is what you choose to look at or measure, for example only <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span></span></span></span>. Keeping the pole upright is a statement about one output. Keeping the system under control is a statement about all four states.</p>
+<p>Near upright and for a short time, a lean grows like <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>λ</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{\lambda t}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">λ</span><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span></span></span></span> with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>2.682873</mn><mtext> </mtext><msup><mi mathvariant="normal">s</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\lambda = 2.682873\,\mathrm{s^{-1}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">2.682873</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathrm mtight">1</span></span></span></span></span></span></span></span></span></span></span></span>: it doubles roughly every 0.258 s.</p>
+<h2>Experiment</h2>
+<p>Hold the arrow buttons or keys to push with 150 N. The simulation runs at half speed. The run ends if the pole passes 30° or the cart reaches the end of the rail. There is also a scripted controller, so the experiment can be watched instead of played.</p>
+<div id="xp-manual" data-experiment="manual"></div>
+<h2>What it shows, and what it does not</h2>
+<p>You push <em>towards</em> the side the pole leans to, moving the support back under it. Keeping the pole up for a while is possible; keeping the cart from wandering at the same time is much harder. That is a preview of the last lessons. This is a game of reaction time on a simulated plant, not a measure of what a controller can do.</p>
+<h2>Exercise</h2>
+<p>The pole is exactly upright and at rest, but the cart is 2 m from where you want it. Which way do you push first?</p>
+<details><summary>Show answer</summary><p>Away from the target. A push towards the left makes the pole lean right, and the cart must then travel right to catch it. Lesson 5 shows that this initial wrong-way motion is built into the transfer function.</p></details>
+<p>Go further in the laboratory: <a href="../labs/mechanics.html">Mechanics and open loop</a>.</p>
+</article>
+<nav class="pager" aria-label="Lessons"><span></span><a class="action primary" href="02-dynamics.html">2. From forces to dynamics →</a></nav>
+</main>
+<footer><div class="wrap"><p>Independent engineering project by Masoud Esmaeili, 2026, extending an earlier university study with a textbook-derived parameter set. All results are numerical simulation; nothing here was measured on hardware.</p></div></footer>
+</body>
+</html>

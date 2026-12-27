@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance Control Lab</title>
+<meta name="description" content="Explore how a cart and pendulum is balanced, and where the designs stop working.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Balance Control Lab</a>
+<nav aria-label="Sections"><a href="learn/index.html">Learn</a><a href="labs/index.html">Labs</a><a href="gallery/index.html">Gallery</a><a href="research/index.html">Research</a><a href="reference/index.html">Reference</a><a href="method/index.html">Method</a><button type="button" id="theme" hidden>Theme</button></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<noscript><p class="note">The experiments need JavaScript. The text, figures and data files work without it.</p></noscript>
+<section class="hero">
+<div>
+<h1>How do you balance a system that wants to fall?</h1>
+<p class="lede">Explore the dynamics, feedback designs and physical limits of a cart and pendulum through experiments you can reproduce.</p>
+<div class="actions"><a class="action primary" href="learn/index.html">Start learning</a><a class="action" href="labs/index.html">Open the laboratories</a></div>
+<p>By Masoud Esmaeili. One force on the cart, four states to hold.</p>
+<h2>Three results</h2>
+<div class="card"><h3>It falls fast</h3><p>A small lean doubles about every 0.258 s near upright.</p><p><a href="learn/04-instability.html">Why</a></p></div>
+<div class="card"><h3>The track can be the limit</h3><p>From 5° with 100 N, pole placement leaves a ±2.5 m rail at 2.81 s although its force never exceeds 86 N.</p><p><a href="learn/09-nonlinear.html">See the case</a></p></div>
+<div class="card"><h3>Upright is not enough</h3><p>Perfect angle control from 0.2 rad leaves the cart at −26.25 m after 10 s and still moving.</p><p><a href="learn/13-angle-only.html">The angle-only paradox</a></p></div>
+</div>
+<div>
+<p>Two controllers, the same plant, lean, force limit and rail. Press Play.</p>
+<div id="home-xp" data-experiment="limits"></div>
+</div>
+</section>
+
+</main>
+<footer><div class="wrap"><p>Independent engineering project by Masoud Esmaeili, 2026, extending an earlier university study with a textbook-derived parameter set. All results are numerical simulation; nothing here was measured on hardware.</p></div></footer>
+</body>
+</html>

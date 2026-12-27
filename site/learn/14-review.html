@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering design review · Balance Control Lab</title>
+<meta name="description" content="Which controller would you sign off, and on what evidence?">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/theme.js"></script>
+<script type="module" src="../assets/js/page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">Balance Control Lab</a>
+<nav aria-label="Sections"><a href="../learn/index.html" aria-current="page">Learn</a><a href="../labs/index.html">Labs</a><a href="../gallery/index.html">Gallery</a><a href="../research/index.html">Research</a><a href="../reference/index.html">Reference</a><a href="../method/index.html">Method</a><button type="button" id="theme" hidden>Theme</button></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<noscript><p class="note">The experiments need JavaScript. The text, figures and data files work without it.</p></noscript>
+<p class="crumbs"><a href="index.html">Learn</a> / Lesson 14 of 14</p>
+<article class="prose">
+<h1>Engineering design review</h1>
+<p class="lede">Which controller would you sign off, and on what evidence?</p>
+<h2>Predict</h2>
+<p>Specification: move 1 m, settle within 30 s on a ±2.5 m rail with 100 N, updating every 0.05 s, and return after a 20 N push. Which of the designs passes?</p>
+<h2>The idea</h2>
+<p>A review is not a ranking. It states a requirement, runs every candidate under the same conditions, reports failures as plainly as passes, and says what was not tested.</p>
+<figure><img class="only-dark" src="../assets/figures/fig11-dark.svg" alt="Linear and nonlinear response to a small lean agree"><img class="only-light" src="../assets/figures/fig11-light.svg" alt="Linear and nonlinear response to a small lean agree"><figcaption>Near upright the corrected linear model and the nonlinear plant agree; away from it only the second counts.</figcaption></figure>
+<h2>The mathematics</h2>
+<p>Nothing new: the sampled law of lesson 10, the clipped exact plant of lesson 9 and the metrics of the <a href="../reference/index.html#metrics">reference page</a>. The work is in fixing the conditions <em>before</em> looking at results.</p>
+<h2>Experiment</h2>
+<div id="xp-review" data-experiment="review"></div>
+<h2>What it shows, and what it does not</h2>
+<p>A pass covers one scenario with one set of numbers. It says nothing about other leans, other pushes, parameter error, sensor noise or hardware. A sound report lists these as open.</p>
+<h2>Exercise</h2>
+<p>Write three sentences: your choice, the evidence, and the most important thing you did not test.</p>
+<details><summary>One possible answer</summary><p>"LQR R = 0.01 meets every item of the specification at 100 N and 0.05 s updates. It also tolerates more pendulum mass than pole placement in the stored mismatch runs. It has not been tested with sensor noise in the loop together with the push and the force limit, and nothing has been tried on hardware."</p></details>
+<p>Go further in the laboratory: <a href="../labs/limits.html">Constraints and the nonlinear map</a>.</p>
+</article>
+<nav class="pager" aria-label="Lessons"><a class="action" href="13-angle-only.html">← 13. Angle-only nonlinear feedback</a><a class="action primary" href="../labs/index.html">Open the laboratories →</a></nav>
+</main>
+<footer><div class="wrap"><p>Independent engineering project by Masoud Esmaeili, 2026, extending an earlier university study with a textbook-derived parameter set. All results are numerical simulation; nothing here was measured on hardware.</p></div></footer>
+</body>
+</html>

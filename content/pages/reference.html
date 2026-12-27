@@ -1,0 +1,41 @@
+<h1>Reference</h1>
+<div class="prose">
+<h2 id="equations">Equations</h2>
+$$\begin{bmatrix}M+m & -ml\cos\theta\\ -ml\cos\theta & J+ml^2\end{bmatrix}\begin{bmatrix}\ddot p\\ \ddot\theta\end{bmatrix}=\begin{bmatrix}F-c\dot p-ml\sin\theta\,\dot\theta^2\\ mgl\sin\theta-\gamma\dot\theta\end{bmatrix}$$
+$$E=\tfrac12 M_t v^2-h\cos\theta\,v\omega+\tfrac12 J_t\omega^2+hg\cos\theta,\qquad \dot E=Fv-cv^2-\gamma\omega^2$$
+<p>About upright, with $\mu=M_tJ_t-h^2$:</p>
+$$A=\begin{bmatrix}0&0&1&0\\0&0&0&1\\0&h^2g/\mu&-cJ_t/\mu&-\gamma h/\mu\\0&M_thg/\mu&-ch/\mu&-\gamma M_t/\mu\end{bmatrix},\quad B=\begin{bmatrix}0\\0\\J_t/\mu\\h/\mu\end{bmatrix}$$
+<h2 id="symbols">Symbols and units</h2>
+<div class="table" tabindex="0" role="group" aria-label="Symbols"><table><thead><tr><th>Symbol</th><th>Meaning</th><th>Nominal</th></tr></thead><tbody>
+<tr><td>$p, v$</td><td>cart position and velocity, positive to the right</td><td>m, m/s</td></tr>
+<tr><td>$\theta, \omega$</td><td>pole angle from upright, counter-clockwise, and its rate</td><td>rad, rad/s</td></tr>
+<tr><td>$F$</td><td>actuator force on the cart, positive to the right</td><td>N</td></tr>
+<tr><td>$M, m$</td><td>cart and pendulum mass</td><td>10 kg, 80 kg</td></tr>
+<tr><td>$J, l$</td><td>pendulum inertia about its centre of mass, pivot to centre distance</td><td>100 kg·m², 1 m</td></tr>
+<tr><td>$c, \gamma$</td><td>cart and pivot damping</td><td>0.1 N·s/m, 0.01 N·m·s/rad</td></tr>
+<tr><td>$g$</td><td>gravity</td><td>9.8 m/s²</td></tr>
+<tr><td>$M_t, J_t, h$</td><td>$M+m$, $J+ml^2$, $ml$</td><td>90 kg, 180 kg·m², 80 kg·m</td></tr>
+</tbody></table></div>
+<h2 id="metrics">Metrics, version 1</h2>
+<ul>
+<li><strong>Rise</strong>: time from 10 % to 90 % of the step.</li>
+<li><strong>2 % settling</strong>: first sample after the last departure of more than 2 %; not defined for a stopped run.</li>
+<li><strong>Peak and RMS force</strong>: of the applied actuator force.</li>
+<li><strong>Saturation</strong>: time for which the commanded force exceeds the limit.</li>
+<li><strong>Recovered</strong>: the horizon completed and, over the final 2 s, position within 0.02 m, angle within 0.5°, velocity within 0.02 m/s and angular rate within 0.5°/s.</li>
+</ul>
+<h2 id="glossary">Glossary</h2>
+<dl>
+<dt><strong>Underactuated</strong></dt><dd>Fewer independent inputs than degrees of freedom: one force, two coordinates.</dd>
+<dt><strong>Controllable</strong></dt><dd>Some input takes the linear model from any state to any other in finite time.</dd>
+<dt><strong>Observable</strong></dt><dd>The initial state can be worked out from the input and the measured output.</dd>
+<dt><strong>Right-half-plane zero</strong></dt><dd>A zero with positive real part; a step first moves the output the wrong way.</dd>
+<dt><strong>Internal dynamics</strong></dt><dd>Motion left over when a chosen output is controlled exactly.</dd>
+</dl>
+<h2 id="citations">Citations</h2>
+<ul>
+<li>K. J. Åström and R. M. Murray, <em>Feedback Systems</em>, Example 6.7, with the publisher's <a href="https://www.cds.caltech.edu/~murray/FBS/Errata.html">errata list</a>.</li>
+<li>R. Tedrake, <a href="https://underactuated.mit.edu/acrobot.html"><em>Underactuated Robotics</em>, acrobot and cart-pole chapter</a>, for further reading.</li>
+<li><a href="https://docs.scipy.org/doc/scipy/">SciPy</a> and <a href="https://katex.org/">KaTeX</a> (MIT licence, used to typeset the equations).</li>
+</ul>
+</div>

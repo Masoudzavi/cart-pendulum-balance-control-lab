@@ -1,0 +1,21 @@
+<!--
+title: Angle-only nonlinear feedback
+question: If the angle behaves perfectly, is the system under control?
+lab: angle-only
+-->
+<h2>Predict</h2>
+<p>A law makes the angle follow $\ddot\theta=-\theta-1.4\,\dot\theta$ exactly, from 0.2 rad. Where is the cart after ten seconds?</p>
+<h2>The idea</h2>
+<p>Because the equations are known, the force can be chosen to cancel every nonlinearity and impose the angle motion you like. The cart is not asked about.</p>
+<figure><img class="only-dark" src="../assets/figures/fig16-dark.svg" alt="Angle converges while the cart drifts away"><img class="only-light" src="../assets/figures/fig16-light.svg" alt="Angle converges while the cart drifts away"><figcaption>The angle is perfect; the cart is not.</figcaption></figure>
+<h2>The mathematics</h2>
+<p>Eliminating $\dot v$ from the two equations leaves</p>
+$$\ddot\theta=\frac{h\cos\theta\,(F-cv-h\sin\theta\,\omega^2)+M_t\,(hg\sin\theta-\gamma\omega)}{M_tJ_t-h^2\cos^2\theta}$$
+<p>$F$ appears after differentiating $\theta$ twice (relative degree 2), with coefficient $h\cos\theta/\det$. Setting the right side to the target and solving for $F$ works while $\cos\theta\neq0$. Two of the four states are now prescribed. The other two form the <strong>internal dynamics</strong>: with the pole held upright the second equation gives $\dot v=0$, so the cart coasts at whatever velocity it has.</p>
+<h2>Experiment</h2>
+<div id="xp-paradox" data-experiment="paradox"></div>
+<h2>What it shows, and what it does not</h2>
+<p>From 0.2 rad the first force is {{paradox.force}} N towards the left, and after 10 s the cart is at {{paradox.p}} m moving at {{paradox.v}} m/s. On a ±2.5 m rail the run ends at {{paradox.railtime}} s. The original study plotted the target equation itself, which cannot show this. Exact cancellation also assumes an exact model and an unlimited actuator.</p>
+<h2>Exercise</h2>
+<p>The original study's force formula equals $m\,\ddot p$. What is it, then?</p>
+<details><summary>Show answer</summary><p>A cart <em>acceleration</em> command, multiplied by the pendulum mass. Used as a force on the coupled system it ignores the cart mass and the reaction of the pole.</p></details>

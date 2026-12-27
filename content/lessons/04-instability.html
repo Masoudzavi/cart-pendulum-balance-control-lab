@@ -1,0 +1,21 @@
+<!--
+title: Anatomy of instability
+question: What exactly grows, how fast, and can a force reach it?
+lab: mechanics
+-->
+<h2>Predict</h2>
+<p>If the initial lean is made ten times smaller, how much extra time does the pole take to reach the same angle?</p>
+<h2>The idea</h2>
+<p>A linear system moves as a sum of modes, each growing or decaying at its own rate. One of this plant's modes grows. One is the cart simply being somewhere else: nothing pulls it back.</p>
+<figure><img class="only-dark" src="../assets/figures/fig05-dark.svg" alt="Growth of a small lean, linear and exact"><img class="only-light" src="../assets/figures/fig05-light.svg" alt="Growth of a small lean, linear and exact"><figcaption>On a logarithmic scale exponential growth is a straight line, until the linear model stops being valid.</figcaption></figure>
+<h2>The mathematics</h2>
+<p>The eigenvalues of $A$ are approximately $+{{pole}}$, $-2.684$, $-{{slowpole}}$ and $0\ \mathrm{s^{-1}}$. The positive one gives growth $e^{\lambda t}$ with doubling time $\ln 2/\lambda={{doubling}}$ s. The zero eigenvalue is the free cart position.</p>
+<p><strong>Controllability</strong> asks whether the input reaches every mode: the matrix $[B\;AB\;A^2B\;A^3B]$ has rank 4, so it does. <em>Stabilisability</em> is the weaker property that the input reaches every mode that does not decay on its own. Without friction the determinant of that matrix is $-g^2h^4/\mu^4$, which is non-zero whenever $h\neq0$ and $g\neq0$.</p>
+<h2>Experiment</h2>
+<p>Release with a small lean and no force.</p>
+<div id="xp-instability" data-experiment="instability"></div>
+<h2>What it shows, and what it does not</h2>
+<p>Ten times less lean buys only $\ln 10/\lambda$, under a second. Making the start more accurate cannot replace feedback. The straight line ends where the pole has fallen far: the doubling time is a local property, not a law of the whole fall.</p>
+<h2>Exercise</h2>
+<p>Estimate how long a 0.1° lean takes to reach 10°.</p>
+<details><summary>Show answer</summary><p>The unstable mode has to grow about a hundredfold, $\ln 100/{{pole}}\approx1.7$ s. A start at rest puts only half of the lean into the growing mode, which adds about one doubling time.</p></details>

@@ -1,0 +1,22 @@
+<!--
+title: Optimal control (LQR)
+question: What does it mean for a gain to be optimal?
+lab: controllers
+-->
+<h2>Predict</h2>
+<p>The penalty on force, $R$, is made twenty times larger. Does the peak force fall twentyfold? Does the cart arrive much later?</p>
+<h2>The idea</h2>
+<p>Instead of choosing poles, state what you dislike, namely error and effort, and let the mathematics find the gain that trades them best.</p>
+<figure><img class="only-dark" src="../assets/figures/fig10-dark.svg" alt="Peak force against settling time for five designs"><img class="only-light" src="../assets/figures/fig10-light.svg" alt="Peak force against settling time for five designs"><figcaption>Faster settling is bought with force, for this step and these weights.</figcaption></figure>
+<h2>The mathematics</h2>
+$$J=\int_0^\infty\left(x^\top Qx+RF^2\right)dt,\qquad A^\top P+PA-PBR^{-1}B^\top P+Q=0,\qquad K=R^{-1}B^\top P$$
+<p>$Q=\mathrm{diag}(1/2^2,\;1/(10\pi/180)^2,\;1,\;1)$: a position error of 2 m counts as much as a tilt of 10°. These scales are <em>penalties</em>, not limits; nothing stops the state or the force from exceeding them.</p>
+<div class="table" tabindex="0" role="group" aria-label="Comparison"><table><thead><tr><th>Design</th><th>2 % settling (s)</th><th>Peak force (N)</th></tr></thead><tbody>
+<tr><td>Pole placement</td><td>{{pp.settle}}</td><td>{{pp.peak}}</td></tr><tr><td>R = 0.01</td><td>{{r001.settle}}</td><td>{{r001.peak}}</td></tr><tr><td>R = 0.09</td><td>{{r009.settle}}</td><td>{{r009.peak}}</td></tr><tr><td>R = 0.1</td><td>{{r01.settle}}</td><td>{{r01.peak}}</td></tr><tr><td>R = 0.2</td><td>{{r02.settle}}</td><td>{{r02.peak}}</td></tr></tbody></table></div>
+<h2>Experiment</h2>
+<div id="xp-comparison" data-experiment="comparison"></div>
+<h2>What it shows, and what it does not</h2>
+<p>LQR is optimal for its own cost and linear model, not "better" in general. $\int F^2dt$ measures effort in that cost; it is not the mechanical work, which is $\int Fv\,dt$. A lighter penalty also places a fast pole near the mirror image of the unstable one.</p>
+<h2>Exercise</h2>
+<p>Why does even a very large $R$ not give a very small closed-loop fast pole?</p>
+<details><summary>Show answer</summary><p>The unstable pole must be moved into the left half-plane. With expensive control, LQR puts it at its mirror image, about $-2.68$: stabilising has a minimum price.</p></details>

@@ -1,0 +1,20 @@
+<!--
+title: State estimation
+question: What if the velocities are not measured and the sensors are noisy?
+lab: estimation
+-->
+<h2>Predict</h2>
+<p>Position alone makes every state observable. Will it work as well as measuring position and angle?</p>
+<h2>The idea</h2>
+<p>Run a copy of the model beside the plant. Where its predicted measurement differs from the real one, nudge the copy. The controller uses the copy's state.</p>
+<figure><img class="only-dark" src="../assets/figures/fig14-dark.svg" alt="True, estimated and error signals with sensor noise and a push"><img class="only-light" src="../assets/figures/fig14-light.svg" alt="True, estimated and error signals with sensor noise and a push"><figcaption>Truth, estimate and error for the noisy two-sensor observer.</figcaption></figure>
+<h2>The mathematics</h2>
+$$\hat x_{k+1}=A_d\hat x_k+B_dF_k+L\,(y_k-C\hat x_k),\qquad y_k=Cx_k+n_k$$
+<p>On the nominal linear model the error $e=x-\hat x$ obeys $e_{k+1}=(A_d-LC)e_k-Ln_k$. $L$ is chosen so that the noise-free error dies with continuous-time poles −6, −7, −8, −9. The controller and the observer poles can then be designed separately, but noise and model error do not separate: they enter the loop through $L$.</p>
+<h2>Experiment</h2>
+<div id="xp-estimator" data-experiment="estimator"></div>
+<h2>What it shows, and what it does not</h2>
+<p>With noise, position alone needs {{noise.single}} N RMS against {{noise.both}} N with both sensors (stored runs). The noisy runs never stay inside the strict recovery bands, so they are reported as not recovered, although the pole stays up. This observer is not a Kalman filter and its poles were not optimised for the noise. No sensor here is real.</p>
+<h2>Exercise</h2>
+<p>Why not make the observer poles much faster?</p>
+<details><summary>Show answer</summary><p>A faster observer needs a larger $L$, which passes more measurement noise into the estimate and then into the force.</p></details>

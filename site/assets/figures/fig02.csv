@@ -1,0 +1,661 @@
+panel,series,x,y
+energy minus start (J),no damping,0,0
+energy minus start (J),no damping,0.02,-1.136868e-13
+energy minus start (J),no damping,0.03,-5.684342e-13
+energy minus start (J),no damping,0.05,-5.684342e-12
+energy minus start (J),no damping,0.07,7.162271e-12
+energy minus start (J),no damping,0.09,-2.614797e-12
+energy minus start (J),no damping,0.1,-7.389644e-12
+energy minus start (J),no damping,0.12,6.934897e-12
+energy minus start (J),no damping,0.16,-7.730705e-12
+energy minus start (J),no damping,0.17,1.364242e-12
+energy minus start (J),no damping,0.19,-1.136868e-12
+energy minus start (J),no damping,0.2,7.162271e-12
+energy minus start (J),no damping,0.22,-1.716671e-11
+energy minus start (J),no damping,0.23,3.524292e-12
+energy minus start (J),no damping,0.25,3.410605e-11
+energy minus start (J),no damping,0.27,-5.309175e-11
+energy minus start (J),no damping,0.3,7.08269e-11
+energy minus start (J),no damping,0.31,4.774847e-12
+energy minus start (J),no damping,0.32,-1.026592e-10
+energy minus start (J),no damping,0.35,9.924861e-11
+energy minus start (J),no damping,0.37,-1.482476e-10
+energy minus start (J),no damping,0.39,1.386979e-11
+energy minus start (J),no damping,0.4,9.345058e-11
+energy minus start (J),no damping,0.42,-1.610942e-10
+energy minus start (J),no damping,0.45,3.831246e-11
+energy minus start (J),no damping,0.46,-5.002221e-12
+energy minus start (J),no damping,0.47,-1.167564e-10
+energy minus start (J),no damping,0.49,3.979039e-12
+energy minus start (J),no damping,0.5,-5.036327e-11
+energy minus start (J),no damping,0.53,1.705303e-12
+energy minus start (J),no damping,0.55,-1.260787e-10
+energy minus start (J),no damping,0.57,9.197265e-11
+energy minus start (J),no damping,0.58,4.3201e-12
+energy minus start (J),no damping,0.6,-1.342642e-10
+energy minus start (J),no damping,0.61,-4.899903e-11
+energy minus start (J),no damping,0.62,1.61549e-10
+energy minus start (J),no damping,0.65,-2.33058e-11
+energy minus start (J),no damping,0.67,1.504077e-10
+energy minus start (J),no damping,0.69,2.523848e-11
+energy minus start (J),no damping,0.7,3.111609e-10
+energy minus start (J),no damping,0.73,3.831246e-11
+energy minus start (J),no damping,0.75,1.215426e-09
+energy minus start (J),no damping,0.76,7.544259e-10
+energy minus start (J),no damping,0.77,-1.583658e-10
+energy minus start (J),no damping,0.8,3.767241e-09
+energy minus start (J),no damping,0.82,-5.104539e-10
+energy minus start (J),no damping,0.83,3.099103e-10
+energy minus start (J),no damping,0.85,1.073352e-08
+energy minus start (J),no damping,0.87,-9.276846e-10
+energy minus start (J),no damping,0.9,2.603258e-08
+energy minus start (J),no damping,0.91,1.165313e-08
+energy minus start (J),no damping,0.92,-7.224799e-10
+energy minus start (J),no damping,0.95,3.117145e-08
+energy minus start (J),no damping,0.97,-4.411163e-09
+energy minus start (J),no damping,0.98,-1.178137e-08
+energy minus start (J),no damping,1,-1.736926e-07
+energy minus start (J),no damping,1.01,-1.6403e-07
+energy minus start (J),no damping,1.03,-5.303207e-08
+energy minus start (J),no damping,1.05,-1.154255e-06
+energy minus start (J),no damping,1.08,8.963571e-08
+energy minus start (J),no damping,1.1,5.557126e-09
+energy minus start (J),no damping,1.11,1.411914e-07
+energy minus start (J),no damping,1.12,1.504739e-07
+energy minus start (J),no damping,1.15,1.213962e-06
+energy minus start (J),no damping,1.16,-3.86234e-08
+energy minus start (J),no damping,1.19,-4.075589e-07
+energy minus start (J),no damping,1.2,1.644748e-07
+energy minus start (J),no damping,1.22,-6.030793e-07
+energy minus start (J),no damping,1.23,1.371403e-07
+energy minus start (J),no damping,1.25,4.444403e-07
+energy minus start (J),no damping,1.27,1.320441e-07
+energy minus start (J),no damping,1.29,3.348945e-07
+energy minus start (J),no damping,1.32,8.037341e-08
+energy minus start (J),no damping,1.33,1.224397e-07
+energy minus start (J),no damping,1.34,1.083303e-07
+energy minus start (J),no damping,1.36,-3.20893e-07
+energy minus start (J),no damping,1.38,1.059117e-07
+energy minus start (J),no damping,1.41,-4.293065e-08
+energy minus start (J),no damping,1.42,-2.006198e-08
+energy minus start (J),no damping,1.44,9.091616e-08
+energy minus start (J),no damping,1.45,1.212903e-07
+energy minus start (J),no damping,1.47,7.725282e-08
+energy minus start (J),no damping,1.49,8.923791e-08
+energy minus start (J),no damping,1.5,1.103906e-07
+energy minus start (J),no damping,1.52,8.494692e-08
+energy minus start (J),no damping,1.55,9.697601e-08
+energy minus start (J),no damping,1.56,9.354346e-08
+energy minus start (J),no damping,1.57,8.665768e-08
+energy minus start (J),no damping,1.6,9.134317e-08
+energy minus start (J),no damping,1.62,8.758593e-08
+energy minus start (J),no damping,1.63,8.829102e-08
+energy minus start (J),no damping,1.65,8.931988e-08
+energy minus start (J),no damping,1.67,8.807228e-08
+energy minus start (J),no damping,1.7,8.859809e-08
+energy minus start (J),no damping,1.71,8.853067e-08
+energy minus start (J),no damping,1.72,8.832774e-08
+energy minus start (J),no damping,1.75,8.832205e-08
+energy minus start (J),no damping,1.77,8.846007e-08
+energy minus start (J),no damping,1.78,8.836389e-08
+energy minus start (J),no damping,1.8,8.822701e-08
+energy minus start (J),no damping,1.82,8.849599e-08
+energy minus start (J),no damping,1.84,8.835866e-08
+energy minus start (J),no damping,1.85,8.823588e-08
+energy minus start (J),no damping,1.87,8.845041e-08
+energy minus start (J),no damping,1.89,8.836605e-08
+energy minus start (J),no damping,1.9,8.830614e-08
+energy minus start (J),no damping,1.93,8.83623e-08
+energy minus start (J),no damping,1.95,8.83889e-08
+energy minus start (J),no damping,1.97,8.827203e-08
+energy minus start (J),no damping,1.99,8.837105e-08
+energy minus start (J),no damping,2,8.84412e-08
+energy minus start (J),no damping,2.02,8.822803e-08
+energy minus start (J),no damping,2.03,8.836116e-08
+energy minus start (J),no damping,2.05,8.844711e-08
+energy minus start (J),no damping,2.07,8.823361e-08
+energy minus start (J),no damping,2.1,8.84221e-08
+energy minus start (J),no damping,2.11,8.837219e-08
+energy minus start (J),no damping,2.12,8.827055e-08
+energy minus start (J),no damping,2.15,8.83889e-08
+energy minus start (J),no damping,2.17,8.831387e-08
+energy minus start (J),no damping,2.2,8.836446e-08
+energy minus start (J),no damping,2.21,8.835173e-08
+energy minus start (J),no damping,2.22,8.834604e-08
+energy minus start (J),no damping,2.23,8.835843e-08
+energy minus start (J),no damping,2.26,8.835013e-08
+energy minus start (J),no damping,2.27,8.836241e-08
+energy minus start (J),no damping,2.3,8.835036e-08
+energy minus start (J),no damping,2.32,8.836685e-08
+energy minus start (J),no damping,2.33,8.835673e-08
+energy minus start (J),no damping,2.35,8.835173e-08
+energy minus start (J),no damping,2.36,8.835332e-08
+energy minus start (J),no damping,2.37,8.836503e-08
+energy minus start (J),no damping,2.4,8.835252e-08
+energy minus start (J),no damping,2.42,8.836389e-08
+energy minus start (J),no damping,2.44,8.835468e-08
+energy minus start (J),no damping,2.45,8.835127e-08
+energy minus start (J),no damping,2.47,8.8364e-08
+energy minus start (J),no damping,2.5,8.835002e-08
+energy minus start (J),no damping,2.51,8.835025e-08
+energy minus start (J),no damping,2.52,8.836344e-08
+energy minus start (J),no damping,2.56,8.8349e-08
+energy minus start (J),no damping,2.57,8.835559e-08
+energy minus start (J),no damping,2.6,8.836707e-08
+energy minus start (J),no damping,2.61,8.83515e-08
+energy minus start (J),no damping,2.62,8.833422e-08
+energy minus start (J),no damping,2.63,8.836025e-08
+energy minus start (J),no damping,2.65,8.83947e-08
+energy minus start (J),no damping,2.67,8.829431e-08
+energy minus start (J),no damping,2.7,8.842994e-08
+energy minus start (J),no damping,2.72,8.824316e-08
+energy minus start (J),no damping,2.73,8.836105e-08
+energy minus start (J),no damping,2.75,8.84537e-08
+energy minus start (J),no damping,2.76,8.838401e-08
+energy minus start (J),no damping,2.77,8.820018e-08
+energy minus start (J),no damping,2.8,8.844074e-08
+energy minus start (J),no damping,2.82,8.819586e-08
+energy minus start (J),no damping,2.85,8.838117e-08
+energy minus start (J),no damping,2.86,8.8354e-08
+energy minus start (J),no damping,2.87,8.825157e-08
+energy minus start (J),no damping,2.89,8.836162e-08
+energy minus start (J),no damping,2.91,8.831478e-08
+energy minus start (J),no damping,2.93,8.836173e-08
+energy minus start (J),no damping,2.95,8.823088e-08
+energy minus start (J),no damping,2.97,8.846621e-08
+energy minus start (J),no damping,2.98,8.836525e-08
+energy minus start (J),no damping,3,8.823815e-08
+energy minus start (J),no damping,3.02,8.85251e-08
+energy minus start (J),no damping,3.04,8.835775e-08
+energy minus start (J),no damping,3.05,8.836832e-08
+energy minus start (J),no damping,3.07,8.849941e-08
+energy minus start (J),no damping,3.1,8.874042e-08
+energy minus start (J),no damping,3.12,8.838219e-08
+energy minus start (J),no damping,3.13,8.837048e-08
+energy minus start (J),no damping,3.15,8.975769e-08
+energy minus start (J),no damping,3.16,8.935922e-08
+energy minus start (J),no damping,3.17,8.815243e-08
+energy minus start (J),no damping,3.2,9.264193e-08
+energy minus start (J),no damping,3.22,8.775407e-08
+energy minus start (J),no damping,3.24,8.938696e-08
+energy minus start (J),no damping,3.25,1.004051e-07
+energy minus start (J),no damping,3.27,8.727136e-08
+energy minus start (J),no damping,3.3,1.162952e-07
+energy minus start (J),no damping,3.31,1.028783e-07
+energy minus start (J),no damping,3.33,8.69494e-08
+energy minus start (J),no damping,3.35,1.11508e-07
+energy minus start (J),no damping,3.37,7.869016e-08
+energy minus start (J),no damping,3.38,7.681035e-08
+energy minus start (J),no damping,3.4,-1.653353e-07
+energy minus start (J),no damping,3.43,6.27391e-08
+energy minus start (J),no damping,3.45,-1.186183e-06
+energy minus start (J),no damping,3.46,-1.021454e-06
+energy minus start (J),no damping,3.48,1.687886e-07
+energy minus start (J),no damping,3.5,1.696726e-07
+energy minus start (J),no damping,3.51,2.650409e-07
+energy minus start (J),no damping,3.54,6.04103e-07
+energy minus start (J),no damping,3.55,1.748874e-07
+energy minus start (J),no damping,3.58,-2.381094e-07
+energy minus start (J),no damping,3.59,1.488704e-07
+energy minus start (J),no damping,3.61,-2.849094e-07
+energy minus start (J),no damping,3.63,1.675778e-07
+energy minus start (J),no damping,3.64,4.811146e-07
+energy minus start (J),no damping,3.66,1.578182e-07
+energy minus start (J),no damping,3.69,4.413819e-07
+energy minus start (J),no damping,3.7,1.65586e-07
+energy minus start (J),no damping,3.71,7.128972e-08
+energy minus start (J),no damping,3.73,1.40987e-07
+energy minus start (J),no damping,3.76,-5.148228e-07
+energy minus start (J),no damping,3.77,-3.926167e-07
+energy minus start (J),no damping,3.78,9.939299e-08
+energy minus start (J),no damping,3.81,3.604271e-08
+energy minus start (J),no damping,3.82,7.434994e-08
+energy minus start (J),no damping,3.85,1.104295e-07
+energy minus start (J),no damping,3.86,8.427867e-08
+energy minus start (J),no damping,3.88,9.511518e-08
+energy minus start (J),no damping,3.9,1.114144e-07
+energy minus start (J),no damping,3.91,9.097721e-08
+energy minus start (J),no damping,3.95,1.024415e-07
+energy minus start (J),no damping,3.96,9.325447e-08
+energy minus start (J),no damping,3.97,9.452367e-08
+energy minus start (J),no damping,3.99,9.725318e-08
+energy minus start (J),no damping,4,9.767643e-08
+energy minus start (J),no damping,4.01,9.422297e-08
+energy minus start (J),no damping,4.05,9.582993e-08
+energy minus start (J),no damping,4.06,9.466009e-08
+energy minus start (J),no damping,4.07,9.48761e-08
+energy minus start (J),no damping,4.1,9.514099e-08
+energy minus start (J),no damping,4.12,9.490884e-08
+energy minus start (J),no damping,4.14,9.487883e-08
+energy minus start (J),no damping,4.15,9.487746e-08
+energy minus start (J),no damping,4.16,9.499877e-08
+energy minus start (J),no damping,4.2,9.479038e-08
+energy minus start (J),no damping,4.21,9.503299e-08
+energy minus start (J),no damping,4.22,9.491862e-08
+energy minus start (J),no damping,4.25,9.479902e-08
+energy minus start (J),no damping,4.26,9.499286e-08
+energy minus start (J),no damping,4.27,9.491384e-08
+energy minus start (J),no damping,4.3,9.485916e-08
+energy minus start (J),no damping,4.32,9.49085e-08
+energy minus start (J),no damping,4.34,9.493056e-08
+energy minus start (J),no damping,4.36,9.482551e-08
+energy minus start (J),no damping,4.37,9.490498e-08
+energy minus start (J),no damping,4.39,9.497126e-08
+energy minus start (J),no damping,4.4,9.496659e-08
+energy minus start (J),no damping,4.41,9.478174e-08
+energy minus start (J),no damping,4.44,9.497649e-08
+energy minus start (J),no damping,4.46,9.478481e-08
+energy minus start (J),no damping,4.48,9.490907e-08
+energy minus start (J),no damping,4.49,9.495659e-08
+energy minus start (J),no damping,4.51,9.481869e-08
+energy minus start (J),no damping,4.54,9.493044e-08
+energy minus start (J),no damping,4.55,9.492157e-08
+energy minus start (J),no damping,4.56,9.485962e-08
+energy minus start (J),no damping,4.59,9.4911e-08
+energy minus start (J),no damping,4.61,9.489099e-08
+energy minus start (J),no damping,4.62,9.490634e-08
+energy minus start (J),no damping,4.65,9.489668e-08
+energy minus start (J),no damping,4.66,9.49077e-08
+energy minus start (J),no damping,4.68,9.49027e-08
+energy minus start (J),no damping,4.7,9.489668e-08
+energy minus start (J),no damping,4.71,9.491259e-08
+energy minus start (J),no damping,4.75,9.489884e-08
+energy minus start (J),no damping,4.76,9.491168e-08
+energy minus start (J),no damping,4.77,9.490418e-08
+energy minus start (J),no damping,4.79,9.490077e-08
+energy minus start (J),no damping,4.8,9.489975e-08
+energy minus start (J),no damping,4.81,9.491032e-08
+energy minus start (J),no damping,4.85,9.489827e-08
+energy minus start (J),no damping,4.86,9.491021e-08
+energy minus start (J),no damping,4.88,9.490168e-08
+energy minus start (J),no damping,4.9,9.489577e-08
+energy minus start (J),no damping,4.91,9.490907e-08
+energy minus start (J),no damping,4.94,9.490122e-08
+energy minus start (J),no damping,4.95,9.489634e-08
+energy minus start (J),no damping,4.97,9.490611e-08
+energy minus start (J),no damping,4.99,9.491225e-08
+energy minus start (J),no damping,5.01,9.487985e-08
+energy minus start (J),no damping,5.03,9.49052e-08
+energy minus start (J),no damping,5.04,9.493385e-08
+energy minus start (J),no damping,5.06,9.484177e-08
+energy minus start (J),no damping,5.08,9.490896e-08
+energy minus start (J),no damping,5.09,9.496136e-08
+energy minus start (J),no damping,5.11,9.479322e-08
+energy minus start (J),no damping,5.14,9.497978e-08
+energy minus start (J),no damping,5.16,9.4754e-08
+energy minus start (J),no damping,5.17,9.490282e-08
+energy minus start (J),no damping,5.19,9.496989e-08
+energy minus start (J),no damping,5.2,9.496705e-08
+energy minus start (J),no damping,5.21,9.47515e-08
+energy minus start (J),no damping,5.24,9.492373e-08
+energy minus start (J),no damping,5.26,9.480436e-08
+energy minus start (J),no damping,5.28,9.490998e-08
+energy minus start (J),no damping,5.3,9.484734e-08
+energy minus start (J),no damping,5.32,9.491384e-08
+energy minus start (J),no damping,5.34,9.480766e-08
+energy minus start (J),no damping,5.35,9.479015e-08
+energy minus start (J),no damping,5.36,9.500297e-08
+energy minus start (J),no damping,5.4,9.47972e-08
+energy minus start (J),no damping,5.41,9.5058e-08
+energy minus start (J),no damping,5.43,9.490373e-08
+energy minus start (J),no damping,5.45,9.492294e-08
+energy minus start (J),no damping,5.47,9.490054e-08
+energy minus start (J),no damping,5.49,9.519965e-08
+energy minus start (J),no damping,5.5,9.528355e-08
+energy minus start (J),no damping,5.52,9.485143e-08
+energy minus start (J),no damping,5.55,9.623216e-08
+energy minus start (J),no damping,5.56,9.47573e-08
+energy minus start (J),no damping,5.57,9.471103e-08
+energy minus start (J),no damping,5.59,9.825453e-08
+energy minus start (J),no damping,5.6,9.876999e-08
+energy minus start (J),no damping,5.62,9.432074e-08
+energy minus start (J),no damping,5.65,1.051585e-07
+energy minus start (J),no damping,5.67,9.332757e-08
+energy minus start (J),no damping,5.68,9.651546e-08
+energy minus start (J),no damping,5.69,1.173257e-07
+energy minus start (J),no damping,5.72,9.159851e-08
+energy minus start (J),no damping,5.74,1.151808e-07
+energy minus start (J),no damping,5.75,1.021731e-07
+energy minus start (J),no damping,5.76,8.082566e-08
+energy minus start (J),no damping,5.8,-1.766664e-07
+energy minus start (J),no damping,5.81,-7.015183e-08
+energy minus start (J),no damping,5.82,1.336806e-07
+energy minus start (J),no damping,5.85,-1.180479e-06
+energy minus start (J),no damping,5.86,-7.840939e-07
+energy minus start (J),no damping,5.89,1.961108e-07
+energy minus start (J),no damping,5.9,3.185316e-07
+energy minus start (J),no damping,5.91,1.511346e-07
+energy minus start (J),no damping,5.94,1.348932e-06
+energy minus start (J),no damping,5.96,3.869218e-09
+energy minus start (J),no damping,5.97,-5.972981e-08
+energy minus start (J),no damping,6,1.800481e-07
+energy minus start (J),1000 × nominal damping,0,0
+energy minus start (J),1000 × nominal damping,0.02,-0.001729415
+energy minus start (J),1000 × nominal damping,0.03,-0.005770951
+energy minus start (J),1000 × nominal damping,0.06,-0.04461276
+energy minus start (J),1000 × nominal damping,0.07,-0.07003381
+energy minus start (J),1000 × nominal damping,0.09,-0.1454487
+energy minus start (J),1000 × nominal damping,0.1,-0.1972161
+energy minus start (J),1000 × nominal damping,0.13,-0.418357
+energy minus start (J),1000 × nominal damping,0.14,-0.5164018
+energy minus start (J),1000 × nominal damping,0.17,-0.8922295
+energy minus start (J),1000 × nominal damping,0.18,-1.046499
+energy minus start (J),1000 × nominal damping,0.2,-1.401223
+energy minus start (J),1000 × nominal damping,0.21,-1.602413
+energy minus start (J),1000 × nominal damping,0.24,-2.304744
+energy minus start (J),1000 × nominal damping,0.25,-2.572458
+energy minus start (J),1000 × nominal damping,0.28,-3.477936
+energy minus start (J),1000 × nominal damping,0.29,-3.813909
+energy minus start (J),1000 × nominal damping,0.31,-4.536607
+energy minus start (J),1000 × nominal damping,0.32,-4.922994
+energy minus start (J),1000 × nominal damping,0.35,-6.179175
+energy minus start (J),1000 × nominal damping,0.36,-6.629061
+energy minus start (J),1000 × nominal damping,0.39,-8.065733
+energy minus start (J),1000 × nominal damping,0.4,-8.571736
+energy minus start (J),1000 × nominal damping,0.42,-9.620471
+energy minus start (J),1000 × nominal damping,0.43,-10.16172
+energy minus start (J),1000 × nominal damping,0.46,-11.84313
+energy minus start (J),1000 × nominal damping,0.47,-12.41986
+energy minus start (J),1000 × nominal damping,0.49,-13.59204
+energy minus start (J),1000 × nominal damping,0.5,-14.18552
+energy minus start (J),1000 × nominal damping,0.53,-15.98344
+energy minus start (J),1000 × nominal damping,0.54,-16.58522
+energy minus start (J),1000 × nominal damping,0.57,-18.38452
+energy minus start (J),1000 × nominal damping,0.58,-18.97931
+energy minus start (J),1000 × nominal damping,0.6,-20.15678
+energy minus start (J),1000 × nominal damping,0.61,-20.73823
+energy minus start (J),1000 × nominal damping,0.64,-22.44849
+energy minus start (J),1000 × nominal damping,0.65,-23.00673
+energy minus start (J),1000 × nominal damping,0.68,-24.6492
+energy minus start (J),1000 × nominal damping,0.69,-25.18828
+energy minus start (J),1000 × nominal damping,0.71,-26.26105
+energy minus start (J),1000 × nominal damping,0.72,-26.79828
+energy minus start (J),1000 × nominal damping,0.75,-28.44302
+energy minus start (J),1000 × nominal damping,0.76,-29.01311
+energy minus start (J),1000 × nominal damping,0.79,-30.84911
+energy minus start (J),1000 × nominal damping,0.8,-31.52133
+energy minus start (J),1000 × nominal damping,0.82,-32.99628
+energy minus start (J),1000 × nominal damping,0.83,-33.81508
+energy minus start (J),1000 × nominal damping,0.86,-36.71137
+energy minus start (J),1000 × nominal damping,0.87,-37.86082
+energy minus start (J),1000 × nominal damping,0.9,-42.04802
+energy minus start (J),1000 × nominal damping,0.91,-43.74222
+energy minus start (J),1000 × nominal damping,0.93,-47.68547
+energy minus start (J),1000 × nominal damping,0.94,-49.97487
+energy minus start (J),1000 × nominal damping,0.97,-58.38483
+energy minus start (J),1000 × nominal damping,0.98,-61.78515
+energy minus start (J),1000 × nominal damping,1,-69.64404
+energy minus start (J),1000 × nominal damping,1.01,-74.16064
+energy minus start (J),1000 × nominal damping,1.04,-90.42074
+energy minus start (J),1000 × nominal damping,1.05,-96.84514
+energy minus start (J),1000 × nominal damping,1.08,-119.5266
+energy minus start (J),1000 × nominal damping,1.09,-128.3008
+energy minus start (J),1000 × nominal damping,1.11,-147.7613
+energy minus start (J),1000 × nominal damping,1.12,-158.4543
+energy minus start (J),1000 × nominal damping,1.15,-194.217
+energy minus start (J),1000 × nominal damping,1.16,-207.2481
+energy minus start (J),1000 × nominal damping,1.19,-248.779
+energy minus start (J),1000 × nominal damping,1.2,-263.1284
+energy minus start (J),1000 × nominal damping,1.22,-291.9169
+energy minus start (J),1000 × nominal damping,1.23,-306.1118
+energy minus start (J),1000 × nominal damping,1.26,-346.4809
+energy minus start (J),1000 × nominal damping,1.27,-358.8583
+energy minus start (J),1000 × nominal damping,1.3,-391.7534
+energy minus start (J),1000 × nominal damping,1.31,-401.1863
+energy minus start (J),1000 × nominal damping,1.33,-417.7139
+energy minus start (J),1000 × nominal damping,1.34,-424.8439
+energy minus start (J),1000 × nominal damping,1.37,-442.1065
+energy minus start (J),1000 × nominal damping,1.38,-446.6316
+energy minus start (J),1000 × nominal damping,1.41,-457.1973
+energy minus start (J),1000 × nominal damping,1.42,-459.8762
+energy minus start (J),1000 × nominal damping,1.44,-464.2393
+energy minus start (J),1000 × nominal damping,1.45,-466.0046
+energy minus start (J),1000 × nominal damping,1.48,-470.0607
+energy minus start (J),1000 × nominal damping,1.49,-471.1007
+energy minus start (J),1000 × nominal damping,1.51,-472.8655
+energy minus start (J),1000 × nominal damping,1.52,-473.632
+energy minus start (J),1000 × nominal damping,1.55,-475.6711
+energy minus start (J),1000 × nominal damping,1.56,-476.3084
+energy minus start (J),1000 × nominal damping,1.59,-478.2309
+energy minus start (J),1000 × nominal damping,1.6,-478.8984
+energy minus start (J),1000 × nominal damping,1.62,-480.3021
+energy minus start (J),1000 × nominal damping,1.63,-481.0442
+energy minus start (J),1000 × nominal damping,1.66,-483.4505
+energy minus start (J),1000 × nominal damping,1.67,-484.3137
+energy minus start (J),1000 × nominal damping,1.7,-487.0771
+energy minus start (J),1000 × nominal damping,1.71,-488.0511
+energy minus start (J),1000 × nominal damping,1.73,-490.0664
+energy minus start (J),1000 × nominal damping,1.74,-491.1029
+energy minus start (J),1000 × nominal damping,1.77,-494.2967
+energy minus start (J),1000 × nominal damping,1.78,-495.3804
+energy minus start (J),1000 × nominal damping,1.81,-498.6504
+energy minus start (J),1000 × nominal damping,1.82,-499.7378
+energy minus start (J),1000 × nominal damping,1.84,-501.8938
+energy minus start (J),1000 × nominal damping,1.85,-502.9576
+energy minus start (J),1000 × nominal damping,1.88,-506.067
+energy minus start (J),1000 × nominal damping,1.89,-507.0699
+energy minus start (J),1000 × nominal damping,1.92,-509.9558
+energy minus start (J),1000 × nominal damping,1.93,-510.8726
+energy minus start (J),1000 × nominal damping,1.95,-512.6328
+energy minus start (J),1000 × nominal damping,1.96,-513.4748
+energy minus start (J),1000 × nominal damping,1.99,-515.8429
+energy minus start (J),1000 × nominal damping,2,-516.579
+energy minus start (J),1000 × nominal damping,2.02,-517.9718
+energy minus start (J),1000 × nominal damping,2.03,-518.629
+energy minus start (J),1000 × nominal damping,2.06,-520.4493
+energy minus start (J),1000 × nominal damping,2.07,-521.0077
+energy minus start (J),1000 × nominal damping,2.1,-522.5494
+energy minus start (J),1000 × nominal damping,2.11,-523.0219
+energy minus start (J),1000 × nominal damping,2.13,-523.9112
+energy minus start (J),1000 × nominal damping,2.14,-524.3302
+energy minus start (J),1000 × nominal damping,2.17,-525.499
+energy minus start (J),1000 × nominal damping,2.18,-525.8633
+energy minus start (J),1000 × nominal damping,2.21,-526.8983
+energy minus start (J),1000 × nominal damping,2.22,-527.2283
+energy minus start (J),1000 × nominal damping,2.24,-527.8736
+energy minus start (J),1000 × nominal damping,2.25,-528.1916
+energy minus start (J),1000 × nominal damping,2.28,-529.1428
+energy minus start (J),1000 × nominal damping,2.29,-529.4634
+energy minus start (J),1000 × nominal damping,2.32,-530.4552
+energy minus start (J),1000 × nominal damping,2.33,-530.8005
+energy minus start (J),1000 × nominal damping,2.35,-531.5219
+energy minus start (J),1000 × nominal damping,2.36,-531.9012
+energy minus start (J),1000 × nominal damping,2.39,-533.1332
+energy minus start (J),1000 × nominal damping,2.4,-533.5812
+energy minus start (J),1000 × nominal damping,2.43,-535.0656
+energy minus start (J),1000 × nominal damping,2.44,-535.6146
+energy minus start (J),1000 × nominal damping,2.46,-536.8093
+energy minus start (J),1000 × nominal damping,2.47,-537.4607
+energy minus start (J),1000 × nominal damping,2.5,-539.6697
+energy minus start (J),1000 × nominal damping,2.51,-540.5032
+energy minus start (J),1000 × nominal damping,2.53,-542.341
+energy minus start (J),1000 × nominal damping,2.54,-543.3548
+energy minus start (J),1000 × nominal damping,2.57,-546.8395
+energy minus start (J),1000 × nominal damping,2.58,-548.169
+energy minus start (J),1000 × nominal damping,2.61,-552.7573
+energy minus start (J),1000 × nominal damping,2.62,-554.5126
+energy minus start (J),1000 × nominal damping,2.64,-558.4136
+energy minus start (J),1000 × nominal damping,2.65,-560.5781
+energy minus start (J),1000 × nominal damping,2.68,-568.0499
+energy minus start (J),1000 × nominal damping,2.69,-570.9031
+energy minus start (J),1000 × nominal damping,2.72,-580.7121
+energy minus start (J),1000 × nominal damping,2.73,-584.4378
+energy minus start (J),1000 × nominal damping,2.75,-592.6443
+energy minus start (J),1000 × nominal damping,2.76,-597.1475
+energy minus start (J),1000 × nominal damping,2.79,-612.3757
+energy minus start (J),1000 × nominal damping,2.8,-618.0506
+energy minus start (J),1000 × nominal damping,2.83,-636.9273
+energy minus start (J),1000 × nominal damping,2.84,-643.8325
+energy minus start (J),1000 × nominal damping,2.86,-658.5182
+energy minus start (J),1000 × nominal damping,2.87,-666.2694
+energy minus start (J),1000 × nominal damping,2.9,-690.8824
+energy minus start (J),1000 × nominal damping,2.91,-699.4354
+energy minus start (J),1000 × nominal damping,2.94,-725.5773
+energy minus start (J),1000 × nominal damping,2.95,-734.2956
+energy minus start (J),1000 × nominal damping,2.97,-751.4396
+energy minus start (J),1000 × nominal damping,2.98,-759.7669
+energy minus start (J),1000 × nominal damping,3.01,-783.2349
+energy minus start (J),1000 × nominal damping,3.02,-790.43
+energy minus start (J),1000 × nominal damping,3.04,-803.7167
+energy minus start (J),1000 × nominal damping,3.05,-809.7759
+energy minus start (J),1000 × nominal damping,3.08,-825.5486
+energy minus start (J),1000 × nominal damping,3.09,-830.0162
+energy minus start (J),1000 × nominal damping,3.12,-841.2121
+energy minus start (J),1000 × nominal damping,3.13,-844.2663
+energy minus start (J),1000 × nominal damping,3.15,-849.4785
+energy minus start (J),1000 × nominal damping,3.16,-851.6795
+energy minus start (J),1000 × nominal damping,3.19,-856.9184
+energy minus start (J),1000 × nominal damping,3.2,-858.2781
+energy minus start (J),1000 × nominal damping,3.23,-861.4598
+energy minus start (J),1000 × nominal damping,3.24,-862.2766
+energy minus start (J),1000 × nominal damping,3.26,-863.6325
+energy minus start (J),1000 × nominal damping,3.27,-864.1968
+energy minus start (J),1000 × nominal damping,3.3,-865.5648
+energy minus start (J),1000 × nominal damping,3.31,-865.9426
+energy minus start (J),1000 × nominal damping,3.34,-866.9426
+energy minus start (J),1000 × nominal damping,3.35,-867.2503
+energy minus start (J),1000 × nominal damping,3.37,-867.8539
+energy minus start (J),1000 × nominal damping,3.38,-868.1567
+energy minus start (J),1000 × nominal damping,3.41,-869.0992
+energy minus start (J),1000 × nominal damping,3.42,-869.4307
+energy minus start (J),1000 × nominal damping,3.45,-870.493
+energy minus start (J),1000 × nominal damping,3.46,-870.8715
+energy minus start (J),1000 × nominal damping,3.48,-871.6663
+energy minus start (J),1000 × nominal damping,3.49,-872.0823
+energy minus start (J),1000 × nominal damping,3.52,-873.4013
+energy minus start (J),1000 × nominal damping,3.53,-873.8629
+energy minus start (J),1000 × nominal damping,3.55,-874.816
+energy minus start (J),1000 × nominal damping,3.56,-875.3062
+energy minus start (J),1000 × nominal damping,3.59,-876.8237
+energy minus start (J),1000 × nominal damping,3.6,-877.3432
+energy minus start (J),1000 × nominal damping,3.63,-878.9353
+energy minus start (J),1000 × nominal damping,3.64,-879.4756
+energy minus start (J),1000 × nominal damping,3.66,-880.5683
+energy minus start (J),1000 × nominal damping,3.67,-881.1202
+energy minus start (J),1000 × nominal damping,3.7,-882.796
+energy minus start (J),1000 × nominal damping,3.71,-883.3612
+energy minus start (J),1000 × nominal damping,3.74,-885.0771
+energy minus start (J),1000 × nominal damping,3.75,-885.6566
+energy minus start (J),1000 × nominal damping,3.77,-886.829
+energy minus start (J),1000 × nominal damping,3.78,-887.4228
+energy minus start (J),1000 × nominal damping,3.81,-889.241
+energy minus start (J),1000 × nominal damping,3.82,-889.8617
+energy minus start (J),1000 × nominal damping,3.85,-891.7793
+energy minus start (J),1000 × nominal damping,3.86,-892.4401
+energy minus start (J),1000 × nominal damping,3.88,-893.8009
+energy minus start (J),1000 × nominal damping,3.89,-894.5032
+energy minus start (J),1000 × nominal damping,3.92,-896.714
+energy minus start (J),1000 × nominal damping,3.93,-897.4906
+energy minus start (J),1000 × nominal damping,3.96,-899.9625
+energy minus start (J),1000 × nominal damping,3.97,-900.84
+energy minus start (J),1000 × nominal damping,3.99,-902.6875
+energy minus start (J),1000 × nominal damping,4,-903.6618
+energy minus start (J),1000 × nominal damping,4.03,-906.8163
+energy minus start (J),1000 × nominal damping,4.04,-907.9536
+energy minus start (J),1000 × nominal damping,4.06,-910.3739
+energy minus start (J),1000 × nominal damping,4.07,-911.663
+energy minus start (J),1000 × nominal damping,4.1,-915.8857
+energy minus start (J),1000 × nominal damping,4.11,-917.4234
+energy minus start (J),1000 × nominal damping,4.14,-922.4798
+energy minus start (J),1000 × nominal damping,4.15,-924.3264
+energy minus start (J),1000 × nominal damping,4.17,-928.2861
+energy minus start (J),1000 × nominal damping,4.18,-930.4078
+energy minus start (J),1000 × nominal damping,4.21,-937.392
+energy minus start (J),1000 × nominal damping,4.22,-939.9406
+energy minus start (J),1000 × nominal damping,4.25,-948.3044
+energy minus start (J),1000 × nominal damping,4.26,-951.3436
+energy minus start (J),1000 × nominal damping,4.28,-957.817
+energy minus start (J),1000 × nominal damping,4.29,-961.2555
+energy minus start (J),1000 × nominal damping,4.32,-972.3904
+energy minus start (J),1000 × nominal damping,4.33,-976.3739
+energy minus start (J),1000 × nominal damping,4.36,-989.1058
+energy minus start (J),1000 × nominal damping,4.37,-993.5942
+energy minus start (J),1000 × nominal damping,4.39,-1002.895
+energy minus start (J),1000 × nominal damping,4.4,-1007.688
+energy minus start (J),1000 × nominal damping,4.43,-1022.489
+energy minus start (J),1000 × nominal damping,4.44,-1027.515
+energy minus start (J),1000 × nominal damping,4.47,-1042.636
+energy minus start (J),1000 × nominal damping,4.48,-1047.629
+energy minus start (J),1000 × nominal damping,4.5,-1057.433
+energy minus start (J),1000 × nominal damping,4.51,-1062.206
+energy minus start (J),1000 × nominal damping,4.54,-1075.809
+energy minus start (J),1000 × nominal damping,4.55,-1080.055
+energy minus start (J),1000 × nominal damping,4.57,-1088.043
+energy minus start (J),1000 × nominal damping,4.58,-1091.767
+energy minus start (J),1000 × nominal damping,4.61,-1101.796
+energy minus start (J),1000 × nominal damping,4.62,-1104.75
+energy minus start (J),1000 × nominal damping,4.65,-1112.466
+energy minus start (J),1000 × nominal damping,4.66,-1114.67
+energy minus start (J),1000 × nominal damping,4.68,-1118.56
+energy minus start (J),1000 × nominal damping,4.69,-1120.262
+energy minus start (J),1000 × nominal damping,4.72,-1124.492
+energy minus start (J),1000 × nominal damping,4.73,-1125.641
+energy minus start (J),1000 × nominal damping,4.76,-1128.422
+energy minus start (J),1000 × nominal damping,4.77,-1129.157
+energy minus start (J),1000 × nominal damping,4.79,-1130.387
+energy minus start (J),1000 × nominal damping,4.8,-1130.897
+energy minus start (J),1000 × nominal damping,4.83,-1132.092
+energy minus start (J),1000 × nominal damping,4.84,-1132.399
+energy minus start (J),1000 × nominal damping,4.87,-1133.122
+energy minus start (J),1000 × nominal damping,4.88,-1133.312
+energy minus start (J),1000 × nominal damping,4.9,-1133.643
+energy minus start (J),1000 × nominal damping,4.91,-1133.789
+energy minus start (J),1000 × nominal damping,4.94,-1134.19
+energy minus start (J),1000 × nominal damping,4.95,-1134.318
+energy minus start (J),1000 × nominal damping,4.98,-1134.718
+energy minus start (J),1000 × nominal damping,4.99,-1134.861
+energy minus start (J),1000 × nominal damping,5.01,-1135.171
+energy minus start (J),1000 × nominal damping,5.02,-1135.339
+energy minus start (J),1000 × nominal damping,5.05,-1135.908
+energy minus start (J),1000 × nominal damping,5.06,-1136.121
+energy minus start (J),1000 × nominal damping,5.08,-1136.586
+energy minus start (J),1000 × nominal damping,5.09,-1136.839
+energy minus start (J),1000 × nominal damping,5.12,-1137.685
+energy minus start (J),1000 × nominal damping,5.13,-1137.996
+energy minus start (J),1000 × nominal damping,5.16,-1139.023
+energy minus start (J),1000 × nominal damping,5.17,-1139.398
+energy minus start (J),1000 × nominal damping,5.19,-1140.196
+energy minus start (J),1000 × nominal damping,5.2,-1140.621
+energy minus start (J),1000 × nominal damping,5.23,-1142.002
+energy minus start (J),1000 × nominal damping,5.24,-1142.499
+energy minus start (J),1000 × nominal damping,5.27,-1144.107
+energy minus start (J),1000 × nominal damping,5.28,-1144.683
+energy minus start (J),1000 × nominal damping,5.3,-1145.901
+energy minus start (J),1000 × nominal damping,5.31,-1146.544
+energy minus start (J),1000 × nominal damping,5.34,-1148.616
+energy minus start (J),1000 × nominal damping,5.35,-1149.357
+energy minus start (J),1000 × nominal damping,5.38,-1151.745
+energy minus start (J),1000 × nominal damping,5.39,-1152.599
+energy minus start (J),1000 × nominal damping,5.41,-1154.401
+energy minus start (J),1000 × nominal damping,5.42,-1155.352
+energy minus start (J),1000 × nominal damping,5.45,-1158.414
+energy minus start (J),1000 × nominal damping,5.46,-1159.509
+energy minus start (J),1000 × nominal damping,5.49,-1163.038
+energy minus start (J),1000 × nominal damping,5.5,-1164.3
+energy minus start (J),1000 × nominal damping,5.52,-1166.96
+energy minus start (J),1000 × nominal damping,5.53,-1168.36
+energy minus start (J),1000 × nominal damping,5.56,-1172.862
+energy minus start (J),1000 × nominal damping,5.57,-1174.466
+energy minus start (J),1000 × nominal damping,5.59,-1177.837
+energy minus start (J),1000 × nominal damping,5.6,-1179.606
+energy minus start (J),1000 × nominal damping,5.63,-1185.253
+energy minus start (J),1000 × nominal damping,5.64,-1187.251
+energy minus start (J),1000 × nominal damping,5.67,-1193.59
+energy minus start (J),1000 × nominal damping,5.68,-1195.817
+energy minus start (J),1000 × nominal damping,5.7,-1200.436
+energy minus start (J),1000 × nominal damping,5.71,-1202.825
+energy minus start (J),1000 × nominal damping,5.74,-1210.284
+energy minus start (J),1000 × nominal damping,5.75,-1212.858
+energy minus start (J),1000 × nominal damping,5.78,-1220.794
+energy minus start (J),1000 × nominal damping,5.79,-1223.496
+energy minus start (J),1000 × nominal damping,5.81,-1228.954
+energy minus start (J),1000 × nominal damping,5.82,-1231.699
+energy minus start (J),1000 × nominal damping,5.85,-1239.923
+energy minus start (J),1000 × nominal damping,5.86,-1242.639
+energy minus start (J),1000 × nominal damping,5.89,-1250.621
+energy minus start (J),1000 × nominal damping,5.9,-1253.204
+energy minus start (J),1000 × nominal damping,5.92,-1258.217
+energy minus start (J),1000 × nominal damping,5.93,-1260.635
+energy minus start (J),1000 × nominal damping,5.96,-1267.477
+energy minus start (J),1000 × nominal damping,5.97,-1269.605
+energy minus start (J),1000 × nominal damping,6,-1275.49

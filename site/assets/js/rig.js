@@ -17,7 +17,7 @@ export function rig(host, { extent, rail = null, target = 0, color = 'a', label 
   }
   svg('line', { x1: sx(target), x2: sx(target), y1: 12, y2: FLOOR + 14, stroke: 'var(--ok)', 'stroke-dasharray': '4 5' }, root);
   const group = svg('g', {}, root);
-  svg('rect', { x: -28, y: FLOOR - 14, width: 56, height: 22, rx: 4, fill: `var(--${color})` }, group);
+  svg('rect', { x: -28, y: FLOOR - 14, width: 56, height: 22, rx: 4, fill: `var(--${color === 'b' ? 's2' : 's1'})` }, group);
   for (const x of [-18, 18]) svg('circle', { cx: x, cy: FLOOR + 9, r: 5, fill: 'var(--muted)' }, group);
   const rod = svg('line', { x1: 0, y1: FLOOR - 14, stroke: 'var(--text)', 'stroke-width': 5, 'stroke-linecap': 'round' }, group);
   const mass = svg('circle', { r: 11, fill: 'var(--text)' }, group);

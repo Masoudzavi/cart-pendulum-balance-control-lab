@@ -1,0 +1,7 @@
+panel,series,x,y
+A entries ×1000,historical,"A(3,4)",0.08163265
+A entries ×1000,historical,"A(4,3)",0.8163265
+A entries ×1000,corrected,"A(3,4)",-0.08163265
+A entries ×1000,corrected,"A(4,3)",-0.8163265
+slow pole ×1000,historical,0,-2.562359
+slow pole ×1000,corrected,1,-1.111111

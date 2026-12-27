@@ -1,0 +1,11 @@
+panel,series,x,y
+peak force (N),PP,24.56,3.573191
+peak force (N),LQR R=0.01,25.26,5
+peak force (N),LQR R=0.09,44.25,1.666667
+peak force (N),LQR R=0.1,45.43,1.581139
+peak force (N),LQR R=0.2,54,1.118034
+RMS force,PP,PP,0.8350773
+RMS force,LQR R=0.01,LQR R=0.01,0.7107995
+RMS force,LQR R=0.09,LQR R=0.09,0.3179938
+RMS force,LQR R=0.1,LQR R=0.1,0.3058282
+RMS force,LQR R=0.2,LQR R=0.2,0.2364619

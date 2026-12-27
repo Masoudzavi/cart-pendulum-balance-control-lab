@@ -1,5 +1,6 @@
 // Small SVG line charts. Colours come from CSS variables, so both themes share one drawing.
 const NS = 'http://www.w3.org/2000/svg';
+const VARS = { a: 's1', b: 's2', ok: 's3' };
 const W = 560, H = 300, M = { l: 62, r: 14, t: 12, b: 40 };
 
 export function svg(tag, attrs = {}, parent = null, text = null) {
@@ -88,7 +89,7 @@ export function chart(host, spec) {
     svg('text', { x: W - M.r - 4, y: sy(l.y) - 4, 'text-anchor': 'end', fill: 'var(--bad)', 'font-size': 12 }, root, l.name);
   }
   for (const s of spec.series) {
-    const color = `var(--${s.color ?? 'a'})`;
+    const color = `var(--${VARS[s.color ?? 'a']})`;
     const points = s.points.filter((p) => p.every(Number.isFinite));
     if (s.markers) {
       for (const [x, y] of points) {
@@ -106,11 +107,36 @@ export function chart(host, spec) {
   for (const s of spec.series) {
     const item = document.createElement('span');
     item.textContent = s.markers ? `${s.name} (${s.markers === 'x' ? '×' : '○'})` : s.name;
-    item.style.setProperty('--c', `var(--${s.color ?? 'a'})`);
+    item.style.setProperty('--c', `var(--${VARS[s.color ?? 'a']})`);
     if (s.dash) item.className = 'dash';
     legend.append(item);
   }
   figure.append(legend);
+
+  // pointing at a line chart reads the nearest values; the table below the charts gives them without a pointer
+  const lines = spec.series.filter((s) => !s.markers);
+  if (lines.length) {
+    const readout = document.createElement('p');
+    readout.className = 'readout';
+    readout.setAttribute('aria-hidden', 'true');
+    const guide = svg('line', { y1: M.t, y2: H - M.b, stroke: 'var(--muted)', 'stroke-dasharray': '2 3', visibility: 'hidden' }, root);
+    root.addEventListener('pointermove', (e) => {
+      const box = root.getBoundingClientRect();
+      const px = Math.max(M.l, Math.min(W - M.r, ((e.clientX - box.left) / box.width) * W));
+      const at = x0 + ((px - M.l) / (W - M.l - M.r)) * (x1 - x0);
+      const values = lines.map((s) => {
+        let best = null;
+        for (const p of s.points) if (!best || Math.abs(tx(p[0]) - at) < Math.abs(tx(best[0]) - at)) best = p;
+        return best && Math.abs(tx(best[0]) - at) <= (x1 - x0) * 0.02 ? `${s.name} ${format(best[1])}` : null;
+      }).filter(Boolean);
+      guide.setAttribute('x1', px);
+      guide.setAttribute('x2', px);
+      guide.setAttribute('visibility', 'visible');
+      readout.textContent = `${format(spec.logX ? 10 ** at : at)}: ${values.join(' · ')}`;
+    });
+    root.addEventListener('pointerleave', () => { guide.setAttribute('visibility', 'hidden'); readout.textContent = ''; });
+    figure.append(readout);
+  }
   host.append(figure);
 
   const line = spec.time ? svg('line', { y1: M.t, y2: H - M.b, stroke: 'var(--text)', 'stroke-width': 1, opacity: 0.7 }, root) : null;

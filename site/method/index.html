@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method and data · Balance Control Lab</title>
+<meta name="description" content="Solvers, reproducibility, data files and checks.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">Balance Control Lab</a>
+<nav aria-label="Sections"><a href="../learn/index.html">Learn</a><a href="../labs/index.html">Labs</a><a href="../gallery/index.html">Gallery</a><a href="../research/index.html">Research</a><a href="../reference/index.html">Reference</a><a href="../method/index.html" aria-current="page">Method</a><button type="button" id="theme" hidden>Theme</button></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Method and data</h1>
+<div class="prose">
+<h2>Solvers</h2>
+<p>The reference is SciPy's DOP853 with relative tolerance 1e-9 and absolute tolerance 1e-11. Integration is split at sample instants and pulse edges. Limit crossings are located by events and by checking turning points inside a step. The browser uses fixed-step RK4 at 10 ms or less, tested against the reference; in saturated cases limit times agree to about 10 µs.</p>
+<h2>Reproduce</h2>
+<p>With the repository cloned:</p>
+<pre tabindex="0">python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.lock
+python -m pytest -q
+node --test tests/js/*.test.mjs
+python scripts/build_data.py
+python scripts/render_figures.py
+python scripts/build_site.py
+python -m http.server --directory site</pre>
+<p>The pages load their data with <code>fetch</code>, so open them through a web server, not as files.</p>
+<h2>Data files</h2>
+<p>Each run stores its identifier, evidence label, plant, controller, initial state, inputs, limits, solver settings, terminal event, metrics and trace. Metrics come from the full 10 ms trace; the stored trace is thinned but keeps the first and last samples and every interval's extremes. <a href="../data/manifest.json">manifest.json</a> lists a SHA-256 for every file.</p>
+<ul>
+<li>Step benchmark: <a href="../data/benchmark.json">JSON</a>, <a href="../data/benchmark.csv">summary</a>, <a href="../data/benchmark_traces.csv">traces</a></li>
+<li>Constraint cases: <a href="../data/stress.json">JSON</a>, <a href="../data/stress.csv">summary</a></li>
+<li>Threshold sweep, 300 cases: <a href="../data/threshold_sweep.json">JSON</a>, <a href="../data/threshold_sweep.csv">CSV</a></li>
+<li>Disturbance: <a href="../data/disturbance.json">JSON</a>, <a href="../data/disturbance.csv">summary</a></li>
+<li>Sampling: <a href="../data/sampling.json">JSON</a>, <a href="../data/sampling.csv">summary</a></li>
+<li>Mismatch: <a href="../data/mismatch.json">JSON</a>, <a href="../data/mismatch.csv">CSV</a></li>
+<li>Estimation: <a href="../data/estimation.json">JSON</a>, <a href="../data/estimation.csv">summary</a></li>
+<li>Angle-only: <a href="../data/angle_only.json">JSON</a>, <a href="../data/angle_only.csv">summary</a></li>
+</ul>
+<h2>Browser runs</h2>
+<p>A run made on a lab page has an identifier beginning with <code>web-</code>, derived from its configuration. Its JSON download contains that configuration and every 10 ms sample.</p>
+</div>
+
+</main>
+<footer><div class="wrap"><p>Independent engineering project by Masoud Esmaeili, 2026, extending an earlier university study with a textbook-derived parameter set. All results are numerical simulation; nothing here was measured on hardware.</p></div></footer>
+</body>
+</html>

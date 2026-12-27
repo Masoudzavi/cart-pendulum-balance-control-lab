@@ -1,0 +1,21 @@
+<!--
+title: Balance a falling system
+question: Why is standing a pole up so different from letting it hang?
+lab: mechanics
+-->
+<h2>Predict</h2>
+<p>The pole leans to the left. To catch it, which way should you first push the cart?</p>
+<h2>The idea</h2>
+<p>A hanging pendulum returns by itself: gravity pulls it back to the lowest point. Upright is also a point of balance, but any lean is amplified by gravity. Nothing returns unless something acts.</p>
+<figure><img class="only-dark" src="../assets/figures/fig01-dark.svg" alt="Cart, pole and sign convention"><img class="only-light" src="../assets/figures/fig01-light.svg" alt="Cart, pole and sign convention"><figcaption>The sign convention used everywhere: position and force positive to the right, angle counter-clockwise from upright.</figcaption></figure>
+<h2>The mathematics</h2>
+<p>Two different lists matter. The <strong>state</strong> $x=[p,\theta,v,\omega]$ (cart position, pole angle, and their rates) is everything needed to predict the motion. An <strong>output</strong> is what you choose to look at or measure, for example only $\theta$. Keeping the pole upright is a statement about one output. Keeping the system under control is a statement about all four states.</p>
+<p>Near upright and for a short time, a lean grows like $e^{\lambda t}$ with $\lambda = {{pole}}\,\mathrm{s^{-1}}$: it doubles roughly every {{doubling}} s.</p>
+<h2>Experiment</h2>
+<p>Hold the arrow buttons or keys to push with 150 N. The simulation runs at half speed. The run ends if the pole passes 30° or the cart reaches the end of the rail. There is also a scripted controller, so the experiment can be watched instead of played.</p>
+<div id="xp-manual" data-experiment="manual"></div>
+<h2>What it shows, and what it does not</h2>
+<p>You push <em>towards</em> the side the pole leans to, moving the support back under it. Keeping the pole up for a while is possible; keeping the cart from wandering at the same time is much harder. That is a preview of the last lessons. This is a game of reaction time on a simulated plant, not a measure of what a controller can do.</p>
+<h2>Exercise</h2>
+<p>The pole is exactly upright and at rest, but the cart is 2 m from where you want it. Which way do you push first?</p>
+<details><summary>Show answer</summary><p>Away from the target. A push towards the left makes the pole lean right, and the cart must then travel right to catch it. Lesson 5 shows that this initial wrong-way motion is built into the transfer function.</p></details>

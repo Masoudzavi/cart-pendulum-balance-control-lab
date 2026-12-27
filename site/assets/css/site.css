@@ -1,7 +1,7 @@
 /* Balance Control Lab. Dark is the default; light follows the system setting or the toggle. */
-:root{color-scheme:dark;--bg:#0a1220;--panel:#101b2c;--raised:#15243a;--line:#293a50;--control:#5b7392;--text:#eef4fc;--muted:#a9bad0;--a:#6bb7ff;--b:#ffc06d;--ok:#4adbb6;--bad:#ff917f;--on-a:#081526;--plane:#0b1524;
+:root{color-scheme:dark;--bg:#0a1220;--panel:#101b2c;--raised:#15243a;--line:#293a50;--control:#5b7392;--text:#eef4fc;--muted:#a9bad0;--a:#6bb7ff;--b:#ffc06d;--ok:#4adbb6;--bad:#ff917f;--on-a:#081526;--plane:#0b1524;--s1:#338ced;--s2:#e76624;--s3:#00a888;
 --mono:"Cascadia Mono",ui-monospace,Consolas,monospace}
-:root[data-theme=light]{color-scheme:light;--bg:#edf3f9;--panel:#fff;--raised:#e8f0f9;--line:#bdcddd;--control:#6a8099;--text:#152638;--muted:#4e6278;--a:#1c5fa8;--b:#8e5300;--ok:#00705a;--bad:#b02e1f;--on-a:#fff;--plane:#f4f8fc}
+:root[data-theme=light]{color-scheme:light;--bg:#edf3f9;--panel:#fff;--raised:#e8f0f9;--line:#bdcddd;--control:#6a8099;--text:#152638;--muted:#4e6278;--a:#1c5fa8;--b:#8e5300;--ok:#00705a;--bad:#b02e1f;--on-a:#fff;--plane:#f4f8fc;--s1:#1f74d6;--s2:#c94f0a;--s3:#00876d}
 *{box-sizing:border-box}
 html{scroll-padding-top:12px}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,"Segoe UI",sans-serif;overflow-wrap:break-word}
@@ -66,7 +66,8 @@ figcaption{font-size:14px;margin-top:10px}figcaption p{margin-bottom:6px}
 .rig{width:100%;height:auto;display:block;background:var(--plane);border:1px solid var(--line);border-radius:8px}
 .lane{margin-bottom:10px}
 .lane-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
-.lane-head b.a{color:var(--a)}.lane-head b.b{color:var(--b)}
+.lane-head b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;background:var(--s1)}.lane-head b.b::before{background:var(--s2)}
+.readout{font:12px var(--mono);color:var(--text);min-height:1.5em;margin:2px 0 0}
 .player{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
 .player input[type=range]{flex:1;min-width:160px;min-height:44px}
 .player select{width:auto}

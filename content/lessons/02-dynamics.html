@@ -1,0 +1,25 @@
+<!--
+title: From forces to dynamics
+question: How does one force move both the cart and the pole?
+lab: mechanics
+-->
+<h2>Predict</h2>
+<p>With no force and no friction, what happens to the total energy while the pole falls?</p>
+<h2>The idea</h2>
+<p>The cart and the pole share momentum. Pushing the cart swings the pole; a swinging pole pushes back on the cart. The two accelerations must be solved for together.</p>
+<figure><img class="only-dark" src="../assets/figures/fig02-dark.svg" alt="Energy of the free pendulum, with and without damping"><img class="only-light" src="../assets/figures/fig02-light.svg" alt="Energy of the free pendulum, with and without damping"><figcaption>Without damping the energy stays constant; damping only removes it.</figcaption></figure>
+<h2>The mathematics</h2>
+<p>The pole has mass $m$, inertia $J$ about its centre of mass, and that centre is $l$ from the pivot, at $(p-l\sin\theta,\; l\cos\theta)$. With $M_t=M+m$, $J_t=J+ml^2$ and $h=ml$:</p>
+$$T=\tfrac12M_tv^2-h\cos\theta\,v\omega+\tfrac12J_t\omega^2,\qquad V=hg\cos\theta$$
+<p>Lagrange's equations with force $F$ and damping $-cv$, $-\gamma\omega$ give</p>
+$$M_t\dot v-h\cos\theta\,\dot\omega+h\sin\theta\,\omega^2=F-cv$$
+$$-h\cos\theta\,\dot v+J_t\dot\omega-hg\sin\theta=-\gamma\omega$$
+<p>The matrix multiplying $(\dot v,\dot\omega)$ has determinant $M_tJ_t-h^2\cos^2\theta>0$, so the accelerations exist at every angle. Differentiating $E=T+V$ and substituting gives $\dot E=Fv-cv^2-\gamma\omega^2$, a check that any implementation must pass.</p>
+<h2>Experiment</h2>
+<p>Release the pole, then add force or damping. The two energy curves are computed independently: one from the state, one by adding up work and losses.</p>
+<div id="xp-energy" data-experiment="energy"></div>
+<h2>What it shows, and what it does not</h2>
+<p>Energy is conserved only without force and damping. The agreement of the two curves tests the equations and the integration; it says nothing about whether the model matches a real rig, which would also have dry friction, flexibility and a motor with its own dynamics.</p>
+<h2>Exercise</h2>
+<p>Why is $\dot E$ never positive when $F=0$?</p>
+<details><summary>Show answer</summary><p>Then $\dot E=-cv^2-\gamma\omega^2$, a sum of negative squares, since $c$ and $\gamma$ are positive. Gravity and the coupling only move energy between forms.</p></details>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research summary · Balance Control Lab</title>
+<meta name="description" content="Question, method, results and what they do not show.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">Balance Control Lab</a>
+<nav aria-label="Sections"><a href="../learn/index.html">Learn</a><a href="../labs/index.html">Labs</a><a href="../gallery/index.html">Gallery</a><a href="../research/index.html" aria-current="page">Research</a><a href="../reference/index.html">Reference</a><a href="../method/index.html">Method</a><button type="button" id="theme" hidden>Theme</button></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Research summary</h1>
+<div class="prose">
+<p class="lede">Can a force on the cart stabilise the pendulum, follow a position command and respect physical limits at once, and what happens if only the pole angle is controlled?</p>
+<h2>Method</h2>
+<p>The nonlinear equations are derived from the energies, linearised about upright and checked by finite differences and an energy identity. Gains are computed in Python. Runs use an adaptive eighth-order solver; the browser engine uses fixed-step RK4 and is tested against it.</p>
+<h2>Results</h2>
+<div class="table" tabindex="0" role="group" aria-label="Step results"><table><thead><tr><th>1 m step, nonlinear plant, no limits</th><th>2 % settling (s)</th><th>Peak force (N)</th><th>Overshoot (%)</th></tr></thead><tbody>
+<tr><td>Pole placement</td><td>24.56</td><td>3.573</td><td>4.91</td></tr>
+<tr><td>LQR R = 0.01</td><td>25.26</td><td>5.000</td><td>2.95</td></tr>
+<tr><td>LQR R = 0.09</td><td>44.25</td><td>1.667</td><td>3.82</td></tr>
+<tr><td>LQR R = 0.1</td><td>45.43</td><td>1.581</td><td>3.85</td></tr>
+<tr><td>LQR R = 0.2</td><td>54.00</td><td>1.118</td><td>3.98</td></tr>
+</tbody></table></div>
+<ul>
+<li>The right-half-plane pole (2.682873 1/s) and zero (2.086969 1/s) are close, which bounds the peak sensitivity of a position-only, single-input loop below by 8.004. This bound does not apply to full-state feedback.</li>
+<li>Under limits, outcome depends on which limit binds: rail length for one design, force for another. Below 77.2 N a fall from 5° cannot even be reversed.</li>
+<li>Pole placement tolerates only about 7 % extra pendulum mass with unchanged gains; LQR R = 0.01 stays linearly stable up to a factor of 2.24.</li>
+<li>Sampled control loses stability above 0.188 s for pole placement and 0.382 s for LQR R = 0.01.</li>
+<li>With sensor noise, measuring position alone costs 36.8 N RMS against 6.3 N with the angle measured too.</li>
+</ul>
+<h2>Evidence labels</h2>
+<div class="table"><table><tbody>
+<tr><th scope="row">H</th><td>Historical: the original study's linear matrix and gains.</td></tr>
+<tr><th scope="row">C</th><td>Corrected linear model.</td></tr>
+<tr><th scope="row">N</th><td>Exact nonlinear plant with stated limits.</td></tr>
+<tr><th scope="row">X</th><td>Extension added here: limits sweep, disturbance, sampling, mismatch, estimation.</td></tr>
+</tbody></table></div>
+<h2>Reconciliation with the original study</h2>
+<p>The original linear matrix has positive cross-damping terms; the equations give negative ones, as does the textbook publisher's <a href="https://www.cds.caltech.edu/~murray/FBS/Errata:_In_Example_6.7,_the_A_matrix_has_an_error_in_the_(3,4)_entry.html">erratum for Example 6.7</a>. It moves the slow open-loop pole from −0.00256 to −0.00111 1/s. Closed-loop conclusions barely change: pole placement peaks at 3.581 N historically and 3.573 N corrected.</p>
+<p>Statements of the original report that the computations do not support: an overshoot of 1–2 % (computed 4.91 %), settling in 30–35 s (24.56 s), and LQR with R = 0.01 settling faster than pole placement (25.26 s, slower). Its angle-only study integrated the target equation, not the coupled plant.</p>
+<h2>What this does not show</h2>
+<p>No hardware, no measured data, no friction beyond linear damping, no actuator dynamics or sensor quantisation, no certified robustness or region of attraction. Nothing was verified in MATLAB.</p>
+</div>
+
+</main>
+<footer><div class="wrap"><p>Independent engineering project by Masoud Esmaeili, 2026, extending an earlier university study with a textbook-derived parameter set. All results are numerical simulation; nothing here was measured on hardware.</p></div></footer>
+</body>
+</html>

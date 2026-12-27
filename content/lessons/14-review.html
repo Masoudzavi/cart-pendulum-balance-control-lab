@@ -1,0 +1,19 @@
+<!--
+title: Engineering design review
+question: Which controller would you sign off, and on what evidence?
+lab: limits
+-->
+<h2>Predict</h2>
+<p>Specification: move 1 m, settle within 30 s on a ±2.5 m rail with 100 N, updating every 0.05 s, and return after a 20 N push. Which of the designs passes?</p>
+<h2>The idea</h2>
+<p>A review is not a ranking. It states a requirement, runs every candidate under the same conditions, reports failures as plainly as passes, and says what was not tested.</p>
+<figure><img class="only-dark" src="../assets/figures/fig11-dark.svg" alt="Linear and nonlinear response to a small lean agree"><img class="only-light" src="../assets/figures/fig11-light.svg" alt="Linear and nonlinear response to a small lean agree"><figcaption>Near upright the corrected linear model and the nonlinear plant agree; away from it only the second counts.</figcaption></figure>
+<h2>The mathematics</h2>
+<p>Nothing new: the sampled law of lesson 10, the clipped exact plant of lesson 9 and the metrics of the <a href="../reference/index.html#metrics">reference page</a>. The work is in fixing the conditions <em>before</em> looking at results.</p>
+<h2>Experiment</h2>
+<div id="xp-review" data-experiment="review"></div>
+<h2>What it shows, and what it does not</h2>
+<p>A pass covers one scenario with one set of numbers. It says nothing about other leans, other pushes, parameter error, sensor noise or hardware. A sound report lists these as open.</p>
+<h2>Exercise</h2>
+<p>Write three sentences: your choice, the evidence, and the most important thing you did not test.</p>
+<details><summary>One possible answer</summary><p>"LQR R = 0.01 meets every item of the specification at 100 N and 0.05 s updates. It also tolerates more pendulum mass than pole placement in the stored mismatch runs. It has not been tested with sensor noise in the loop together with the push and the force limit, and nothing has been tried on hardware."</p></details>

@@ -1,0 +1,21 @@
+<!--
+title: Reachability and measurement
+question: What can a force change, and what can a sensor reveal?
+lab: linear
+-->
+<h2>Predict</h2>
+<p>With only an angle sensor, can a computer work out where the cart is?</p>
+<h2>The idea</h2>
+<p>Controllability is about the input side: can the force move every state? Observability is about the output side: do the measurements carry information about every state? They are separate questions.</p>
+<div class="card"><p>force → <strong>[ p, θ, v, ω ]</strong> → sensors<br>Shift the cart one metre: the angle, its rate and every later angle are exactly the same.</p></div>
+<h2>The mathematics</h2>
+<p>For measurements $y=Cx$, the state is observable when $[C;\,CA;\,CA^2;\,CA^3]$ has rank 4. The Popov–Belevitch–Hautus test says which mode is missing: $s$ is unobservable when $[sI-A;\,C]$ loses rank. Numerically, rank is decided by singular values relative to the largest one (tolerance $10^{-10}$).</p>
+<p>With position, or position and angle, the rank is 4. With the angle alone it is 3, and the missing mode is $s=0$, the cart position. State feedback $F=-Kx$ needs all four states, so an angle sensor alone cannot support it, however clever the estimator.</p>
+<h2>Experiment</h2>
+<p>Start two runs with the cart in different places and look at what each sensor choice reports.</p>
+<div id="xp-sensors" data-experiment="sensors"></div>
+<h2>What it shows, and what it does not</h2>
+<p>A rank is a yes or no for an exact linear model. It does not say how well a state can be estimated from noisy data: position alone has full rank and still gives a much noisier estimate, as lesson 11 shows.</p>
+<h2>Exercise</h2>
+<p>Is the cart velocity observable from the angle alone?</p>
+<details><summary>Show answer</summary><p>Yes here, through the coupling that cart damping creates. Without any cart damping ($c=0$) it would be lost too, and the rank would be 2: a warning that a rank can hang on a very small physical term.</p></details>

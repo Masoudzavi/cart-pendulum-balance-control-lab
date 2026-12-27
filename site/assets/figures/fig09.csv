@@ -1,0 +1,891 @@
+panel,series,x,y
+cart position (m),PP,0,0
+cart position (m),PP,0.53,-0.0008353071
+cart position (m),PP,0.86,-0.001499461
+cart position (m),PP,0.87,-0.001510976
+cart position (m),PP,0.99,-0.001581332
+cart position (m),PP,1.21,-0.00127891
+cart position (m),PP,1.74,0.003122036
+cart position (m),PP,1.75,0.003270519
+cart position (m),PP,2.61,0.028321
+cart position (m),PP,2.62,0.02877222
+cart position (m),PP,3.03,0.0507415
+cart position (m),PP,3.05,0.05198827
+cart position (m),PP,3.49,0.08352163
+cart position (m),PP,3.5,0.0843282
+cart position (m),PP,4.36,0.1673069
+cart position (m),PP,4.37,0.1684151
+cart position (m),PP,5.24,0.2740948
+cart position (m),PP,5.25,0.2753938
+cart position (m),PP,6.09,0.3878007
+cart position (m),PP,6.11,0.3905147
+cart position (m),PP,6.12,0.3918716
+cart position (m),PP,6.99,0.5082203
+cart position (m),PP,7,0.5095216
+cart position (m),PP,7.86,0.6161819
+cart position (m),PP,7.87,0.6173518
+cart position (m),PP,8.74,0.7118742
+cart position (m),PP,8.75,0.712874
+cart position (m),PP,8.95,0.7324466
+cart position (m),PP,9.03,0.7400499
+cart position (m),PP,9.61,0.7913489
+cart position (m),PP,9.62,0.7921753
+cart position (m),PP,10.49,0.856913
+cart position (m),PP,10.5,0.8575783
+cart position (m),PP,11.09,0.8939221
+cart position (m),PP,11.36,0.9087496
+cart position (m),PP,11.37,0.9092783
+cart position (m),PP,12.24,0.9501075
+cart position (m),PP,12.25,0.9505212
+cart position (m),PP,13.11,0.9819128
+cart position (m),PP,13.12,0.9822321
+cart position (m),PP,13.99,1.006427
+cart position (m),PP,14,1.006666
+cart position (m),PP,14.86,1.024254
+cart position (m),PP,14.87,1.024426
+cart position (m),PP,15.74,1.03675
+cart position (m),PP,15.75,1.036863
+cart position (m),PP,16.61,1.044447
+cart position (m),PP,16.62,1.044512
+cart position (m),PP,17.49,1.048318
+cart position (m),PP,17.5,1.048343
+cart position (m),PP,18.16,1.049114
+cart position (m),PP,18.36,1.04905
+cart position (m),PP,18.37,1.049043
+cart position (m),PP,19.24,1.047421
+cart position (m),PP,19.25,1.047392
+cart position (m),PP,20.11,1.044163
+cart position (m),PP,20.12,1.044119
+cart position (m),PP,20.99,1.039814
+cart position (m),PP,21,1.039761
+cart position (m),PP,21.86,1.034968
+cart position (m),PP,21.87,1.034911
+cart position (m),PP,22.33,1.032261
+cart position (m),PP,22.74,1.029898
+cart position (m),PP,22.75,1.02984
+cart position (m),PP,23.61,1.024991
+cart position (m),PP,23.62,1.024936
+cart position (m),PP,24.49,1.020323
+cart position (m),PP,24.5,1.020272
+cart position (m),PP,25.36,1.016113
+cart position (m),PP,25.37,1.016067
+cart position (m),PP,26.24,1.012328
+cart position (m),PP,26.25,1.012288
+cart position (m),PP,26.68,1.010624
+cart position (m),PP,26.72,1.010475
+cart position (m),PP,27.11,1.009081
+cart position (m),PP,27.12,1.009046
+cart position (m),PP,27.99,1.006295
+cart position (m),PP,28,1.006266
+cart position (m),PP,28.86,1.004016
+cart position (m),PP,28.87,1.003993
+cart position (m),PP,29.74,1.00216
+cart position (m),PP,29.75,1.002141
+cart position (m),PP,30.61,1.000726
+cart position (m),PP,30.62,1.000712
+cart position (m),PP,31.49,0.9996362
+cart position (m),PP,31.5,0.9996257
+cart position (m),PP,31.56,0.9995636
+cart position (m),PP,32.36,0.998865
+cart position (m),PP,32.37,0.9988577
+cart position (m),PP,33.24,0.9983447
+cart position (m),PP,33.25,0.9983401
+cart position (m),PP,34.11,0.9980399
+cart position (m),PP,34.12,0.9980374
+cart position (m),PP,34.99,0.997899
+cart position (m),PP,35,0.9978982
+cart position (m),PP,35.52,0.9978786
+cart position (m),PP,35.87,0.9978867
+cart position (m),PP,35.88,0.9978872
+cart position (m),PP,36.74,0.9979671
+cart position (m),PP,36.75,0.9979684
+cart position (m),PP,37.62,0.9981129
+cart position (m),PP,37.63,0.9981148
+cart position (m),PP,38.49,0.9982975
+cart position (m),PP,38.5,0.9982998
+cart position (m),PP,39.37,0.9985062
+cart position (m),PP,39.38,0.9985086
+cart position (m),PP,39.88,0.9986312
+cart position (m),PP,40.24,0.9987196
+cart position (m),PP,40.25,0.9987221
+cart position (m),PP,41.12,0.9989317
+cart position (m),PP,41.13,0.998934
+cart position (m),PP,41.99,0.9991297
+cart position (m),PP,42,0.9991319
+cart position (m),PP,42.87,0.999313
+cart position (m),PP,42.88,0.999315
+cart position (m),PP,43.74,0.9994743
+cart position (m),PP,43.75,0.999476
+cart position (m),PP,44.32,0.99957
+cart position (m),PP,44.35,0.9995747
+cart position (m),PP,44.62,0.9996157
+cart position (m),PP,44.63,0.9996172
+cart position (m),PP,45.49,0.999734
+cart position (m),PP,45.5,0.9997352
+cart position (m),PP,46.37,0.9998326
+cart position (m),PP,46.38,0.9998336
+cart position (m),PP,47.24,0.9999109
+cart position (m),PP,47.25,0.9999117
+cart position (m),PP,48.12,0.9999724
+cart position (m),PP,48.13,0.999973
+cart position (m),PP,48.7,1.000004
+cart position (m),PP,48.99,1.000018
+cart position (m),PP,49,1.000018
+cart position (m),PP,49.87,1.000051
+cart position (m),PP,49.88,1.000051
+cart position (m),PP,50.74,1.000072
+cart position (m),PP,50.75,1.000073
+cart position (m),PP,51.62,1.000085
+cart position (m),PP,51.63,1.000085
+cart position (m),PP,52.49,1.000091
+cart position (m),PP,52.5,1.000091
+cart position (m),PP,52.98,1.000092
+cart position (m),PP,53.37,1.000091
+cart position (m),PP,53.38,1.000091
+cart position (m),PP,54.24,1.000088
+cart position (m),PP,54.25,1.000088
+cart position (m),PP,55.12,1.000081
+cart position (m),PP,55.13,1.000081
+cart position (m),PP,55.99,1.000073
+cart position (m),PP,56,1.000073
+cart position (m),PP,56.87,1.000064
+cart position (m),PP,56.88,1.000064
+cart position (m),PP,57.34,1.000059
+cart position (m),PP,57.74,1.000055
+cart position (m),PP,57.75,1.000055
+cart position (m),PP,58.62,1.000046
+cart position (m),PP,58.63,1.000046
+cart position (m),PP,59.49,1.000037
+cart position (m),PP,59.5,1.000037
+cart position (m),PP,60.37,1.000029
+cart position (m),PP,60.38,1.000029
+cart position (m),PP,61.24,1.000022
+cart position (m),PP,61.25,1.000022
+cart position (m),PP,61.75,1.000019
+cart position (m),PP,61.79,1.000018
+cart position (m),PP,62.12,1.000016
+cart position (m),PP,62.13,1.000016
+cart position (m),PP,62.99,1.000011
+cart position (m),PP,63,1.000011
+cart position (m),PP,63.87,1.000007
+cart position (m),PP,63.88,1.000007
+cart position (m),PP,64.74,1.000004
+cart position (m),PP,64.75,1.000004
+cart position (m),PP,65.62,1.000001
+cart position (m),PP,65.63,1.000001
+cart position (m),PP,66.15,0.9999998
+cart position (m),PP,66.49,0.9999991
+cart position (m),PP,66.5,0.9999991
+cart position (m),PP,67.37,0.9999977
+cart position (m),PP,67.38,0.9999977
+cart position (m),PP,68.24,0.9999968
+cart position (m),PP,68.25,0.9999968
+cart position (m),PP,69.12,0.9999963
+cart position (m),PP,69.13,0.9999963
+cart position (m),PP,70,0.9999961
+cart position (m),LQR R=0.01,0,0
+cart position (m),LQR R=0.01,0.27,-0.001955913
+cart position (m),LQR R=0.01,0.33,-0.002570492
+cart position (m),LQR R=0.01,0.66,-0.004498664
+cart position (m),LQR R=0.01,0.86,-0.003641222
+cart position (m),LQR R=0.01,0.87,-0.003550828
+cart position (m),LQR R=0.01,1.09,-0.0003824756
+cart position (m),LQR R=0.01,1.34,0.005927593
+cart position (m),LQR R=0.01,1.74,0.02161305
+cart position (m),LQR R=0.01,1.75,0.02208682
+cart position (m),LQR R=0.01,2.5,0.06727954
+cart position (m),LQR R=0.01,2.61,0.07530971
+cart position (m),LQR R=0.01,2.62,0.07605508
+cart position (m),LQR R=0.01,3.49,0.1491203
+cart position (m),LQR R=0.01,3.5,0.1500394
+cart position (m),LQR R=0.01,4.36,0.2335666
+cart position (m),LQR R=0.01,4.37,0.2345783
+cart position (m),LQR R=0.01,5.24,0.3243881
+cart position (m),LQR R=0.01,5.25,0.3254318
+cart position (m),LQR R=0.01,5.36,0.3369154
+cart position (m),LQR R=0.01,6.11,0.4148461
+cart position (m),LQR R=0.01,6.12,0.4158753
+cart position (m),LQR R=0.01,6.99,0.5035076
+cart position (m),LQR R=0.01,7,0.5044883
+cart position (m),LQR R=0.01,7.86,0.5859159
+cart position (m),LQR R=0.01,7.87,0.5868258
+cart position (m),LQR R=0.01,8.74,0.6623362
+cart position (m),LQR R=0.01,8.75,0.6631603
+cart position (m),LQR R=0.01,9.61,0.730101
+cart position (m),LQR R=0.01,9.62,0.7308329
+cart position (m),LQR R=0.01,10.06,0.7619644
+cart position (m),LQR R=0.01,10.09,0.7640105
+cart position (m),LQR R=0.01,10.49,0.7903602
+cart position (m),LQR R=0.01,10.5,0.7909967
+cart position (m),LQR R=0.01,11.36,0.8417463
+cart position (m),LQR R=0.01,11.37,0.8422905
+cart position (m),LQR R=0.01,12.24,0.8857438
+cart position (m),LQR R=0.01,12.25,0.8861995
+cart position (m),LQR R=0.01,13.11,0.9218589
+cart position (m),LQR R=0.01,13.12,0.9222337
+cart position (m),LQR R=0.01,13.99,0.9515715
+cart position (m),LQR R=0.01,14,0.9518725
+cart position (m),LQR R=0.01,14.74,0.9720297
+cart position (m),LQR R=0.01,14.86,0.9749215
+cart position (m),LQR R=0.01,14.87,0.975158
+cart position (m),LQR R=0.01,15.74,0.9932018
+cart position (m),LQR R=0.01,15.75,0.9933816
+cart position (m),LQR R=0.01,16.61,1.006736
+cart position (m),LQR R=0.01,16.62,1.006868
+cart position (m),LQR R=0.01,17.49,1.016553
+cart position (m),LQR R=0.01,17.5,1.016645
+cart position (m),LQR R=0.01,18.36,1.023091
+cart position (m),LQR R=0.01,18.37,1.02315
+cart position (m),LQR R=0.01,19.24,1.027108
+cart position (m),LQR R=0.01,19.25,1.027141
+cart position (m),LQR R=0.01,20.11,1.029047
+cart position (m),LQR R=0.01,20.12,1.02906
+cart position (m),LQR R=0.01,20.79,1.029459
+cart position (m),LQR R=0.01,20.99,1.029428
+cart position (m),LQR R=0.01,21,1.029424
+cart position (m),LQR R=0.01,21.86,1.028639
+cart position (m),LQR R=0.01,21.87,1.028625
+cart position (m),LQR R=0.01,22.74,1.027006
+cart position (m),LQR R=0.01,22.75,1.026984
+cart position (m),LQR R=0.01,23.61,1.024842
+cart position (m),LQR R=0.01,23.62,1.024815
+cart position (m),LQR R=0.01,24.49,1.022324
+cart position (m),LQR R=0.01,24.5,1.022294
+cart position (m),LQR R=0.01,25.36,1.019687
+cart position (m),LQR R=0.01,25.37,1.019656
+cart position (m),LQR R=0.01,25.44,1.019442
+cart position (m),LQR R=0.01,26.24,1.017005
+cart position (m),LQR R=0.01,26.25,1.016975
+cart position (m),LQR R=0.01,27.11,1.014441
+cart position (m),LQR R=0.01,27.12,1.014413
+cart position (m),LQR R=0.01,27.99,1.012006
+cart position (m),LQR R=0.01,28,1.01198
+cart position (m),LQR R=0.01,28.86,1.009802
+cart position (m),LQR R=0.01,28.87,1.009778
+cart position (m),LQR R=0.01,29.74,1.007805
+cart position (m),LQR R=0.01,29.75,1.007784
+cart position (m),LQR R=0.01,30.14,1.006978
+cart position (m),LQR R=0.01,30.17,1.006918
+cart position (m),LQR R=0.01,30.61,1.006071
+cart position (m),LQR R=0.01,30.62,1.006052
+cart position (m),LQR R=0.01,31.49,1.004559
+cart position (m),LQR R=0.01,31.5,1.004543
+cart position (m),LQR R=0.01,32.36,1.003295
+cart position (m),LQR R=0.01,32.37,1.003282
+cart position (m),LQR R=0.01,33.24,1.002235
+cart position (m),LQR R=0.01,33.25,1.002224
+cart position (m),LQR R=0.01,34.11,1.001384
+cart position (m),LQR R=0.01,34.12,1.001375
+cart position (m),LQR R=0.01,34.82,1.000819
+cart position (m),LQR R=0.01,34.99,1.0007
+cart position (m),LQR R=0.01,35,1.000693
+cart position (m),LQR R=0.01,35.87,1.000172
+cart position (m),LQR R=0.01,35.88,1.000167
+cart position (m),LQR R=0.01,36.74,0.9997826
+cart position (m),LQR R=0.01,36.75,0.9997788
+cart position (m),LQR R=0.01,37.62,0.9995007
+cart position (m),LQR R=0.01,37.63,0.9994981
+cart position (m),LQR R=0.01,38.49,0.9993139
+cart position (m),LQR R=0.01,38.5,0.9993122
+cart position (m),LQR R=0.01,39.37,0.9992001
+cart position (m),LQR R=0.01,39.38,0.9991992
+cart position (m),LQR R=0.01,40.24,0.9991463
+cart position (m),LQR R=0.01,40.25,0.9991459
+cart position (m),LQR R=0.01,40.87,0.999136
+cart position (m),LQR R=0.01,41.12,0.9991375
+cart position (m),LQR R=0.01,41.13,0.9991376
+cart position (m),LQR R=0.01,41.99,0.9991623
+cart position (m),LQR R=0.01,42,0.9991627
+cart position (m),LQR R=0.01,42.87,0.9992114
+cart position (m),LQR R=0.01,42.88,0.999212
+cart position (m),LQR R=0.01,43.74,0.9992756
+cart position (m),LQR R=0.01,43.75,0.9992764
+cart position (m),LQR R=0.01,44.62,0.9993498
+cart position (m),LQR R=0.01,44.63,0.9993507
+cart position (m),LQR R=0.01,45.49,0.9994273
+cart position (m),LQR R=0.01,45.5,0.9994282
+cart position (m),LQR R=0.01,45.52,0.99943
+cart position (m),LQR R=0.01,46.37,0.9995058
+cart position (m),LQR R=0.01,46.38,0.9995067
+cart position (m),LQR R=0.01,47.24,0.9995808
+cart position (m),LQR R=0.01,47.25,0.9995816
+cart position (m),LQR R=0.01,48.12,0.9996519
+cart position (m),LQR R=0.01,48.13,0.9996527
+cart position (m),LQR R=0.01,48.99,0.9997162
+cart position (m),LQR R=0.01,49,0.9997169
+cart position (m),LQR R=0.01,49.87,0.9997743
+cart position (m),LQR R=0.01,49.88,0.9997749
+cart position (m),LQR R=0.01,50.22,0.9997955
+cart position (m),LQR R=0.01,50.25,0.9997972
+cart position (m),LQR R=0.01,50.74,0.9998248
+cart position (m),LQR R=0.01,50.75,0.9998253
+cart position (m),LQR R=0.01,51.62,0.9998687
+cart position (m),LQR R=0.01,51.63,0.9998691
+cart position (m),LQR R=0.01,52.49,0.9999054
+cart position (m),LQR R=0.01,52.5,0.9999057
+cart position (m),LQR R=0.01,53.37,0.9999361
+cart position (m),LQR R=0.01,53.38,0.9999364
+cart position (m),LQR R=0.01,54.24,0.9999607
+cart position (m),LQR R=0.01,54.25,0.999961
+cart position (m),LQR R=0.01,54.9,0.999976
+cart position (m),LQR R=0.01,55.12,0.9999805
+cart position (m),LQR R=0.01,55.13,0.9999807
+cart position (m),LQR R=0.01,55.99,0.9999956
+cart position (m),LQR R=0.01,56,0.9999957
+cart position (m),LQR R=0.01,56.87,1.000007
+cart position (m),LQR R=0.01,56.88,1.000007
+cart position (m),LQR R=0.01,57.74,1.000015
+cart position (m),LQR R=0.01,57.75,1.000015
+cart position (m),LQR R=0.01,58.62,1.00002
+cart position (m),LQR R=0.01,58.63,1.00002
+cart position (m),LQR R=0.01,59.49,1.000024
+cart position (m),LQR R=0.01,59.5,1.000024
+cart position (m),LQR R=0.01,60.37,1.000025
+cart position (m),LQR R=0.01,60.38,1.000025
+cart position (m),LQR R=0.01,60.95,1.000025
+cart position (m),LQR R=0.01,61.24,1.000025
+cart position (m),LQR R=0.01,61.25,1.000025
+cart position (m),LQR R=0.01,62.12,1.000025
+cart position (m),LQR R=0.01,62.13,1.000024
+cart position (m),LQR R=0.01,62.99,1.000023
+cart position (m),LQR R=0.01,63,1.000023
+cart position (m),LQR R=0.01,63.87,1.000021
+cart position (m),LQR R=0.01,63.88,1.000021
+cart position (m),LQR R=0.01,64.74,1.000019
+cart position (m),LQR R=0.01,64.75,1.000019
+cart position (m),LQR R=0.01,65.6,1.000017
+cart position (m),LQR R=0.01,65.62,1.000017
+cart position (m),LQR R=0.01,65.63,1.000017
+cart position (m),LQR R=0.01,66.49,1.000014
+cart position (m),LQR R=0.01,66.5,1.000014
+cart position (m),LQR R=0.01,67.37,1.000012
+cart position (m),LQR R=0.01,67.38,1.000012
+cart position (m),LQR R=0.01,68.24,1.00001
+cart position (m),LQR R=0.01,68.25,1.00001
+cart position (m),LQR R=0.01,69.12,1.000008
+cart position (m),LQR R=0.01,69.13,1.000008
+cart position (m),LQR R=0.01,70,1.000007
+cart position (m),LQR R=0.09,0,0
+cart position (m),LQR R=0.09,0.27,-0.000662899
+cart position (m),LQR R=0.09,0.35,-0.0009437111
+cart position (m),LQR R=0.09,0.68,-0.001587827
+cart position (m),LQR R=0.09,0.86,-0.001344604
+cart position (m),LQR R=0.09,0.87,-0.001316397
+cart position (m),LQR R=0.09,1.28,0.001245282
+cart position (m),LQR R=0.09,1.58,0.004857612
+cart position (m),LQR R=0.09,1.74,0.007363704
+cart position (m),LQR R=0.09,1.75,0.007533331
+cart position (m),LQR R=0.09,2.61,0.02743065
+cart position (m),LQR R=0.09,2.62,0.0277197
+cart position (m),LQR R=0.09,2.98,0.03892482
+cart position (m),LQR R=0.09,3.49,0.05727379
+cart position (m),LQR R=0.09,3.5,0.05766045
+cart position (m),LQR R=0.09,4.36,0.09432673
+cart position (m),LQR R=0.09,4.37,0.09478957
+cart position (m),LQR R=0.09,5.24,0.1377425
+cart position (m),LQR R=0.09,5.25,0.1382642
+cart position (m),LQR R=0.09,6.11,0.1850526
+cart position (m),LQR R=0.09,6.12,0.1856165
+cart position (m),LQR R=0.09,6.99,0.2360197
+cart position (m),LQR R=0.09,7,0.2366123
+cart position (m),LQR R=0.09,7.86,0.2883469
+cart position (m),LQR R=0.09,7.87,0.2889556
+cart position (m),LQR R=0.09,8.74,0.3422374
+cart position (m),LQR R=0.09,8.75,0.342852
+cart position (m),LQR R=0.09,8.85,0.3489976
+cart position (m),LQR R=0.09,9.61,0.395625
+cart position (m),LQR R=0.09,9.62,0.3962364
+cart position (m),LQR R=0.09,10.49,0.4490157
+cart position (m),LQR R=0.09,10.5,0.4496165
+cart position (m),LQR R=0.09,11.36,0.5006057
+cart position (m),LQR R=0.09,11.37,0.5011899
+cart position (m),LQR R=0.09,12.24,0.5510918
+cart position (m),LQR R=0.09,12.25,0.5516541
+cart position (m),LQR R=0.09,13.11,0.5989423
+cart position (m),LQR R=0.09,13.12,0.5994792
+cart position (m),LQR R=0.09,13.99,0.6449562
+cart position (m),LQR R=0.09,14,0.6454643
+cart position (m),LQR R=0.09,14.86,0.6878681
+cart position (m),LQR R=0.09,14.87,0.6883458
+cart position (m),LQR R=0.09,15.74,0.7285111
+cart position (m),LQR R=0.09,15.75,0.7289566
+cart position (m),LQR R=0.09,16.61,0.7658696
+cart position (m),LQR R=0.09,16.62,0.7662825
+cart position (m),LQR R=0.09,17.02,0.7824889
+cart position (m),LQR R=0.09,17.05,0.7836801
+cart position (m),LQR R=0.09,17.49,0.8007608
+cart position (m),LQR R=0.09,17.5,0.8011405
+cart position (m),LQR R=0.09,18.36,0.8323946
+cart position (m),LQR R=0.09,18.37,0.8327418
+cart position (m),LQR R=0.09,19.24,0.8615384
+cart position (m),LQR R=0.09,19.25,0.8618533
+cart position (m),LQR R=0.09,20.11,0.8875997
+cart position (m),LQR R=0.09,20.12,0.8878837
+cart position (m),LQR R=0.09,20.99,0.9112737
+cart position (m),LQR R=0.09,21,0.9115276
+cart position (m),LQR R=0.09,21.86,0.9321365
+cart position (m),LQR R=0.09,21.87,0.9323621
+cart position (m),LQR R=0.09,22.74,0.9507989
+cart position (m),LQR R=0.09,22.75,0.9509974
+cart position (m),LQR R=0.09,23.61,0.9669769
+cart position (m),LQR R=0.09,23.62,0.9671502
+cart position (m),LQR R=0.09,24.49,0.9811922
+cart position (m),LQR R=0.09,24.5,0.9813419
+cart position (m),LQR R=0.09,25.14,0.9903953
+cart position (m),LQR R=0.09,25.36,0.9932736
+cart position (m),LQR R=0.09,25.37,0.9934016
+cart position (m),LQR R=0.09,26.24,1.003655
+cart position (m),LQR R=0.09,26.25,1.003763
+cart position (m),LQR R=0.09,27.11,1.012252
+cart position (m),LQR R=0.09,27.12,1.012342
+cart position (m),LQR R=0.09,27.99,1.019417
+cart position (m),LQR R=0.09,28,1.019491
+cart position (m),LQR R=0.09,28.86,1.025133
+cart position (m),LQR R=0.09,28.87,1.025191
+cart position (m),LQR R=0.09,29.74,1.029674
+cart position (m),LQR R=0.09,29.75,1.029719
+cart position (m),LQR R=0.09,30.61,1.033071
+cart position (m),LQR R=0.09,30.62,1.033104
+cart position (m),LQR R=0.09,31.49,1.035533
+cart position (m),LQR R=0.09,31.5,1.035556
+cart position (m),LQR R=0.09,32.36,1.037124
+cart position (m),LQR R=0.09,32.37,1.037138
+cart position (m),LQR R=0.09,33.24,1.037994
+cart position (m),LQR R=0.09,33.25,1.038
+cart position (m),LQR R=0.09,34.03,1.038228
+cart position (m),LQR R=0.09,34.11,1.038226
+cart position (m),LQR R=0.09,34.12,1.038226
+cart position (m),LQR R=0.09,34.99,1.037924
+cart position (m),LQR R=0.09,35,1.037918
+cart position (m),LQR R=0.09,35.87,1.037172
+cart position (m),LQR R=0.09,35.88,1.037161
+cart position (m),LQR R=0.09,36.74,1.036064
+cart position (m),LQR R=0.09,36.75,1.03605
+cart position (m),LQR R=0.09,37.62,1.034649
+cart position (m),LQR R=0.09,37.63,1.034631
+cart position (m),LQR R=0.09,38.49,1.033022
+cart position (m),LQR R=0.09,38.5,1.033002
+cart position (m),LQR R=0.09,39.37,1.031204
+cart position (m),LQR R=0.09,39.38,1.031182
+cart position (m),LQR R=0.09,40.24,1.029286
+cart position (m),LQR R=0.09,40.25,1.029263
+cart position (m),LQR R=0.09,41.12,1.027269
+cart position (m),LQR R=0.09,41.13,1.027246
+cart position (m),LQR R=0.09,41.99,1.025236
+cart position (m),LQR R=0.09,42,1.025213
+cart position (m),LQR R=0.09,42.15,1.024861
+cart position (m),LQR R=0.09,42.87,1.023175
+cart position (m),LQR R=0.09,42.88,1.023151
+cart position (m),LQR R=0.09,43.74,1.021158
+cart position (m),LQR R=0.09,43.75,1.021135
+cart position (m),LQR R=0.09,44.62,1.019163
+cart position (m),LQR R=0.09,44.63,1.019141
+cart position (m),LQR R=0.09,45.49,1.017254
+cart position (m),LQR R=0.09,45.5,1.017232
+cart position (m),LQR R=0.09,46.37,1.015402
+cart position (m),LQR R=0.09,46.38,1.015381
+cart position (m),LQR R=0.09,47.24,1.01366
+cart position (m),LQR R=0.09,47.25,1.01364
+cart position (m),LQR R=0.09,48.12,1.011997
+cart position (m),LQR R=0.09,48.13,1.011979
+cart position (m),LQR R=0.09,48.99,1.010457
+cart position (m),LQR R=0.09,49,1.01044
+cart position (m),LQR R=0.09,49.87,1.009009
+cart position (m),LQR R=0.09,49.88,1.008993
+cart position (m),LQR R=0.09,50.32,1.008311
+cart position (m),LQR R=0.09,50.35,1.008265
+cart position (m),LQR R=0.09,50.74,1.007686
+cart position (m),LQR R=0.09,50.75,1.007671
+cart position (m),LQR R=0.09,51.62,1.006458
+cart position (m),LQR R=0.09,51.63,1.006445
+cart position (m),LQR R=0.09,52.49,1.005352
+cart position (m),LQR R=0.09,52.5,1.00534
+cart position (m),LQR R=0.09,53.37,1.00434
+cart position (m),LQR R=0.09,53.38,1.004329
+cart position (m),LQR R=0.09,54.24,1.003441
+cart position (m),LQR R=0.09,54.25,1.003431
+cart position (m),LQR R=0.09,55.12,1.00263
+cart position (m),LQR R=0.09,55.13,1.002621
+cart position (m),LQR R=0.09,55.99,1.00192
+cart position (m),LQR R=0.09,56,1.001913
+cart position (m),LQR R=0.09,56.87,1.001291
+cart position (m),LQR R=0.09,56.88,1.001284
+cart position (m),LQR R=0.09,57.74,1.00075
+cart position (m),LQR R=0.09,57.75,1.000744
+cart position (m),LQR R=0.09,58.44,1.000369
+cart position (m),LQR R=0.09,58.62,1.000279
+cart position (m),LQR R=0.09,58.63,1.000274
+cart position (m),LQR R=0.09,59.49,0.9998836
+cart position (m),LQR R=0.09,59.5,0.9998794
+cart position (m),LQR R=0.09,60.37,0.9995481
+cart position (m),LQR R=0.09,60.38,0.9995446
+cart position (m),LQR R=0.09,61.24,0.9992745
+cart position (m),LQR R=0.09,61.25,0.9992717
+cart position (m),LQR R=0.09,62.12,0.999051
+cart position (m),LQR R=0.09,62.13,0.9990487
+cart position (m),LQR R=0.09,62.99,0.9988771
+cart position (m),LQR R=0.09,63,0.9988753
+cart position (m),LQR R=0.09,63.87,0.9987436
+cart position (m),LQR R=0.09,63.88,0.9987423
+cart position (m),LQR R=0.09,64.74,0.9986487
+cart position (m),LQR R=0.09,64.75,0.9986478
+cart position (m),LQR R=0.09,65.62,0.9985855
+cart position (m),LQR R=0.09,65.63,0.9985849
+cart position (m),LQR R=0.09,66.49,0.9985512
+cart position (m),LQR R=0.09,66.5,0.9985509
+cart position (m),LQR R=0.09,67.34,0.9985409
+cart position (m),LQR R=0.09,67.37,0.9985409
+cart position (m),LQR R=0.09,67.38,0.9985409
+cart position (m),LQR R=0.09,68.24,0.9985512
+cart position (m),LQR R=0.09,68.25,0.9985514
+cart position (m),LQR R=0.09,69.12,0.9985789
+cart position (m),LQR R=0.09,69.13,0.9985793
+cart position (m),LQR R=0.09,70,0.998621
+cart position (m),LQR R=0.1,0,0
+cart position (m),LQR R=0.1,0.28,-0.0006630885
+cart position (m),LQR R=0.1,0.35,-0.0008959556
+cart position (m),LQR R=0.1,0.68,-0.001509279
+cart position (m),LQR R=0.1,0.86,-0.001279894
+cart position (m),LQR R=0.1,0.87,-0.0012532
+cart position (m),LQR R=0.1,1.29,0.00126863
+cart position (m),LQR R=0.1,1.59,0.004745825
+cart position (m),LQR R=0.1,1.74,0.006990388
+cart position (m),LQR R=0.1,1.75,0.007151687
+cart position (m),LQR R=0.1,2.61,0.02609966
+cart position (m),LQR R=0.1,2.62,0.02637525
+cart position (m),LQR R=0.1,3,0.0377012
+cart position (m),LQR R=0.1,3.49,0.05459309
+cart position (m),LQR R=0.1,3.5,0.05496274
+cart position (m),LQR R=0.1,4.36,0.09006576
+cart position (m),LQR R=0.1,4.37,0.09050947
+cart position (m),LQR R=0.1,5.24,0.1317465
+cart position (m),LQR R=0.1,5.25,0.1322481
+cart position (m),LQR R=0.1,6.11,0.1772983
+cart position (m),LQR R=0.1,6.12,0.1778421
+cart position (m),LQR R=0.1,6.99,0.2265204
+cart position (m),LQR R=0.1,7,0.2270935
+cart position (m),LQR R=0.1,7.86,0.2772155
+cart position (m),LQR R=0.1,7.87,0.2778062
+cart position (m),LQR R=0.1,8.74,0.329597
+cart position (m),LQR R=0.1,8.75,0.3301954
+cart position (m),LQR R=0.1,9.07,0.3493543
+cart position (m),LQR R=0.1,9.61,0.3816674
+cart position (m),LQR R=0.1,9.62,0.3822648
+cart position (m),LQR R=0.1,10.49,0.4339269
+cart position (m),LQR R=0.1,10.5,0.434516
+cart position (m),LQR R=0.1,11.36,0.4846118
+cart position (m),LQR R=0.1,11.37,0.4851868
+cart position (m),LQR R=0.1,12.24,0.5344049
+cart position (m),LQR R=0.1,12.25,0.5349606
+cart position (m),LQR R=0.1,13.11,0.5817904
+cart position (m),LQR R=0.1,13.12,0.5823232
+cart position (m),LQR R=0.1,13.99,0.6275507
+cart position (m),LQR R=0.1,14,0.6280572
+cart position (m),LQR R=0.1,14.86,0.6704165
+cart position (m),LQR R=0.1,14.87,0.6708948
+cart position (m),LQR R=0.1,15.74,0.7112058
+cart position (m),LQR R=0.1,15.75,0.711654
+cart position (m),LQR R=0.1,16.61,0.7488837
+cart position (m),LQR R=0.1,16.62,0.7493012
+cart position (m),LQR R=0.1,17.45,0.7827089
+cart position (m),LQR R=0.1,17.49,0.7842567
+cart position (m),LQR R=0.1,17.5,0.7846427
+cart position (m),LQR R=0.1,18.36,0.8165045
+cart position (m),LQR R=0.1,18.37,0.8168594
+cart position (m),LQR R=0.1,19.24,0.8463885
+cart position (m),LQR R=0.1,19.25,0.8467125
+cart position (m),LQR R=0.1,20.11,0.8732799
+cart position (m),LQR R=0.1,20.12,0.8735739
+cart position (m),LQR R=0.1,20.99,0.897873
+cart position (m),LQR R=0.1,21,0.8981378
+cart position (m),LQR R=0.1,21.86,0.9197046
+cart position (m),LQR R=0.1,21.87,0.9199416
+cart position (m),LQR R=0.1,22.74,0.9393895
+cart position (m),LQR R=0.1,22.75,0.9395998
+cart position (m),LQR R=0.1,23.61,0.9566039
+cart position (m),LQR R=0.1,23.62,0.9567893
+cart position (m),LQR R=0.1,24.49,0.971878
+cart position (m),LQR R=0.1,24.5,0.9720397
+cart position (m),LQR R=0.1,25.36,0.9850025
+cart position (m),LQR R=0.1,25.37,0.9851425
+cart position (m),LQR R=0.1,25.79,0.990807
+cart position (m),LQR R=0.1,26.24,0.9964227
+cart position (m),LQR R=0.1,26.25,0.9965423
+cart position (m),LQR R=0.1,27.11,1.006021
+cart position (m),LQR R=0.1,27.12,1.006122
+cart position (m),LQR R=0.1,27.99,1.014162
+cart position (m),LQR R=0.1,28,1.014246
+cart position (m),LQR R=0.1,28.86,1.020798
+cart position (m),LQR R=0.1,28.87,1.020867
+cart position (m),LQR R=0.1,29.74,1.02622
+cart position (m),LQR R=0.1,29.75,1.026274
+cart position (m),LQR R=0.1,30.61,1.030433
+cart position (m),LQR R=0.1,30.62,1.030475
+cart position (m),LQR R=0.1,31.49,1.033661
+cart position (m),LQR R=0.1,31.5,1.033692
+cart position (m),LQR R=0.1,32.36,1.035947
+cart position (m),LQR R=0.1,32.37,1.035969
+cart position (m),LQR R=0.1,33.24,1.037457
+cart position (m),LQR R=0.1,33.25,1.03747
+cart position (m),LQR R=0.1,34.11,1.038259
+cart position (m),LQR R=0.1,34.12,1.038265
+cart position (m),LQR R=0.1,34.89,1.038474
+cart position (m),LQR R=0.1,34.99,1.03847
+cart position (m),LQR R=0.1,35,1.03847
+cart position (m),LQR R=0.1,35.87,1.038167
+cart position (m),LQR R=0.1,35.88,1.038161
+cart position (m),LQR R=0.1,36.74,1.037445
+cart position (m),LQR R=0.1,36.75,1.037434
+cart position (m),LQR R=0.1,37.62,1.03636
+cart position (m),LQR R=0.1,37.63,1.036346
+cart position (m),LQR R=0.1,38.49,1.035006
+cart position (m),LQR R=0.1,38.5,1.034989
+cart position (m),LQR R=0.1,39.37,1.033411
+cart position (m),LQR R=0.1,39.38,1.033392
+cart position (m),LQR R=0.1,40.24,1.031666
+cart position (m),LQR R=0.1,40.25,1.031645
+cart position (m),LQR R=0.1,41.12,1.029778
+cart position (m),LQR R=0.1,41.13,1.029756
+cart position (m),LQR R=0.1,41.99,1.027832
+cart position (m),LQR R=0.1,42,1.02781
+cart position (m),LQR R=0.1,42.87,1.025821
+cart position (m),LQR R=0.1,42.88,1.025798
+cart position (m),LQR R=0.1,43.23,1.024993
+cart position (m),LQR R=0.1,43.74,1.02382
+cart position (m),LQR R=0.1,43.75,1.023797
+cart position (m),LQR R=0.1,44.62,1.021812
+cart position (m),LQR R=0.1,44.63,1.021789
+cart position (m),LQR R=0.1,45.49,1.019863
+cart position (m),LQR R=0.1,45.5,1.019841
+cart position (m),LQR R=0.1,46.37,1.017948
+cart position (m),LQR R=0.1,46.38,1.017927
+cart position (m),LQR R=0.1,47.24,1.016125
+cart position (m),LQR R=0.1,47.25,1.016105
+cart position (m),LQR R=0.1,48.12,1.014364
+cart position (m),LQR R=0.1,48.13,1.014345
+cart position (m),LQR R=0.1,48.99,1.012714
+cart position (m),LQR R=0.1,49,1.012696
+cart position (m),LQR R=0.1,49.87,1.011144
+cart position (m),LQR R=0.1,49.88,1.011127
+cart position (m),LQR R=0.1,50.74,1.009693
+cart position (m),LQR R=0.1,50.75,1.009677
+cart position (m),LQR R=0.1,51.61,1.008346
+cart position (m),LQR R=0.1,51.62,1.008331
+cart position (m),LQR R=0.1,51.63,1.008316
+cart position (m),LQR R=0.1,51.65,1.008286
+cart position (m),LQR R=0.1,52.49,1.007089
+cart position (m),LQR R=0.1,52.5,1.007075
+cart position (m),LQR R=0.1,53.37,1.005937
+cart position (m),LQR R=0.1,53.38,1.005925
+cart position (m),LQR R=0.1,54.24,1.004901
+cart position (m),LQR R=0.1,54.25,1.004889
+cart position (m),LQR R=0.1,55.12,1.003953
+cart position (m),LQR R=0.1,55.13,1.003943
+cart position (m),LQR R=0.1,55.99,1.003111
+cart position (m),LQR R=0.1,56,1.003102
+cart position (m),LQR R=0.1,56.87,1.002352
+cart position (m),LQR R=0.1,56.88,1.002344
+cart position (m),LQR R=0.1,57.74,1.001688
+cart position (m),LQR R=0.1,57.75,1.001681
+cart position (m),LQR R=0.1,58.62,1.001098
+cart position (m),LQR R=0.1,58.63,1.001092
+cart position (m),LQR R=0.1,59.49,1.000592
+cart position (m),LQR R=0.1,59.5,1.000586
+cart position (m),LQR R=0.1,59.95,1.000353
+cart position (m),LQR R=0.1,60.37,1.000151
+cart position (m),LQR R=0.1,60.38,1.000146
+cart position (m),LQR R=0.1,61.24,0.9997799
+cart position (m),LQR R=0.1,61.25,0.999776
+cart position (m),LQR R=0.1,62.12,0.9994653
+cart position (m),LQR R=0.1,62.13,0.999462
+cart position (m),LQR R=0.1,62.99,0.9992086
+cart position (m),LQR R=0.1,63,0.999206
+cart position (m),LQR R=0.1,63.87,0.9989988
+cart position (m),LQR R=0.1,63.88,0.9989967
+cart position (m),LQR R=0.1,64.74,0.9988356
+cart position (m),LQR R=0.1,64.75,0.9988339
+cart position (m),LQR R=0.1,65.62,0.9987103
+cart position (m),LQR R=0.1,65.63,0.9987091
+cart position (m),LQR R=0.1,66.49,0.9986214
+cart position (m),LQR R=0.1,66.5,0.9986206
+cart position (m),LQR R=0.1,67.37,0.9985625
+cart position (m),LQR R=0.1,67.38,0.998562
+cart position (m),LQR R=0.1,68.24,0.9985308
+cart position (m),LQR R=0.1,68.25,0.9985306
+cart position (m),LQR R=0.1,69.05,0.998522
+cart position (m),LQR R=0.1,69.12,0.998522
+cart position (m),LQR R=0.1,69.13,0.9985221
+cart position (m),LQR R=0.1,70,0.9985331
+cart position (m),LQR R=0.2,0,0
+cart position (m),LQR R=0.2,0.28,-0.0004704673
+cart position (m),LQR R=0.2,0.35,-0.0006363449
+cart position (m),LQR R=0.2,0.68,-0.001079511
+cart position (m),LQR R=0.2,0.86,-0.0009230303
+cart position (m),LQR R=0.2,0.87,-0.0009044352
+cart position (m),LQR R=0.2,1.35,0.001292664
+cart position (m),LQR R=0.2,1.67,0.004181836
+cart position (m),LQR R=0.2,1.74,0.004961548
+cart position (m),LQR R=0.2,1.75,0.005077177
+cart position (m),LQR R=0.2,2.61,0.01877725
+cart position (m),LQR R=0.2,2.62,0.01897794
+cart position (m),LQR R=0.2,3.14,0.03061338
+cart position (m),LQR R=0.2,3.49,0.03969669
+cart position (m),LQR R=0.2,3.5,0.03997016
+cart position (m),LQR R=0.2,4.36,0.06615442
+cart position (m),LQR R=0.2,4.37,0.06648799
+cart position (m),LQR R=0.2,5.24,0.09775494
+cart position (m),LQR R=0.2,5.25,0.09813838
+cart position (m),LQR R=0.2,6.11,0.1328805
+cart position (m),LQR R=0.2,6.12,0.1333034
+cart position (m),LQR R=0.2,6.99,0.1715098
+cart position (m),LQR R=0.2,7,0.1719637
+cart position (m),LQR R=0.2,7.86,0.2120279
+cart position (m),LQR R=0.2,7.87,0.2125044
+cart position (m),LQR R=0.2,8.74,0.2546947
+cart position (m),LQR R=0.2,8.75,0.2551869
+cart position (m),LQR R=0.2,9.61,0.2979505
+cart position (m),LQR R=0.2,9.62,0.2984518
+cart position (m),LQR R=0.2,10.49,0.3422592
+cart position (m),LQR R=0.2,10.5,0.3427641
+cart position (m),LQR R=0.2,10.66,0.3508427
+cart position (m),LQR R=0.2,11.36,0.3861544
+cart position (m),LQR R=0.2,11.37,0.3866579
+cart position (m),LQR R=0.2,12.24,0.430239
+cart position (m),LQR R=0.2,12.25,0.4307367
+cart position (m),LQR R=0.2,13.11,0.4731656
+cart position (m),LQR R=0.2,13.12,0.473654
+cart position (m),LQR R=0.2,13.99,0.5156222
+cart position (m),LQR R=0.2,14,0.5160981
+cart position (m),LQR R=0.2,14.86,0.5563963
+cart position (m),LQR R=0.2,14.87,0.5568572
+cart position (m),LQR R=0.2,15.74,0.5962173
+cart position (m),LQR R=0.2,15.75,0.5966609
+cart position (m),LQR R=0.2,16.61,0.6340146
+cart position (m),LQR R=0.2,16.62,0.6344395
+cart position (m),LQR R=0.2,17.49,0.6705251
+cart position (m),LQR R=0.2,17.5,0.6709296
+cart position (m),LQR R=0.2,18.36,0.7048209
+cart position (m),LQR R=0.2,18.37,0.7052044
+cart position (m),LQR R=0.2,19.24,0.7376199
+cart position (m),LQR R=0.2,19.25,0.7379815
+cart position (m),LQR R=0.2,20.11,0.768133
+cart position (m),LQR R=0.2,20.12,0.7684726
+cart position (m),LQR R=0.2,20.63,0.7854529
+cart position (m),LQR R=0.2,20.7,0.7877319
+cart position (m),LQR R=0.2,20.99,0.7970403
+cart position (m),LQR R=0.2,21,0.7973574
+cart position (m),LQR R=0.2,21.86,0.8236834
+cart position (m),LQR R=0.2,21.87,0.8239785
+cart position (m),LQR R=0.2,22.74,0.8486911
+cart position (m),LQR R=0.2,22.75,0.8489642
+cart position (m),LQR R=0.2,23.61,0.8715261
+cart position (m),LQR R=0.2,23.62,0.8717778
+cart position (m),LQR R=0.2,24.49,0.8927576
+cart position (m),LQR R=0.2,24.5,0.8929883
+cart position (m),LQR R=0.2,25.36,0.9119573
+cart position (m),LQR R=0.2,25.37,0.9121679
+cart position (m),LQR R=0.2,26.24,0.9296306
+cart position (m),LQR R=0.2,26.25,0.9298216
+cart position (m),LQR R=0.2,27.11,0.9454459
+cart position (m),LQR R=0.2,27.12,0.9456184
+cart position (m),LQR R=0.2,27.99,0.9598437
+cart position (m),LQR R=0.2,28,0.9599984
+cart position (m),LQR R=0.2,28.86,0.9725764
+cart position (m),LQR R=0.2,28.87,0.9727144
+cart position (m),LQR R=0.2,29.74,0.9840208
+cart position (m),LQR R=0.2,29.75,0.9841429
+cart position (m),LQR R=0.2,30.56,0.9934619
+cart position (m),LQR R=0.2,30.61,0.9940011
+cart position (m),LQR R=0.2,30.62,0.9941084
+cart position (m),LQR R=0.2,31.49,1.002833
+cart position (m),LQR R=0.2,31.5,1.002927
+cart position (m),LQR R=0.2,32.36,1.010402
+cart position (m),LQR R=0.2,32.37,1.010483
+cart position (m),LQR R=0.2,33.24,1.016967
+cart position (m),LQR R=0.2,33.25,1.017035
+cart position (m),LQR R=0.2,34.11,1.022461
+cart position (m),LQR R=0.2,34.12,1.022519
+cart position (m),LQR R=0.2,34.99,1.027093
+cart position (m),LQR R=0.2,35,1.027141
+cart position (m),LQR R=0.2,35.87,1.030876
+cart position (m),LQR R=0.2,35.88,1.030914
+cart position (m),LQR R=0.2,36.74,1.033856
+cart position (m),LQR R=0.2,36.75,1.033886
+cart position (m),LQR R=0.2,37.62,1.036175
+cart position (m),LQR R=0.2,37.63,1.036197
+cart position (m),LQR R=0.2,38.49,1.03785
+cart position (m),LQR R=0.2,38.5,1.037866
+cart position (m),LQR R=0.2,39.37,1.038985
+cart position (m),LQR R=0.2,39.38,1.038995
+cart position (m),LQR R=0.2,40.24,1.039618
+cart position (m),LQR R=0.2,40.25,1.039623
+cart position (m),LQR R=0.2,41.12,1.039821
+cart position (m),LQR R=0.2,41.13,1.039821
+cart position (m),LQR R=0.2,41.99,1.039644
+cart position (m),LQR R=0.2,42,1.03964
+cart position (m),LQR R=0.2,42.87,1.039136
+cart position (m),LQR R=0.2,42.88,1.039128
+cart position (m),LQR R=0.2,43.74,1.038353
+cart position (m),LQR R=0.2,43.75,1.038343
+cart position (m),LQR R=0.2,44.62,1.037323
+cart position (m),LQR R=0.2,44.63,1.03731
+cart position (m),LQR R=0.2,45.49,1.036108
+cart position (m),LQR R=0.2,45.5,1.036093
+cart position (m),LQR R=0.2,46.37,1.034717
+cart position (m),LQR R=0.2,46.38,1.0347
+cart position (m),LQR R=0.2,47.24,1.033215
+cart position (m),LQR R=0.2,47.25,1.033197
+cart position (m),LQR R=0.2,48.12,1.031598
+cart position (m),LQR R=0.2,48.13,1.031579
+cart position (m),LQR R=0.2,48.99,1.029929
+cart position (m),LQR R=0.2,49,1.029909
+cart position (m),LQR R=0.2,49.87,1.028194
+cart position (m),LQR R=0.2,49.88,1.028174
+cart position (m),LQR R=0.2,50.74,1.026453
+cart position (m),LQR R=0.2,50.75,1.026433
+cart position (m),LQR R=0.2,51.06,1.025811
+cart position (m),LQR R=0.2,51.62,1.024687
+cart position (m),LQR R=0.2,51.63,1.024667
+cart position (m),LQR R=0.2,52.49,1.02295
+cart position (m),LQR R=0.2,52.5,1.02293
+cart position (m),LQR R=0.2,53.37,1.021218
+cart position (m),LQR R=0.2,53.38,1.021198
+cart position (m),LQR R=0.2,54.24,1.019541
+cart position (m),LQR R=0.2,54.25,1.019522
+cart position (m),LQR R=0.2,55.12,1.017893
+cart position (m),LQR R=0.2,55.13,1.017874
+cart position (m),LQR R=0.2,55.99,1.016317
+cart position (m),LQR R=0.2,56,1.016299
+cart position (m),LQR R=0.2,56.87,1.014786
+cart position (m),LQR R=0.2,56.88,1.014769
+cart position (m),LQR R=0.2,57.74,1.013339
+cart position (m),LQR R=0.2,57.75,1.013323
+cart position (m),LQR R=0.2,58.62,1.011947
+cart position (m),LQR R=0.2,58.63,1.011932
+cart position (m),LQR R=0.2,59.49,1.010646
+cart position (m),LQR R=0.2,59.5,1.010631
+cart position (m),LQR R=0.2,60.37,1.009405
+cart position (m),LQR R=0.2,60.38,1.009392
+cart position (m),LQR R=0.2,61.02,1.00854
+cart position (m),LQR R=0.2,61.09,1.008449
+cart position (m),LQR R=0.2,61.24,1.008256
+cart position (m),LQR R=0.2,61.25,1.008244
+cart position (m),LQR R=0.2,62.12,1.007172
+cart position (m),LQR R=0.2,62.13,1.00716
+cart position (m),LQR R=0.2,62.99,1.006177
+cart position (m),LQR R=0.2,63,1.006165
+cart position (m),LQR R=0.2,63.87,1.005246
+cart position (m),LQR R=0.2,63.88,1.005236
+cart position (m),LQR R=0.2,64.74,1.004399
+cart position (m),LQR R=0.2,64.75,1.00439
+cart position (m),LQR R=0.2,65.62,1.003615
+cart position (m),LQR R=0.2,65.63,1.003607
+cart position (m),LQR R=0.2,66.49,1.00291
+cart position (m),LQR R=0.2,66.5,1.002902
+cart position (m),LQR R=0.2,67.37,1.002263
+cart position (m),LQR R=0.2,67.38,1.002256
+cart position (m),LQR R=0.2,68.24,1.001687
+cart position (m),LQR R=0.2,68.25,1.001681
+cart position (m),LQR R=0.2,69.12,1.001165
+cart position (m),LQR R=0.2,69.13,1.00116
+cart position (m),LQR R=0.2,70,1.000701

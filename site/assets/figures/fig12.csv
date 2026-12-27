@@ -1,0 +1,37 @@
+panel,series,x,y
+PP,2 deg,10,angle 1.4 s
+PP,2 deg,50,recovered
+PP,2 deg,100,recovered
+PP,2 deg,200,recovered
+PP,5 deg,10,angle 1.0 s
+PP,5 deg,50,angle 1.3 s
+PP,5 deg,100,rail 2.8 s
+PP,5 deg,200,rail 2.8 s
+PP,10 deg,10,angle 0.7 s
+PP,10 deg,50,angle 0.8 s
+PP,10 deg,100,angle 1.0 s
+PP,10 deg,200,rail 1.7 s
+LQR R=0.01,2 deg,10,angle 1.4 s
+LQR R=0.01,2 deg,50,recovered
+LQR R=0.01,2 deg,100,recovered
+LQR R=0.01,2 deg,200,recovered
+LQR R=0.01,5 deg,10,angle 1.0 s
+LQR R=0.01,5 deg,50,angle 1.3 s
+LQR R=0.01,5 deg,100,recovered
+LQR R=0.01,5 deg,200,recovered
+LQR R=0.01,10 deg,10,angle 0.7 s
+LQR R=0.01,10 deg,50,angle 0.8 s
+LQR R=0.01,10 deg,100,angle 1.0 s
+LQR R=0.01,10 deg,200,rail 2.2 s
+LQR R=0.1,2 deg,10,angle 1.4 s
+LQR R=0.1,2 deg,50,recovered
+LQR R=0.1,2 deg,100,recovered
+LQR R=0.1,2 deg,200,recovered
+LQR R=0.1,5 deg,10,angle 1.0 s
+LQR R=0.1,5 deg,50,angle 1.3 s
+LQR R=0.1,5 deg,100,rail 5.2 s
+LQR R=0.1,5 deg,200,recovered
+LQR R=0.1,10 deg,10,angle 0.7 s
+LQR R=0.1,10 deg,50,angle 0.8 s
+LQR R=0.1,10 deg,100,angle 1.0 s
+LQR R=0.1,10 deg,200,rail 2.1 s

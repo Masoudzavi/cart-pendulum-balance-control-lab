@@ -1,0 +1,23 @@
+<!--
+title: The local state-space model
+question: When is a linear model good enough, and are its signs right?
+lab: linear
+-->
+<h2>Predict</h2>
+<p>At what lean do you expect the linear model's angular acceleration to be visibly wrong: 2°, 10° or 40°?</p>
+<h2>The idea</h2>
+<p>Close to upright, a curve looks like its tangent. Replacing $\sin\theta$ by $\theta$, $\cos\theta$ by 1 and dropping products of small rates turns the equations into $\dot x = Ax+BF$, which has a complete theory.</p>
+<figure><img class="only-dark" src="../assets/figures/fig04-dark.svg" alt="Exact and linear angular acceleration against angle"><img class="only-light" src="../assets/figures/fig04-light.svg" alt="Exact and linear angular acceleration against angle"><figcaption>The linear model is a tangent at the upright point.</figcaption></figure>
+<h2>The mathematics</h2>
+<p>With $\mu=M_tJ_t-h^2$, solving the linearised pair of equations gives</p>
+$$\dot v=\frac{J_t(F-cv)+h(hg\theta-\gamma\omega)}{\mu},\qquad\dot\omega=\frac{h(F-cv)+M_t(hg\theta-\gamma\omega)}{\mu}$$
+<p>So the two cross-damping entries, $A_{34}=-\gamma h/\mu$ and $A_{43}=-ch/\mu$, are <strong>negative</strong>. The original scripts this project started from had them positive. You can check the sign without algebra: differentiate the nonlinear right-hand side numerically at upright and compare.</p>
+<figure><img class="only-dark" src="../assets/figures/fig03-dark.svg" alt="Historical and corrected matrix entries and slow pole"><img class="only-light" src="../assets/figures/fig03-light.svg" alt="Historical and corrected matrix entries and slow pole"><figcaption>The sign error changes two small entries and the slow pole.</figcaption></figure>
+<h2>Experiment</h2>
+<p>Change the initial angle and rate and see where the two models part.</p>
+<div id="xp-linearisation" data-experiment="linearisation"></div>
+<h2>What it shows, and what it does not</h2>
+<p>The linear model is excellent for a few degrees and useless for a fallen pole: it predicts an acceleration that grows without limit, while gravity's torque peaks at 90°. An error at one instant also accumulates, so trajectories separate sooner than accelerations suggest.</p>
+<h2>Exercise</h2>
+<p>Which terms of the exact equations vanish from the linear model even though they are not small for a fast swing?</p>
+<details><summary>Show answer</summary><p>$h\sin\theta\,\omega^2$, the centripetal term, and the changes of $\cos\theta$ in the mass matrix.</p></details>

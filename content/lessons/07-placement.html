@@ -1,0 +1,20 @@
+<!--
+title: Pole placement and tracking
+question: How do chosen poles turn into a force, and how does the cart reach a target?
+lab: controllers
+-->
+<h2>Predict</h2>
+<p>A constant unknown force pulls on the cart. Will the designed controller still bring it exactly to the target?</p>
+<h2>The idea</h2>
+<p>Feed back all four states, $F=k_r r-Kx$, and the poles of the closed loop can be put anywhere. Choosing them is choosing how fast errors die out; the price is paid in force.</p>
+<figure><img class="only-dark" src="../assets/figures/fig09-dark.svg" alt="One metre step for pole placement and four LQR designs"><img class="only-light" src="../assets/figures/fig09-light.svg" alt="One metre step for pole placement and four LQR designs"><figcaption>The same 1 m step for all five fixed designs.</figcaption></figure>
+<h2>The mathematics</h2>
+<p>The closed loop is $\dot x=(A-BK)x+Bk_rr$. With one input and a controllable pair, the gain that gives four chosen poles is unique. The poles used are $-0.33\pm0.66j$ and $-0.18\pm0.18j$.</p>
+<p>The reference gain is chosen for unit steady-state gain, $k_r=-1/\big(C(A-BK)^{-1}B\big)$. Because this plant already integrates force into position, $k_r$ equals the position gain: the law feeds back the position <em>error</em>. It is still not integral action, so a constant disturbance force leaves a constant offset.</p>
+<h2>Experiment</h2>
+<div id="xp-tracking" data-experiment="tracking"></div>
+<h2>What it shows, and what it does not</h2>
+<p>With no disturbance the cart reaches the target, after first moving away from it. A constant offset force stays in the error for ever. The poles are linear predictions; large steps or leans need the nonlinear checks of lesson 9.</p>
+<h2>Exercise</h2>
+<p>What would you add to remove the offset, and what would it cost?</p>
+<details><summary>Show answer</summary><p>An integrator of the position error as a fifth state. It removes a constant offset but adds a slow pole to design, and it can wind up while the actuator is saturated. It is not implemented here.</p></details>
