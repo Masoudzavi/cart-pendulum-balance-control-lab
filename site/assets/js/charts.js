@@ -1,0 +1,124 @@
+// Small SVG line charts. Colours come from CSS variables, so both themes share one drawing.
+const NS = 'http://www.w3.org/2000/svg';
+const W = 560, H = 300, M = { l: 62, r: 14, t: 12, b: 40 };
+
+export function svg(tag, attrs = {}, parent = null, text = null) {
+  const node = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text !== null) node.textContent = text;
+  if (parent) parent.append(node);
+  return node;
+}
+
+export function ticks(lo, hi, n = 5) {
+  const raw = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw);
+  const out = [];
+  for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step * 1e-6; v += step) out.push(Math.abs(v) < step * 1e-6 ? 0 : v);
+  return out;
+}
+
+export const format = (v) => {
+  if (!Number.isFinite(v)) return '–';
+  const a = Math.abs(v);
+  if (a >= 10000 || (a > 0 && a < 0.001)) return v.toExponential(1);
+  return String(Number(v.toPrecision(3)));
+};
+
+// Keeps the lowest and highest point of every bucket, so peaks survive drawing.
+export function thin(points, buckets = 600) {
+  if (points.length <= buckets * 2) return points;
+  const out = [points[0]], size = points.length / buckets;
+  for (let b = 0; b < buckets; b++) {
+    const part = points.slice(Math.floor(b * size), Math.floor((b + 1) * size));
+    if (!part.length) continue;
+    let lo = part[0], hi = part[0];
+    for (const p of part) { if (p[1] < lo[1]) lo = p; if (p[1] > hi[1]) hi = p; }
+    out.push(...(part.indexOf(lo) < part.indexOf(hi) ? [lo, hi] : [hi, lo]));
+  }
+  out.push(points.at(-1));
+  return out;
+}
+
+// spec: {title, x, y, series: [{name, points, color, dash, markers}], lines: [{y, name}], logX, equal}
+export function chart(host, spec) {
+  const figure = document.createElement('figure');
+  figure.className = 'chart';
+  const caption = document.createElement('figcaption');
+  caption.textContent = spec.title;
+  figure.append(caption);
+  const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${spec.title}. ${spec.y} against ${spec.x}.` }, figure);
+
+  const tx = spec.logX ? Math.log10 : (v) => v;
+  const all = spec.series.flatMap((s) => s.points).filter((p) => p.every(Number.isFinite));
+  if (!all.length) { host.append(figure); return { cursor() {} }; }
+  const range = (values) => {
+    let lo = Math.min(...values), hi = Math.max(...values);
+    if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+    return [lo, hi];
+  };
+  let [x0, x1] = range(all.map((p) => tx(p[0])));
+  let [y0, y1] = range([...all.map((p) => p[1]), ...(spec.lines ?? []).map((l) => l.y)]);
+  const pad = (y1 - y0) * 0.06;
+  y0 -= pad; y1 += pad;
+  if (spec.equal) {
+    const half = Math.max(x1 - x0, y1 - y0) * 0.58, cx = (x0 + x1) / 2;
+    [x0, x1] = [cx - half, cx + half];
+    [y0, y1] = [-half * 0.55, half * 0.55];
+  }
+  const sx = (v) => M.l + ((tx(v) - x0) / (x1 - x0)) * (W - M.l - M.r);
+  const sy = (v) => H - M.b - ((v - y0) / (y1 - y0)) * (H - M.t - M.b);
+  const text = { fill: 'var(--muted)', 'font-size': 13 };
+  const grid = { stroke: 'var(--line)', 'stroke-width': 1 };
+
+  for (const v of spec.logX ? ticks(x0, x1, 5).filter(Number.isInteger) : ticks(x0, x1, 6)) {
+    const x = M.l + ((v - x0) / (x1 - x0)) * (W - M.l - M.r);
+    svg('line', { x1: x, x2: x, y1: M.t, y2: H - M.b, ...grid }, root);
+    svg('text', { x, y: H - M.b + 17, 'text-anchor': 'middle', ...text }, root, format(spec.logX ? 10 ** v : v));
+  }
+  for (const v of ticks(y0, y1, 5)) {
+    svg('line', { x1: M.l, x2: W - M.r, y1: sy(v), y2: sy(v), ...grid, 'stroke-width': v === 0 ? 2 : 1 }, root);
+    svg('text', { x: M.l - 7, y: sy(v) + 4, 'text-anchor': 'end', ...text }, root, format(v));
+  }
+  svg('text', { x: (M.l + W - M.r) / 2, y: H - 6, 'text-anchor': 'middle', ...text }, root, spec.x);
+  svg('text', { transform: `translate(14 ${(M.t + H - M.b) / 2}) rotate(-90)`, 'text-anchor': 'middle', ...text }, root, spec.y);
+
+  for (const l of spec.lines ?? []) {
+    svg('line', { x1: M.l, x2: W - M.r, y1: sy(l.y), y2: sy(l.y), stroke: 'var(--bad)', 'stroke-width': 1.5, 'stroke-dasharray': '6 5' }, root);
+    svg('text', { x: W - M.r - 4, y: sy(l.y) - 4, 'text-anchor': 'end', fill: 'var(--bad)', 'font-size': 12 }, root, l.name);
+  }
+  for (const s of spec.series) {
+    const color = `var(--${s.color ?? 'a'})`;
+    const points = s.points.filter((p) => p.every(Number.isFinite));
+    if (s.markers) {
+      for (const [x, y] of points) {
+        const cx = sx(x), cy = sy(y);
+        const d = s.markers === 'x' ? `M${cx - 6} ${cy - 6}l12 12M${cx + 6} ${cy - 6}l-12 12` : `M${cx - 6} ${cy}a6 6 0 1 0 12 0a6 6 0 1 0 -12 0`;
+        const mark = svg('path', { d, stroke: color, 'stroke-width': 2.2, fill: 'none' }, root);
+        svg('title', {}, mark, `${s.name}: ${format(x)}, ${format(y)}`);
+      }
+    } else {
+      svg('polyline', { points: thin(points).map(([x, y]) => `${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join(' '), fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-dasharray': s.dash ? '7 5' : 'none', 'stroke-linejoin': 'round' }, root);
+    }
+  }
+  const legend = document.createElement('div');
+  legend.className = 'legend';
+  for (const s of spec.series) {
+    const item = document.createElement('span');
+    item.textContent = s.markers ? `${s.name} (${s.markers === 'x' ? '×' : '○'})` : s.name;
+    item.style.setProperty('--c', `var(--${s.color ?? 'a'})`);
+    if (s.dash) item.className = 'dash';
+    legend.append(item);
+  }
+  figure.append(legend);
+  host.append(figure);
+
+  const line = spec.time ? svg('line', { y1: M.t, y2: H - M.b, stroke: 'var(--text)', 'stroke-width': 1, opacity: 0.7 }, root) : null;
+  return {
+    cursor(t) {
+      if (!line) return;
+      line.setAttribute('x1', sx(t));
+      line.setAttribute('x2', sx(t));
+    },
+  };
+}

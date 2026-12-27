@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from . import experiments as E
-from . import model, parity
+from . import labdata, model, parity
 from .config import load, nominal
 
 SCHEMA_VERSION = "1"
@@ -102,6 +102,7 @@ def write(folder: Path) -> list:
         written.append(path)
 
     dump("design.json", parity.design_data())
+    dump("lab.json", labdata.build())
     for name, payload in studies().items():
         dump(f"{name}.json", {"schema_version": SCHEMA_VERSION, "study": name, **payload})
         path = folder / f"{name}.csv"

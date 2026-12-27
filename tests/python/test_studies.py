@@ -96,3 +96,15 @@ def test_run_id_follows_the_configuration():
     a, b = E.execute("PP", options)[1], E.execute("PP", options)[1]
     c = E.execute("PP", {**options, "reference": 1.1})[1]
     assert a["run_id"] == b["run_id"] != c["run_id"]
+
+
+def test_transfer_functions_shown_in_the_labs_match_the_state_space_model():
+    from cartpendulum import labdata
+
+    data = labdata.build()
+    for s in (0.3 + 1j, 2.5j, -4.0 + 0j):
+        response = np.linalg.solve(s * np.eye(4) - A, B)
+        for name, index in (("position", 0), ("angle", 1)):
+            tf = data["tf"][name]
+            assert np.polyval(tf["num"], s) / np.polyval(tf["den"], s) == pytest.approx(response[index], rel=1e-9)
+    assert data["sensors"]["angle"]["rank"] == 3 and data["sensors"]["position"]["rank"] == 4
