@@ -12,11 +12,11 @@
     "start_s": 1.0, "duration_s": 0.5, "forces_N": [20, 50, 100, 150], "force_cap_N": 200, "rail_m": 2.5,
     "angle_limit_deg": 30, "horizon_s": 70.0, "controllers": ["PP", "LQR R=0.01", "LQR R=0.1"]
   },
-  "sampling": { "periods_s": [0.01, 0.05, 0.1, 0.2, 0.3], "initial_angle_deg": 2.0, "horizon_s": 40.0 },
+  "sampling": { "periods_s": [0.01, 0.05, 0.1, 0.2, 0.3, 0.4], "initial_angle_deg": 2.0, "horizon_s": 70.0 },
   "mismatch": { "parameters": ["M", "m", "J", "l", "c", "gamma"], "factor_range": [0.2, 5.0] },
   "estimation": {
     "sample_period_s": 0.01, "observer_poles_s": [-6, -7, -8, -9], "initial_angle_deg": 2.0,
-    "horizon_s": 40.0, "noise_std_position_m": 0.002, "noise_std_angle_deg": 0.1, "seed": 2026,
+    "horizon_s": 70.0, "noise_std_position_m": 0.002, "noise_std_angle_deg": 0.1, "seed": 2026,
     "controller": "LQR R=0.1"
   },
   "recovery": { "window_s": 2.0, "p_m": 0.02, "theta_deg": 0.5, "v_m_s": 0.02, "omega_deg_s": 0.5 }
