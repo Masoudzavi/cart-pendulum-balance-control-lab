@@ -64,7 +64,8 @@ figcaption{font-size:14px;margin-top:10px}figcaption p{margin-bottom:6px}
 .xp-body{padding:14px 16px}
 .xp-status{font-size:13px;color:var(--muted);margin:0 0 8px;min-height:1.4em}
 .rig{width:100%;height:auto;display:block;background:var(--plane);border:1px solid var(--line);border-radius:8px}
-.lane{margin-bottom:10px}
+.lanes{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
+.lane{margin-bottom:10px;min-width:0}
 .lane-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
 .lane-head b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;background:var(--s1)}.lane-head b.b::before{background:var(--s2)}
 .readout{font:12px var(--mono);color:var(--text);min-height:1.5em;margin:2px 0 0}
@@ -84,7 +85,9 @@ figcaption{font-size:14px;margin-top:10px}figcaption p{margin-bottom:6px}
 .map span{align-self:center;padding-right:6px}
 .big{font:600 28px var(--mono)}
 .stage-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
-@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){body{font-size:15px}.wrap{padding:0 14px}.xp-body,.xp-controls{padding-left:10px;padding-right:10px}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"intro live" "findings live";grid-template-rows:auto 1fr;gap:0 32px;align-items:start}
+.hero-intro{grid-area:intro}.hero-live{grid-area:live;margin-top:28px;min-width:0}.hero-findings{grid-area:findings}
+.hero-findings .card{margin-bottom:12px}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "live" "findings";grid-template-rows:none}.hero-live{margin-top:4px}}
+@media (max-width:520px){.top nav a{padding:0 7px;font-size:13px}body{font-size:15px}.wrap{padding:0 14px}.xp-body,.xp-controls{padding-left:10px;padding-right:10px}}
 @media print{.top,.xp-controls,.player{display:none}}

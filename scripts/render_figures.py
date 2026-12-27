@@ -124,7 +124,7 @@ def fig01(g):
     arc = np.linspace(np.pi / 2, np.pi / 2 + theta, 30)
     ax.plot(1.1 * np.cos(arc), 0.62 + 1.1 * np.sin(arc), color=c["s"][2])
     ax.annotate("", (1.9, 0.37), (0.65, 0.37), arrowprops=dict(arrowstyle="->", color=c["s"][2], lw=2.5))
-    for x, y, text in ((1.3, 0.5, "F > 0"), (-0.42, 1.95, "θ > 0"), (com[0] - 0.95, com[1], "m, J at l"), (0.7, 0.15, "M"),
+    for x, y, text in ((1.3, 0.5, "F > 0"), (-0.33, 2.3, "θ > 0"), (com[0] - 0.95, com[1], "m, J at l"), (0.7, 0.15, "M"),
                        (0.08, 2.95, "upright"), (-3.1, -0.3, "p = 0"), (2.2, -0.3, "p > 0 →")):
         ax.text(x, y, text, color=c["text"])
     ax.set_xlim(-3.3, 3.3)
@@ -240,7 +240,8 @@ def fig10(g):
         if label.startswith("N "):
             m, name = r["metrics"], label[2:]
             g.points(ax, [m["settling_2pct_s"]], [m["peak_force_N"]], name, 1 if name == "PP" else 0, "x" if name == "PP" else "o")
-            ax.annotate(name, (m["settling_2pct_s"], m["peak_force_N"]), textcoords="offset points", xytext=(9, 4), color=g.c["text"])
+            offset = {"LQR R=0.09": (-30, 10), "LQR R=0.1": (8, -14)}.get(name, (9, 4))
+            ax.annotate(name, (m["settling_2pct_s"], m["peak_force_N"]), textcoords="offset points", xytext=offset, color=g.c["text"], fontsize=9.5)
     ax.set_xlim(20, 62)
     ax.set_ylim(0, 5.8)
     u = g.axis(1, "RMS force over 70 s", "", "N")
@@ -349,7 +350,7 @@ def fig16(g):
         g.line(ax, tr.t, values, "angle-only law", 0)
     for y in (-2.5, 2.5):
         g.ax[1].axhline(y, color=g.c["bad"], ls="--", lw=1.5)
-    g.ax[1].text(0.2, -3.6, "±2.5 m rail", color=g.c["bad"], fontsize=9)
+    g.ax[1].text(0.2, -6.5, "±2.5 m rail", color=g.c["bad"], fontsize=9)
 
 
 def ids(study, *labels):

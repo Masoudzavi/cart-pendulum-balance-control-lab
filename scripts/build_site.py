@@ -200,8 +200,8 @@ def gallery_page():
         links = " · ".join(f'<a href="../data/{name}">{name}</a>' for name in f["data"])
         ids = f"Runs: <code>{', '.join(f['run_ids'])}</code>. " if f["run_ids"] else ""
         blocks.append(
-            f'<figure id="{f["id"]}"><img class="only-dark" src="{base}-dark.svg" alt="{html.escape(f["alt"])}" loading="lazy" width="{f["width"]}" height="{f["height"]}">'
-            f'<img class="only-light" src="{base}-light.svg" alt="{html.escape(f["alt"])}" loading="lazy" width="{f["width"]}" height="{f["height"]}">'
+            f'<figure id="{f["id"]}"><a href="{base}.png" aria-label="Open figure {number} at full size"><img class="only-dark" src="{base}-dark.svg" alt="{html.escape(f["alt"])}" loading="lazy" width="{f["width"]}" height="{f["height"]}">'
+            f'<img class="only-light" src="{base}-light.svg" alt="{html.escape(f["alt"])}" loading="lazy" width="{f["width"]}" height="{f["height"]}"></a>'
             f'<figcaption><p><strong>{number}. {f["title"]}.</strong> {f["caption"]}</p><p><em>Limitation:</em> {f["limitation"]}</p>'
             f'<p>Evidence {f["tier"]}. {ids}<a href="{base}.png">PNG</a> · <a href="{base}-dark.svg">SVG</a> · <a href="{base}.csv">plotted numbers</a>{" · " + links if links else ""}</p></figcaption></figure>')
     return ("Gallery", "Sixteen reproducible figures with their data.",

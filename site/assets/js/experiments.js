@@ -318,7 +318,7 @@ export const experiments = {
   },
   geometry: {
     title: 'Where the output is measured changes its zeros',
-    controls: [num('r', 'Height r of the output point, y = p − r sin θ (m)', 0, 0, 4, 0.05), pick('damping', 'Damping in the zero calculation', '1', [['1', 'nominal'], ['0', 'none'], ['1000', '1000 × nominal']])],
+    controls: [num('r', 'Height r of the output point, y = p − r sin θ (m)', 1, 0, 4, 0.05), pick('damping', 'Damping in the zero calculation', '1', [['1', 'nominal'], ['0', 'none'], ['1000', '1000 × nominal']])],
     run(v, { design, lab }) {
       const p = derived(design.plant), gamma = design.plant.gamma * Number(v.damping);
       const numerator = [p.Jt - p.h * v.r, gamma, -p.h * p.g];

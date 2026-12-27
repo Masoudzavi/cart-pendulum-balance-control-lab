@@ -1,16 +1,18 @@
 <section class="hero">
-<div>
+<div class="hero-intro">
 <h1>How do you balance a system that wants to fall?</h1>
 <p class="lede">Explore the dynamics, feedback designs and physical limits of a cart and pendulum through experiments you can reproduce.</p>
 <div class="actions"><a class="action primary" href="learn/index.html">Start learning</a><a class="action" href="labs/index.html">Open the laboratories</a></div>
 <p>By Masoud Esmaeili. One force on the cart, four states to hold.</p>
+</div>
+<div class="hero-live">
+<p>Two controllers from a 5° lean, with the same force limit and rail. Press Play, or <a href="labs/limits.html">change the settings in the laboratory</a>.</p>
+<div id="home-xp" data-experiment="limits" data-compact></div>
+</div>
+<div class="hero-findings">
 <h2>Three results</h2>
 <div class="card"><h3>It falls fast</h3><p>A small lean doubles about every {{doubling}} s near upright.</p><p><a href="learn/04-instability.html">Why</a></p></div>
 <div class="card"><h3>The track can be the limit</h3><p>From 5° with 100 N, pole placement leaves a ±2.5 m rail at {{rail.pp.time}} s although its force never exceeds {{rail.pp.command}} N.</p><p><a href="learn/09-nonlinear.html">See the case</a></p></div>
 <div class="card"><h3>Upright is not enough</h3><p>Perfect angle control from 0.2 rad leaves the cart at {{paradox.p}} m after 10 s and still moving.</p><p><a href="learn/13-angle-only.html">The angle-only paradox</a></p></div>
-</div>
-<div>
-<p>Two controllers, the same plant, lean, force limit and rail. Press Play.</p>
-<div id="home-xp" data-experiment="limits"></div>
 </div>
 </section>

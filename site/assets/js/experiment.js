@@ -43,8 +43,11 @@ export function mount(host, id, data, extras = {}) {
   const values = defaults(id);
   const form = el('form', { class: 'xp-controls', 'aria-label': `Settings: ${spec.title}` });
   const body = el('div', { class: 'xp-body' });
+  // compact: the home page shows the motion and one selectable chart, without settings or downloads
+  const compact = 'compact' in host.dataset;
+  let selected = 0;
   host.classList.add('xp');
-  host.replaceChildren(form, body);
+  host.replaceChildren(...(compact ? [body] : [form, body]));
 
   const inputs = new Map();
   for (const c of spec.controls) {
@@ -91,10 +94,12 @@ export function mount(host, id, data, extras = {}) {
     if (result.rig) {
       const reach = Math.max(1.5, Math.abs(result.target ?? 0) + 0.5, ...result.runs.map((r) => r.metrics.max_cart_m * 1.1), result.rail ? result.rail * 1.05 : 0);
       const extent = Math.min(reach, 40);
+      const lanes = el('div', { class: 'lanes' });
+      body.append(lanes);
       result.runs.forEach((run, i) => {
         const note = el('span', { class: 'num' });
         const lane = el('div', { class: 'lane' }, el('div', { class: 'lane-head' }, el('b', { class: i ? 'b' : 'a', text: run.label }), note));
-        body.append(lane);
+        lanes.append(lane);
         rigs.push({ run, note, view: rig(lane, { extent, rail: result.rail ?? null, target: result.target ?? 0, color: i ? 'b' : 'a', label: `Animation of ${run.label}. The charts and table below give the same values.` }) });
       });
     }
@@ -136,11 +141,24 @@ export function mount(host, id, data, extras = {}) {
       play.disabled = true;
       play.title = 'Animation is off because reduced motion is set. Use the time slider.';
     }
-    body.append(el('div', { class: 'player' }, ...(result.rig ? [play, speed] : []), slider, clock));
+    if (result.rig) body.append(el('div', { class: 'player' }, play, speed, slider, clock));
 
     const charts = el('div', { class: 'charts' });
-    body.append(charts);
-    cursors = result.charts.map((c) => chart(charts, c));
+    if (compact) {
+      const choice = el('select', { 'aria-label': 'Chart signal' }, ...result.charts.map((c, i) => el('option', { value: i, text: c.title })));
+      const draw = () => { charts.replaceChildren(); cursors = [chart(charts, result.charts[selected])]; cursors[0].cursor(time); };
+      choice.value = selected;
+      choice.addEventListener('change', () => { selected = Number(choice.value); draw(); });
+      body.append(choice, charts);
+      draw();
+    } else {
+      body.append(charts);
+      cursors = result.charts.map((c) => chart(charts, c));
+    }
+    // open where the first run stops, so that a failure is in view; playing starts again from zero
+    const stops = result.runs.filter((r) => r.reason !== 'horizon').map((r) => r.end);
+    const opening = stops.length ? Math.min(...stops) : end;
+    if (compact) return show(opening);
     if (result.table) body.append(table(result.table, `Results: ${spec.title}`));
 
     const rows = [];
@@ -163,7 +181,7 @@ export function mount(host, id, data, extras = {}) {
       }
     }
     body.append(el('p', { class: 'xp-status num', text: `Run ${result.runs.map((r) => r.id).join(', ')} · computed in your browser` }), files);
-    show(end);
+    show(result.rig ? opening : end);
   }
 
   const api = {

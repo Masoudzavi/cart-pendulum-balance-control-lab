@@ -1,7 +1,9 @@
 // Small SVG line charts. Colours come from CSS variables, so both themes share one drawing.
 const NS = 'http://www.w3.org/2000/svg';
 const VARS = { a: 's1', b: 's2', ok: 's3' };
-const W = 560, H = 300, M = { l: 62, r: 14, t: 12, b: 40 };
+const M = { l: 58, r: 14, t: 12, b: 40 };
+// a narrower drawing on phones keeps the labels readable after scaling
+const narrow = () => globalThis.matchMedia?.('(max-width: 520px)').matches;
 
 export function svg(tag, attrs = {}, parent = null, text = null) {
   const node = document.createElementNS(NS, tag);
@@ -43,6 +45,7 @@ export function thin(points, buckets = 600) {
 
 // spec: {title, x, y, series: [{name, points, color, dash, markers}], lines: [{y, name}], logX, equal}
 export function chart(host, spec) {
+  const [W, H] = narrow() ? [360, 260] : [560, 300];
   const figure = document.createElement('figure');
   figure.className = 'chart';
   const caption = document.createElement('figcaption');
@@ -72,7 +75,7 @@ export function chart(host, spec) {
   const text = { fill: 'var(--muted)', 'font-size': 13 };
   const grid = { stroke: 'var(--line)', 'stroke-width': 1 };
 
-  for (const v of spec.logX ? ticks(x0, x1, 5).filter(Number.isInteger) : ticks(x0, x1, 6)) {
+  for (const v of spec.logX ? ticks(x0, x1, 5).filter(Number.isInteger) : ticks(x0, x1, W < 400 ? 4 : 6)) {
     const x = M.l + ((v - x0) / (x1 - x0)) * (W - M.l - M.r);
     svg('line', { x1: x, x2: x, y1: M.t, y2: H - M.b, ...grid }, root);
     svg('text', { x, y: H - M.b + 17, 'text-anchor': 'middle', ...text }, root, format(spec.logX ? 10 ** v : v));

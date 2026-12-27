@@ -1,13 +1,15 @@
 // The cart and pendulum drawn from computed states. Position is to scale; cart and rod sizes are not.
 import { svg } from './charts.js';
 
-const W = 640, H = 170, FLOOR = 138, ROD = 78;
+const H = 170, FLOOR = 138, ROD = 78;
 
 export function rig(host, { extent, rail = null, target = 0, color = 'a', label }) {
+  const narrow = matchMedia('(max-width: 520px)').matches;
+  const W = narrow ? 380 : 640;
   const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'rig', role: 'img', 'aria-label': label }, host);
   const sx = (p) => W / 2 + (p / extent) * (W / 2 - 60);
   svg('line', { x1: 10, x2: W - 10, y1: FLOOR + 14, y2: FLOOR + 14, stroke: 'var(--control)', 'stroke-width': 2 }, root);
-  const step = extent > 12 ? 10 : extent > 4 ? 2 : 0.5;
+  const step = (extent > 12 ? 10 : extent > 4 ? 2 : 0.5) * (narrow ? 2 : 1);
   for (let v = -Math.floor(extent / step) * step; v <= extent + 1e-9; v += step) {
     svg('line', { x1: sx(v), x2: sx(v), y1: FLOOR + 14, y2: FLOOR + 19, stroke: 'var(--control)' }, root);
     svg('text', { x: sx(v), y: H - 2, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-size': 11 }, root, `${Number(v.toFixed(1))} m`);
