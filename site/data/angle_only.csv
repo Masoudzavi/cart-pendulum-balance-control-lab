@@ -1,0 +1,4 @@
+label,run_id,tier,status,reason,end_s,peak_force_N,peak_command_N,rms_force_N,max_cart_m,max_angle_deg,saturation_fraction,rise_10_90_s,settling_2pct_s,overshoot_pct,min_position_m,recovered,recovery_after_s
+ideal unlimited,d9ee35d7672a,N,not recovered by horizon,horizon,10.0,204.4329,204.4329,60.87948,26.25314,11.45916,0.0,,,,-26.25314,False,
+rail bounded,9d3a7cf65471,X,rail limit,rail limit,1.616474,204.4329,204.4329,147.441,2.5,11.45916,0.0,,,,-2.5,False,
+rail and 150 N bounded,5bb5cfc3cedc,X,decoupling singularity,decoupling singularity,1.801831,150.0,1967467.0,150.0,1.991844,89.9427,1.0,,,,-1.991844,False,

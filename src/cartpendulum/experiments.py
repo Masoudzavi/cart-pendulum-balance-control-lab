@@ -54,6 +54,8 @@ def execute(name: str, options: dict, tier: str = "N", plant_factors: dict | Non
         "options": options,
         "solver": SOLVER,
     }
+    if observer is not None:
+        config["observer"] = {"sensors": list(observer.sensors), "poles_s": list(observer.poles)}
     run_id = hashlib.sha256(json.dumps(config, sort_keys=True, default=float).encode()).hexdigest()[:12]
     return trace, {"run_id": run_id, **config, "metrics": metrics.evaluate(trace, pulse)}
 
@@ -204,12 +206,15 @@ def estimation_error(trace) -> list:
     return [float(v) for v in np.sqrt(np.mean((trace.x[half] - trace.estimate[half]) ** 2, axis=0))]
 
 
-def estimation():
+def _estimation_base():
     cfg, limits = load("scenarios")["estimation"], load("scenarios")["stress"]
-    name = cfg["controller"]
-    base = {"x0": [0.0, _radians(cfg["initial_angle_deg"]), 0.0, 0.0], "rail": limits["rail_m"],
+    return {"x0": [0.0, _radians(cfg["initial_angle_deg"]), 0.0, 0.0], "rail": limits["rail_m"],
             "angle_limit": _radians(limits["angle_limit_deg"]), "horizon": cfg["horizon_s"],
             "sample_period": cfg["sample_period_s"]}
+
+
+def estimation():
+    name, base = load("scenarios")["estimation"]["controller"], _estimation_base()
     cases = [
         ("measured state", base, None),
         ("observer, no noise", {**base, "observer": estimation_options(noisy=False)}, None),
@@ -227,11 +232,10 @@ def estimation():
 
 def estimation_seed_spread(seeds=range(2026, 2036)):
     """The same noisy case over several seeds, so that no single draw is presented as typical."""
-    cfg = load("scenarios")["estimation"]
-    base = dict(next(r for label, (_, r) in estimation() if label == "observer, sensor noise")["options"])
+    name, base = load("scenarios")["estimation"]["controller"], _estimation_base()
     out = []
     for seed in seeds:
-        trace, record = execute(cfg["controller"], {**base, "observer": estimation_options(seed=seed)}, "X")
-        out.append({"seed": seed, "status": record["metrics"]["status"], "rms_force_N": record["metrics"]["rms_force_N"],
-                    "estimation_rms": estimation_error(trace)})
+        trace, record = execute(name, {**base, "observer": estimation_options(seed=seed)}, "X")
+        out.append({"seed": seed, "run_id": record["run_id"], "status": record["metrics"]["status"],
+                    "rms_force_N": record["metrics"]["rms_force_N"], "estimation_rms": estimation_error(trace)})
     return out

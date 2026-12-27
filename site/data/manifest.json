@@ -1,0 +1,78 @@
+{
+ "angle_only.csv": {
+  "sha256": "75ccfdc92acf91861b596d676bb8dfcf04b21429f4f7fa1fa6386e155b0ba672",
+  "bytes": 619
+ },
+ "angle_only.json": {
+  "sha256": "84fcc8836e7c873f0862ad7c70053868b1ddd593bb84baca057aceca1416700a",
+  "bytes": 37931
+ },
+ "benchmark.csv": {
+  "sha256": "859fb8aba0eebff991a826bb6194767527aab83b327014fd2383548a15794f0a",
+  "bytes": 2425
+ },
+ "benchmark.json": {
+  "sha256": "ba15661acf7cead45b41c759c98eb9a2ec87d3535b98423bd7d8d7db7c99f183",
+  "bytes": 233818
+ },
+ "benchmark_traces.csv": {
+  "sha256": "393281f462d7939324dd676f800f379163aa1aa5d7ab458d4ded4f9bd553f7eb",
+  "bytes": 280618
+ },
+ "design.json": {
+  "sha256": "861dc337157bd3ba8cfb0c42781186a1e6d4cf9bed189181d27b7ea826457bbf",
+  "bytes": 1420
+ },
+ "disturbance.csv": {
+  "sha256": "2ace1936b475cae16e5964d8eed8ac180badf9e6955509f840587ad2b51f010a",
+  "bytes": 1785
+ },
+ "disturbance.json": {
+  "sha256": "fc9fd700294753776e32714d64e1c57b25c87ceff8e3ee5ff9367e8bb41329dc",
+  "bytes": 166288
+ },
+ "estimation.csv": {
+  "sha256": "71be6d147522097fff084fbcfd6caa5dd9de5071fd70f6eb09f92c501d61d07e",
+  "bytes": 1056
+ },
+ "estimation.json": {
+  "sha256": "2ae435ac6fbc7eaeb3d319e222467fd6eedbed26e8aae802481b1e279af8b1ed",
+  "bytes": 413929
+ },
+ "mismatch.csv": {
+  "sha256": "37d0481afed0e16907f944a027b4f26e450a67dacd098e95d5e06c13968d9ee1",
+  "bytes": 566
+ },
+ "mismatch.json": {
+  "sha256": "e536012942cbd810690450174653d362a8cea29c74818d660cd80ef6691c5be1",
+  "bytes": 1906
+ },
+ "parity.json": {
+  "sha256": "4d1eb0f7f643d5fa2e1d6cd2f0b625fb5ab2d7f7c755073d2725ad52ac0f7958",
+  "bytes": 74731
+ },
+ "sampling.csv": {
+  "sha256": "6a184d54f7ab76b8b0f974842d7d180a9973f9d75eff2564a6a7ece1d730e155",
+  "bytes": 2392
+ },
+ "sampling.json": {
+  "sha256": "1eacad19ef025ccd56cb2ee095c52c9cbe86fd086468f11cdb54b987e78c6a3e",
+  "bytes": 428496
+ },
+ "stress.csv": {
+  "sha256": "621b577e5adafd3bdc825bbaa75c871d0a3d29b4251eff379994b7461c92cd7e",
+  "bytes": 4761
+ },
+ "stress.json": {
+  "sha256": "ae7dc161b1d524cceb1c45b34d391c3b0568f1aa52b84cc4ba0d9b6462a3f302",
+  "bytes": 416736
+ },
+ "threshold_sweep.csv": {
+  "sha256": "229d2b09cd517201ecf197ba29bcac98bebb77bdf1fa6ede4c4c52500b44caa3",
+  "bytes": 16223
+ },
+ "threshold_sweep.json": {
+  "sha256": "c0d307c8f4f559ee90c04fa43b8a74aa0b3ab3f4ed22b60f87f6216d8669a847",
+  "bytes": 43811
+ }
+}
