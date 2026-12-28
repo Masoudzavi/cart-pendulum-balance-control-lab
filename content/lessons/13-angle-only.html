@@ -14,7 +14,9 @@ lab: angle-only
 $$\ddot\theta=\frac{h\cos\theta\,(F-cv-h\sin\theta\,\omega^2)+M_t\,(hg\sin\theta-\gamma\omega)}{M_tJ_t-h^2\cos^2\theta}$$
 <p>$F$ appears after differentiating $\theta$ twice (relative degree 2), with coefficient $h\cos\theta/\det$. Setting the right side to the target and solving for $F$ works while $\cos\theta\neq0$. Two of the four states are now prescribed. The other two form the <strong>internal dynamics</strong>: with the pole held upright the second equation gives $\dot v=0$, so the cart coasts at whatever velocity it has.</p>
 <h2>Experiment</h2>
+<p>Run it unlimited, then choose the ±2.5 m rail, then add the 150 N limit. Two force plots are shown on purpose: what the actuator <strong>applies</strong>, and what the law <strong>commands</strong>.</p>
 <div id="xp-paradox" data-experiment="paradox"></div>
+<p>With the rail and the 150 N limit the force is clipped from the start, the angle equation is no longer the one asked for, and the pole falls towards 90°. There $\cos\theta\to0$: the force loses its hold on the angle and the law commands millions of newtons, of which the actuator applies 150. The run ends at the declared singularity margin after {{paradox.capped.time}} s, not at the rail.</p>
 <h2>What it shows, and what it does not</h2>
 <p>From 0.2 rad the first force is {{paradox.force}} N towards the left, and after 10 s the cart is at {{paradox.p}} m moving at {{paradox.v}} m/s. On a ±2.5 m rail the run ends at {{paradox.railtime}} s. The original study plotted the target equation itself, which cannot show this. Exact cancellation also assumes an exact model and an unlimited actuator.</p>
 <h2>Exercise</h2>

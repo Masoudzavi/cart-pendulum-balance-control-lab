@@ -16,6 +16,13 @@ $$\frac{Y(s)}{F(s)}=\frac{(J_t-hr)s^2+\gamma s-hg}{D(s)}$$
 <p>For the cart position, the unstable pole at {{pole}} and the zero at {{zero}} are close. Any internally stabilising single-input loop around that output has peak sensitivity at least $(p+z)/|p-z|={{bound}}$: some frequency is amplified eightfold.</p>
 <p>Why: the sensitivity $S=1/(1+PC)$ of a stable loop must equal 1 at the right-half-plane zero $z$ and 0 at the unstable pole $p$. So $S(s)=\frac{s-p}{s+p}S_1(s)$ with $S_1$ stable and $S_1(z)=\frac{z+p}{z-p}$. A stable function is nowhere larger inside the half-plane than on the imaginary axis, and $\left|\frac{s-p}{s+p}\right|=1$ there.</p>
 <h2>Experiment</h2>
+<p>The dashed verticals mark the frequency $|s|$ of each pole and zero. Read them like this:</p>
+<ul>
+<li><strong>p {{mark.slow}}</strong>: the slow settling of the cart under friction. The cart-position pole at 0 lies off the left edge of a logarithmic axis.</li>
+<li><strong>p {{mark.pole}}</strong>: two poles, one stable and one unstable, at the pendulum's natural rate. A magnitude plot cannot tell them apart.</li>
+<li><strong>z {{mark.zero}}</strong> (at $r=0$): two zeros, one in each half-plane. Their phase contributions cancel, so the phase plot gives no warning of the right-half-plane one.</li>
+</ul>
+<p>Because the plant is unstable, these curves are the formula evaluated on the imaginary axis, not a measurable sinusoidal response, and no gain or phase margin can be read from them.</p>
 <div id="xp-geometry" data-experiment="geometry"></div>
 <figure><img class="only-dark" src="../assets/figures/fig07-dark.svg" alt="Magnitude and phase of the position transfer function"><img class="only-light" src="../assets/figures/fig07-light.svg" alt="Magnitude and phase of the position transfer function"><figcaption>The mirrored zero pair cancels in phase; the fall in phase comes from the integrator and the slow pole.</figcaption></figure>
 <h2>What it shows, and what it does not</h2>

@@ -10,7 +10,8 @@ const data = { design: load('design'), lab: load('lab') };
 const signature = (r) => JSON.stringify([
   r.runs.map((x) => [x.label, x.end, x.reason, x.data.length, x.data.at(-1).x, x.data[Math.floor(x.data.length / 3)].x, x.data[0].command, x.config]).map((a) => a.slice(0, 7)),
   r.charts.map((c) => c.series.map((s) => [s.points.length, s.points[Math.floor(s.points.length / 2)], s.points.at(-1)])),
-  r.table,
+  r.table ?? r.tables,
+  r.status,
 ]);
 
 function alternatives(control) {

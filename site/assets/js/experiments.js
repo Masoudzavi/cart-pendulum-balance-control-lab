@@ -1,6 +1,7 @@
 // What each experiment computes. No page access here, so that tests can run every control headless.
 import { energy, derived, rhs } from './engine/model.js';
 import { evaluate } from './engine/metrics.js';
+import { placement, massLimit, periodLimit } from './design.js';
 import { deg, toDeg, execute, series } from './run.js';
 import { format } from './charts.js';
 
@@ -121,6 +122,31 @@ function modeCharts(lab, x0, exact, horizon) {
       { name: 'exact plant', color: 'm', dash: true, points: series(exact, (r) => unit(r.x[k])) },
     ],
   }));
+}
+
+// Labels for poles or zeros: one per distinct point of the upper half-plane, mirrored roots named once.
+function rootLabels(letter, list) {
+  return list.map(([re, im], i) => {
+    if (im < -1e-9) return '';
+    const twins = list.filter(([r, q]) => Math.hypot(r - re, q - im) < 0.02);
+    if (list.findIndex(([r, q]) => Math.hypot(r - re, q - im) < 0.02) !== i) return '';
+    return `${letter} ${twins.map(([r, q]) => (Math.abs(q) < 1e-9 ? format(r) : `${format(r)}±${format(q)}j`)).join(', ')}`;
+  });
+}
+
+// The positive frequencies |s| of the roots, as vertical marks on a logarithmic frequency axis.
+export function frequencyMarks(poles, zeros, lowest) {
+  const marks = [];
+  for (const [letter, word, list] of [['p', 'pole', poles], ['z', 'zero', zeros]]) {
+    const sizes = [];
+    for (const r of list) {
+      const size = Math.hypot(...r);
+      if (size >= lowest && !sizes.some((s) => Math.abs(s.size - size) < 0.01 * size)) sizes.push({ size, right: r[0] > 1e-9 });
+      else if (r[0] > 1e-9) sizes.filter((s) => Math.abs(s.size - size) < 0.01 * size).forEach((s) => { s.right = true; });
+    }
+    for (const s of sizes) marks.push({ x: s.size, name: `${letter} ${format(s.size)}`, word, rightHalfPlane: s.right });
+  }
+  return marks;
 }
 
 export const experiments = {
@@ -263,6 +289,40 @@ export const experiments = {
       };
     },
   },
+  placement: {
+    title: 'Place the four poles yourself',
+    controls: [num('s1', 'First pair: decay rate (1/s)', 0.33, 0.1, 3, 0.01), num('w1', 'First pair: frequency (rad/s)', 0.66, 0, 2, 0.01), num('s2', 'Second pair: decay rate (1/s)', 0.18, 0.1, 1.5, 0.01), num('w2', 'Second pair: frequency (rad/s)', 0.18, 0, 1.5, 0.01), num('reference', 'Position reference (m)', 1, -1.5, 1.5, 0.25)],
+    run(v, { design }) {
+      const poles = [[-v.s1, v.w1], [-v.s1, -v.w1], [-v.s2, v.w2], [-v.s2, -v.w2]];
+      const chosen = placement(design, poles);
+      const options = { reference: v.reference, horizon: 70, angleLimit: TILT };
+      const yours = execute(design, 'custom', options, 'your poles', { name: 'custom', kind: 'state', K: chosen.K, kr: chosen.kr });
+      const original = execute(design, 'PP', options, 'original poles');
+      const runs = [yours, original];
+      const robust = (K) => [massLimit(design.plant, K), periodLimit(design.A, design.B, K)];
+      const [mass, period] = robust(chosen.K), [massOriginal, periodOriginal] = robust(design.controllers.PP.K);
+      const factor = (m) => (m === null ? 'over 5' : format(m));
+      return {
+        runs, rig: true, target: v.reference,
+        charts: [
+          { title: 'Requested and achieved closed-loop poles', x: 'real part (1/s)', y: 'imaginary part (1/s)', equal: true, series: [{ name: 'requested', points: chosen.requested, markers: 'o', color: 'a' }, { name: 'achieved', points: chosen.achieved, markers: 'x', color: 'b' }] },
+          ...stateCharts(runs, { p: [{ y: v.reference, name: 'reference' }] }),
+        ],
+        tables: [
+          { head: ['Design', 'Value'], rows: [['Requested poles (1/s)', rootText(chosen.requested)], ['Achieved poles (1/s)', rootText(chosen.achieved)], ['Largest distance between them (1/s)', format(chosen.error)], ['Gain K (N/m, N/rad, N·s/m, N·s/rad)', chosen.K.map((k) => k.toFixed(3)).join(', ')], ['Reference gain kr (N/m)', chosen.kr.toFixed(4)]] },
+          { head: ['Response and robustness', 'your poles', 'original poles'], rows: [
+            ['2 % settling (s)', fmt(yours.metrics.settling_2pct_s), fmt(original.metrics.settling_2pct_s)],
+            ['Overshoot (%)', fmt(yours.metrics.overshoot_pct), fmt(original.metrics.overshoot_pct)],
+            ['Peak force (N)', fmt(yours.metrics.peak_force_N), fmt(original.metrics.peak_force_N)],
+            ['Largest lean (deg)', fmt(yours.metrics.max_angle_deg), fmt(original.metrics.max_angle_deg)],
+            ['Stable up to this pendulum mass factor', factor(mass), factor(massOriginal)],
+            ['Stable up to this update period (s)', fmt(period), fmt(periodOriginal)],
+          ] },
+        ],
+        status: 'The gain is computed in your browser by Ackermann’s formula. No force limit or rail here.',
+      };
+    },
+  },
   comparison: {
     title: 'Pole placement and LQR on the same step',
     controls: [controllerPick('first', 'Controller A', 'PP'), controllerPick('second', 'Controller B', 'LQR R=0.1'), num('reference', 'Position step (m)', 1, 0.25, 1.5, 0.25), num('horizon', 'Duration (s)', 70, 20, 90, 10), num('push', 'Disturbance push at 30 s (N)', 0, 0, 100, 10), check('rail', 'Stop at a ±2.5 m rail', false)],
@@ -361,18 +421,24 @@ export const experiments = {
       const numerator = [p.Jt - p.h * v.r, gamma, -p.h * p.g];
       const zeros = quadraticRoots(...numerator);
       const mu = p.Mt * p.Jt - p.h ** 2;
-      const response = bode((Math.abs(numerator[0]) < 1e-9 ? numerator.slice(1) : numerator).map((c) => c / mu), lab.tf.position.den);
+      const response = bode((Math.abs(numerator[0]) < 1e-9 ? numerator.slice(1) : numerator).map((c) => c / mu), lab.tf.position.den, -4, 2);
+      const marks = frequencyMarks(lab.open_loop_poles, zeros, 1e-4);
+      const labelled = poleZero('Zeros of y / F', lab.open_loop_poles, zeros);
+      labelled.series[0].labels = rootLabels('p', lab.open_loop_poles.map(([re, im]) => (Math.abs(re) < 0.01 ? [re, 0] : [re, im])));
+      if (labelled.series[1]) labelled.series[1].labels = rootLabels('z', zeros);
       const run = execute(design, 'LQR R=0.01', { reference: 1, horizon: 12, dynamics: 'linear' }, 'linear LQR step');
       const output = (r) => r.x[0] - v.r * Math.sin(r.x[1]);
       return {
         runs: [run], rig: false,
         charts: [
-          poleZero('Zeros of y / F', lab.open_loop_poles, zeros),
-          { title: 'Magnitude of y / F', x: 'frequency (rad/s)', y: 'dB', logX: true, series: [{ name: 'magnitude', points: response.mag, color: 'a' }] },
-          { title: 'Phase of y / F', x: 'frequency (rad/s)', y: 'deg', logX: true, series: [{ name: 'phase', points: response.phase, color: 'a' }] },
+          labelled,
+          { title: 'Magnitude of y / F', x: 'frequency (rad/s)', y: 'dB', logX: true, marks, series: [{ name: 'magnitude', points: response.mag, color: 'a' }] },
+          { title: 'Phase of y / F', x: 'frequency (rad/s)', y: 'deg', logX: true, marks, series: [{ name: 'phase', points: response.phase, color: 'a' }] },
           { title: 'Closed-loop 1 m step: two outputs', x: 'time (s)', y: 'm', time: true, series: [{ name: 'cart position p', points: series(run, (r) => r.x[0]), color: 'a' }, { name: 'output y', points: series(run, output), color: 'b', dash: true }] },
         ],
-        table: { head: ['Quantity', 'Value'], rows: [['Zeros (1/s)', rootText(zeros)], ['Zeros in the right half-plane', String(zeros.filter((z) => z[0] > 1e-9).length)], ['Height where the s² term vanishes, Jt / h (m)', format(p.Jt / p.h)], ['Lowest y in the first 2 s (m)', fmt(Math.min(...run.data.filter((r) => r.t <= 2).map(output)))]] },
+        tables: [{ head: ['Mark', 'Frequency (rad/s)', 'What it is'], rows: marks.map((m) => [m.name, format(m.x), `${m.word}${m.rightHalfPlane ? ', in the right half-plane' : ', in the left half-plane'}`]) },
+          { head: ['Quantity', 'Value'], rows: [['Zeros (1/s)', rootText(zeros)], ['Zeros in the right half-plane', String(zeros.filter((z) => z[0] > 1e-9).length)], ['Height where the s² term vanishes, Jt / h (m)', format(p.Jt / p.h)], ['Lowest y in the first 2 s (m)', fmt(Math.min(...run.data.filter((r) => r.t <= 2).map(output)))]] }],
+        status: 'The plant is unstable open loop: the curves are the transfer function on the imaginary axis, not a response you could measure.',
       };
     },
   },
@@ -387,11 +453,38 @@ export const experiments = {
       const full = execute(design, 'LQR R=0.01', options, 'LQR R=0.01');
       const runs = [angle, full], law = design.controllers['Angle-only'], plant = derived(design.plant);
       const residual = (r) => rhs(r.x, r.applied, plant)[3] - (-(law.wn ** 2) * r.x[1] - 2 * law.zeta * law.wn * r.x[3]);
+      const cap = options.cap ?? null;
+      const clipped = (r) => cap !== null && Math.abs(r.command) > cap;
+      const largest = (rows) => (rows.length ? Math.max(...rows.map((r) => Math.abs(residual(r)))) : null);
+      const firstClip = angle.data.find(clipped);
+      const last = angle.data.at(-1);
+      const REASONS = { horizon: 'none: the run reached its full duration', 'rail limit': 'the cart reached the rail', 'decoupling singularity': 'cos θ fell to 0.001: the force lost its authority over the angle' };
+      const [positionChart, angleChart] = stateCharts(runs, options.rail ? { p: limitLines(options.rail, 'rail') } : {});
       return {
         runs, rig: true, rail: options.rail ?? null,
-        charts: [...stateCharts(runs, options.rail ? { p: limitLines(options.rail, 'rail') } : {}), timeChart('Departure from the target angle equation, angle-only run', 'θ̈ − target (rad/s²)', [angle], residual)],
-        table: metricTable(runs, [...COMMON, ['Final p (m)', (m) => fmt(m.final_state[0])], ['Final v (m/s)', (m) => fmt(m.final_state[2])], ['First force (N)', (m, r) => fmt(r.data[0].command)]]),
-        status: v.cap === 'none' ? '' : 'While the force is clipped the angle equation is not the one the law asks for.',
+        charts: [
+          positionChart, angleChart,
+          timeChart('Force applied by the actuator', 'F (N)', runs, (r) => r.applied, { lines: cap === null ? [] : limitLines(cap, 'limit') }),
+          timeChart('Force the law commands, on a logarithmic scale (not applied beyond the limit)', 'log₁₀ |u / 1 N|', runs, (r) => Math.log10(Math.max(1, Math.abs(r.command))), { lines: cap === null ? [] : [{ y: Math.log10(cap), name: 'actuator limit' }] }),
+          timeChart('Authority of the force over the angle, angle-only run', 'cos θ', [angle], (r) => Math.cos(r.x[1]), { lines: [{ y: 0, name: 'singularity' }] }),
+          timeChart('Cart velocity: the dynamics the law leaves free', 'v (m/s)', runs, (r) => r.x[2]),
+          timeChart('Departure from the target angle equation, angle-only run', 'θ̈ − target (rad/s²)', [angle], residual),
+        ],
+        tables: [
+          { head: ['Angle-only run', 'Value'], rows: [
+            ['Why it ended', REASONS[angle.reason] ?? angle.reason],
+            ['When (s)', angle.end.toFixed(3)],
+            ['Force first clipped at (s)', firstClip ? firstClip.t.toFixed(3) : 'never'],
+            ['Time clipped (s)', fmt(angle.metrics.saturation_s)],
+            ['Largest commanded |u| (N)', fmt(angle.metrics.peak_command_N)],
+            ['Largest applied |F| (N)', fmt(angle.metrics.peak_force_N)],
+            ['Largest |θ̈ − target| while not clipped (rad/s²)', fmt(largest(angle.data.filter((r) => !clipped(r))))],
+            ['Largest |θ̈ − target| while clipped (rad/s²)', fmt(largest(angle.data.filter(clipped)))],
+            ['Final angle (deg) and cos θ', `${toDeg(last.x[1]).toFixed(2)}, ${Math.cos(last.x[1]).toFixed(4)}`],
+          ] },
+          metricTable(runs, [...COMMON, ['Final p (m)', (m) => fmt(m.final_state[0])], ['Final v (m/s)', (m) => fmt(m.final_state[2])], ['First force (N)', (m, r) => fmt(r.data[0].command)]]),
+        ],
+        status: cap === null ? 'No force limit: commanded and applied force are the same.' : firstClip ? 'The force is clipped: from that moment the cancellation is no longer exact.' : 'This limit is never reached.',
       };
     },
   },

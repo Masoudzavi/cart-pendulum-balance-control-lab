@@ -1,10 +1,11 @@
 """Facts the laboratories display that are computed once, in Python."""
 import numpy as np
 from scipy import signal
+from scipy.optimize import brentq
 
-from . import controllers, linear, model
+from . import controllers, linear, metrics, model
 from .config import load, nominal
-from .simulation import Observer
+from .simulation import Observer, simulate
 
 
 def angle_tf(p):
@@ -46,6 +47,39 @@ def equilibria(p) -> dict:
     return out
 
 
+def placement_checks(A, B, p) -> list:
+    """Gains and robustness limits for a few pole sets, computed with SciPy, for the browser engine to match."""
+    out = []
+    for s1, w1, s2, w2 in ((0.33, 0.66, 0.18, 0.18), (0.33, 0.66, 1.0, 0.5), (1.5, 1.0, 0.18, 0.18), (2.0, 1.0, 1.0, 0.5), (0.15, 0.3, 0.1, 0.1)):
+        poles = np.array([-s1 + 1j * w1, -s1 - 1j * w1, -s2 + 1j * w2, -s2 - 1j * w2])
+        K = signal.place_poles(A, B[:, None], poles).gain_matrix[0]
+        law = controllers.StateFeedback("custom", tuple(map(float, K)), controllers.prefilter(A, B, K))
+        run = metrics.evaluate(simulate(law, reference=1.0, horizon=70, angle_limit=float(np.deg2rad(30))))
+        out.append({"pairs": [s1, w1, s2, w2], "K": list(law.K), "kr": law.kr, "settling_2pct_s": run["settling_2pct_s"],
+                    "overshoot_pct": run["overshoot_pct"], "peak_force_N": run["peak_force_N"],
+                    "mass_limit": _mass_limit(p, K), "period_limit": _period_limit(A, B, K)})
+    return out
+
+
+def _first_root(f, grid):
+    for a, b in zip(grid[:-1], grid[1:]):
+        if f(b) >= 0:
+            return float(brentq(f, a, b, xtol=1e-10))
+    return None
+
+
+def _mass_limit(p, K):
+    def abscissa(factor):
+        A, B = linear.state_space(p.scaled("m", factor))
+        return max(np.linalg.eigvals(A - np.outer(B, K)).real)
+
+    return _first_root(abscissa, np.geomspace(1.0, 5.0, 400))
+
+
+def _period_limit(A, B, K):
+    return _first_root(lambda h: linear.sampled_spectral_radius(A, B, K, h) - 1, np.linspace(0.001, 3.0, 600))
+
+
 def build() -> dict:
     p = nominal()
     A, B = linear.state_space(p)
@@ -63,6 +97,7 @@ def build() -> dict:
     return {
         "open_loop_poles": _roots(np.linalg.eigvals(A)),
         "modes": modes(A),
+        "placement_checks": placement_checks(A, B, p),
         "equilibria": equilibria(p),
         "historical_poles": _roots(np.linalg.eigvals(Ah)),
         "tf": {"position": _tf(*linear.position_tf(p)), "angle": _tf(*angle_tf(p)),

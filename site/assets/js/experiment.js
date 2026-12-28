@@ -159,7 +159,7 @@ export function mount(host, id, data, extras = {}) {
     const stops = result.runs.filter((r) => r.reason !== 'horizon').map((r) => r.end);
     const opening = stops.length ? Math.min(...stops) : end;
     if (compact) return show(opening);
-    if (result.table) body.append(table(result.table, `Results: ${spec.title}`));
+    for (const t of result.tables ?? (result.table ? [result.table] : [])) body.append(table(t, `${t.head[0]}: ${spec.title}`));
 
     const rows = [];
     for (let i = 0; i <= 10; i++) {

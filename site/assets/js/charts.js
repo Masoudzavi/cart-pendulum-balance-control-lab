@@ -46,7 +46,13 @@ export function thin(points, buckets = 600) {
   return out;
 }
 
-// spec: {title, x, y, series: [{name, points, color, dash, markers}], lines: [{y, name}], logX, equal}
+// spec: {title, x, y, series: [{name, points, color, dash, markers, labels}], lines: [{y, name}], marks: [{x, name}], logX, equal}
+// Sorted by position. A label goes left of its line when the next line is close or the edge is near.
+export function placeMarks(marks, sx, right) {
+  const sorted = marks.map((m) => ({ name: m.name, at: sx(m.x) })).sort((a, b) => a.at - b.at);
+  return sorted.map((m, i) => ({ ...m, anchor: (sorted[i + 1] && sorted[i + 1].at - m.at < 70) || right - m.at < 60 ? 'end' : 'start' }));
+}
+
 export function chart(host, spec) {
   const [W, H] = narrow() ? [360, 260] : [560, 300];
   const figure = document.createElement('figure');
@@ -99,15 +105,22 @@ export function chart(host, spec) {
     const color = `var(--${VARS[s.color ?? 'a']})`;
     const points = s.points.filter((p) => p.every(Number.isFinite));
     if (s.markers) {
-      for (const [x, y] of points) {
+      for (const [index, [x, y]] of points.entries()) {
         const cx = sx(x), cy = sy(y);
         const d = s.markers === 'x' ? `M${cx - 6} ${cy - 6}l12 12M${cx + 6} ${cy - 6}l-12 12` : `M${cx - 6} ${cy}a6 6 0 1 0 12 0a6 6 0 1 0 -12 0`;
         const mark = svg('path', { d, stroke: color, 'stroke-width': 2.2, fill: 'none' }, root);
         svg('title', {}, mark, `${s.name}: ${format(x)}, ${format(y)}`);
+        // labels of crosses go above the point and labels of circles below, so a near pair stays readable
+        if (s.labels?.[index]) svg('text', { x: cx, y: s.markers === 'x' ? cy - 11 : cy + 20, 'text-anchor': 'middle', fill: 'var(--text)', 'font-size': 13 }, root, s.labels[index]);
       }
     } else {
       svg('polyline', { points: thin(points).map(([x, y]) => `${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join(' '), fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-dasharray': s.dash ? '7 5' : 'none', 'stroke-linejoin': 'round' }, root);
     }
+  }
+  // vertical markers at chosen x values, with labels kept apart
+  for (const [index, mark] of placeMarks(spec.marks ?? [], sx, W - M.r).entries()) {
+    svg('line', { x1: mark.at, x2: mark.at, y1: M.t, y2: H - M.b, stroke: 'var(--muted)', 'stroke-width': 1.2, 'stroke-dasharray': '3 4' }, root);
+    svg('text', { x: mark.at + (mark.anchor === 'end' ? -4 : 4), y: M.t + 13 + (index % 2) * 16, 'text-anchor': mark.anchor, fill: 'var(--text)', 'font-size': 13 }, root, mark.name);
   }
   const legend = document.createElement('div');
   legend.className = 'legend';

@@ -48,3 +48,11 @@ def test_data_comparison_ignores_which_samples_thinning_kept():
     assert differences(stored, other, "x.json") == []
     other["trace"]["p_m"][1] = 1.1
     assert differences(stored, other, "x.json")
+
+
+@pytest.mark.parametrize("max_step", [0.05, 0.2])
+def test_a_coarse_step_cannot_jump_over_the_decoupling_singularity(max_step):
+    law = E.controllers.angle_only()
+    trace = simulate(law, x0=[0, 0.2, 0, 0], horizon=10, cap=150.0, rail=2.5, max_step=max_step, rtol=1e-6, atol=1e-8)
+    assert trace.reason == "decoupling singularity"
+    assert trace.end == pytest.approx(1.8018, abs=2e-3) and np.abs(trace.x[:, 1]).max() < math.pi / 2

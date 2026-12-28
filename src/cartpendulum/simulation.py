@@ -129,7 +129,9 @@ def simulate(
     if angle_limit is not None:
         limits.append((ANGLE, lambda y: angle_limit - abs(y[1]), 3))
     if controller.kind == "iol":
-        limits.append((SINGULARITY, lambda y: abs(np.cos(y[1])) - DECOUPLING_MARGIN, None))
+        # signed, so that a step which jumps across 90 degrees still shows a change of sign
+        side = -1.0 if np.cos(x0[1]) < 0 else 1.0
+        limits.append((SINGULARITY, lambda y: side * np.cos(y[1]) - DECOUPLING_MARGIN, None))
     limits.append((DIVERGED, lambda y: STATE_LIMIT - np.max(np.abs(y)), None))
 
     estimate = gauss = obs = None

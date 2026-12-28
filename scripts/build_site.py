@@ -18,7 +18,7 @@ NAV = [("learn", "Learn"), ("labs", "Labs"), ("gallery", "Gallery"), ("research"
 LABS = [
     ("mechanics", "Mechanics and open loop", "Push the cart, release the pole, follow the energy.", ["pushing", "mechanics"]),
     ("linear", "State space and zeros", "Where the linear model holds, what the zeros are, what the sensors see.", ["linearisation", "structure", "sensors"]),
-    ("controllers", "Controller synthesis and tracking", "Pole placement and LQR on the same step.", ["comparison", "tracking"]),
+    ("controllers", "Controller synthesis and tracking", "Pole placement and LQR on the same step.", ["placement", "comparison", "tracking"]),
     ("limits", "Constraints and the nonlinear map", "Force limit, rail length and initial lean.", ["limits"]),
     ("estimation", "Estimation and perturbation", "Noisy sensors, an observer, pushes and mismatch.", ["estimator", "perturbation"]),
     ("frequency", "Frequency response and output geometry", "Zeros move when the measured point moves.", ["geometry", "structure"]),
@@ -57,6 +57,12 @@ def values() -> dict:
                 "slowpole": f"{-sorted(p[0] for p in lab['open_loop_poles'])[1]:.5f}",
                 "hslowpole": f"{-sorted(p[0] for p in lab['historical_poles'])[1]:.5f}",
                 "bound": f"{lab['sensitivity_bound']:.3f}"})
+    placements = lab["placement_checks"]
+    for key, row in (("base", placements[0]), ("slow", placements[1]), ("fast", placements[2])):
+        out[f"place.{key}.settle"] = f"{row['settling_2pct_s']:.1f}"
+        out[f"place.{key}.force"] = f"{row['peak_force_N']:.1f}"
+        out[f"place.{key}.over"] = f"{row['overshoot_pct']:.0f}"
+        out[f"place.{key}.mass"] = f"{row['mass_limit']:.2f}"
     sampling = read("sampling")["critical_period_s"]
     out["period.pp"], out["period.r001"], out["period.r01"] = (f"{sampling[n]:.3f}" for n in ("PP", "LQR R=0.01", "LQR R=0.1"))
     mismatch = {(r["controller"], r["parameter"]): r for r in read("mismatch")["rows"]}
@@ -73,6 +79,9 @@ def values() -> dict:
     out["paradox.v"] = f"{angle['ideal unlimited']['final_state'][2]:.2f}".replace("-", "−")
     out["paradox.force"] = f"{angle['ideal unlimited']['peak_command_N']:.1f}"
     out["paradox.railtime"] = f"{angle['rail bounded']['end_s']:.2f}"
+    out["paradox.capped.time"] = f"{angle['rail and 150 N bounded']['end_s']:.2f}"
+    out["mark.slow"] = f"{-sorted(p[0] for p in lab['open_loop_poles'])[1]:.3g}"
+    out["mark.pole"], out["mark.zero"] = f"{pole:.3g}", f"{zero:.3g}"
     return out
 
 

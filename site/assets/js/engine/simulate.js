@@ -55,7 +55,9 @@ export function simulate(design, controller, options = {}) {
   const limits = [];
   if (rail !== null) limits.push([RAIL, (y) => rail - Math.abs(y[0]), 2]);
   if (angleLimit !== null) limits.push([ANGLE, (y) => angleLimit - Math.abs(y[1]), 3]);
-  if (controller.kind === 'iol') limits.push([SINGULARITY, (y) => Math.abs(Math.cos(y[1])) - 1e-3, null]);
+  // signed, so that a step which jumps across 90 degrees still shows a change of sign
+  const side = Math.cos(x0[1]) < 0 ? -1 : 1;
+  if (controller.kind === 'iol') limits.push([SINGULARITY, (y) => side * Math.cos(y[1]) - 1e-3, null]);
   limits.push([DIVERGED, (y) => 1e6 - Math.max(...y.map(Math.abs)), null]);
 
   const count = Math.round(horizon / outputStep);

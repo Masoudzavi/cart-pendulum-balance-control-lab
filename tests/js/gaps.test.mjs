@@ -67,3 +67,37 @@ test('neighbouring axis ticks never share a label', async () => {
     assert.equal(new Set(labels).size, labels.length, labels.join(' '));
   }
 });
+
+test('frequency marks sit at |pole| and |zero|, and right half-plane members are flagged', async () => {
+  const { frequencyMarks, quadraticRoots } = await import('../../site/assets/js/experiments.js');
+  const marks = frequencyMarks(lab.open_loop_poles, quadraticRoots(180, 0.01, -784), 1e-4);
+  assert.deepEqual(marks.map((m) => m.name), ['p 2.68', 'p 0.00111', 'z 2.09']);
+  assert.deepEqual(marks.map((m) => m.rightHalfPlane), [true, false, true]);
+});
+
+test('mark labels are placed left of a line that has a close neighbour', async () => {
+  const { placeMarks } = await import('../../site/assets/js/charts.js');
+  const placed = placeMarks([{ x: 120, name: 'b' }, { x: 100, name: 'a' }, { x: 10, name: 'c' }], (v) => v, 560);
+  assert.deepEqual(placed.map((m) => [m.name, m.anchor]), [['c', 'start'], ['a', 'end'], ['b', 'start']]);
+});
+
+test('commanded and applied force differ once clipped, and the run ends for the stated reason', () => {
+  const result = experiments.paradox.run({ theta: 0.2, rail: '2.5', cap: '150', horizon: 10 }, data);
+  const [angle] = result.runs;
+  assert.equal(angle.reason, 'decoupling singularity');
+  assert.ok(angle.metrics.peak_force_N <= 150 + 1e-9 && angle.metrics.peak_command_N > 1e4);
+  const rows = Object.fromEntries(result.tables[0].rows);
+  assert.match(rows['Why it ended'], /authority/);
+  assert.ok(Number(rows['Largest |θ̈ − target| while clipped (rad/s²)']) > 0.1);
+  assert.ok(Math.abs(angle.end - 1.801831) < 2e-3 && Math.abs(Math.cos(angle.data.at(-1).x[1])) < 1.1e-3);
+  const exact = experiments.paradox.run({ theta: 0.2, rail: 'none', cap: 'none', horizon: 10 }, data).tables[0].rows;
+  assert.ok(Number(Object.fromEntries(exact)['Largest |θ̈ − target| while not clipped (rad/s²)']) < 1e-6);
+});
+
+test('a coarse step cannot jump over the decoupling singularity', () => {
+  for (const maxStep of [0.01, 0.05]) {
+    const run = execute(design, 'Angle-only', { x0: [0, 0.2, 0, 0], horizon: 10, cap: 150, rail: 2.5, maxStep, outputStep: 0.05 });
+    assert.equal(run.reason, 'decoupling singularity', `maxStep ${maxStep}`);
+    assert.ok(Math.abs(run.end - 1.8018) < 5e-3 && Math.max(...run.data.map((r) => Math.abs(r.x[1]))) < Math.PI / 2);
+  }
+});

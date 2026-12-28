@@ -14,9 +14,15 @@ lab: controllers
 <p>The closed loop is $\dot x=(A-BK)x+Bk_rr$. With one input and a controllable pair, the gain that gives four chosen poles is unique. The poles used are $-0.33\pm0.66j$ and $-0.18\pm0.18j$.</p>
 <p>The reference gain is chosen for unit steady-state gain, $k_r=-1/\big(C(A-BK)^{-1}B\big)$. Because this plant already integrates force into position, $k_r$ equals the position gain: the law feeds back the position <em>error</em>. It is still not integral action, so a constant disturbance force leaves a constant offset.</p>
 <h2>Experiment</h2>
+<p>Each pair of poles is $-\sigma\pm j\omega$: $\sigma$ sets how fast that part of an error dies out, $\omega$ how fast it oscillates. Move them and compare with the original set.</p>
+<div id="xp-placement" data-experiment="placement"></div>
+<p>The gain for given poles is found by Ackermann's formula, $K=\begin{bmatrix}0&amp;0&amp;0&amp;1\end{bmatrix}\mathcal C^{-1}\varphi(A)$, where $\mathcal C$ is the controllability matrix and $\varphi$ the polynomial whose roots are the wanted poles. It is adequate for four states; larger systems need better-conditioned methods. The achieved poles are recomputed from $A-BK$, so you can see the check.</p>
+<h3>Then an offset force</h3>
 <div id="xp-tracking" data-experiment="tracking"></div>
 <h2>What it shows, and what it does not</h2>
-<p>With no disturbance the cart reaches the target, after first moving away from it. A constant offset force stays in the error for ever. The poles are linear predictions; large steps or leans need the nonlinear checks of lesson 9.</p>
+<p><strong>Speed and effort.</strong> The slower pair limits how soon the cart arrives. Moving it from {{place.base.settle}} s of settling towards faster poles (second pair at σ = 1) gives {{place.slow.settle}} s, and raises the peak force from {{place.base.force}} N to {{place.slow.force}} N and the overshoot to {{place.slow.over}} %.</p>
+<p><strong>Robustness does not simply trade against speed.</strong> The original poles stay stable only up to {{place.base.mass}} times the pendulum mass. Making only the first pair faster (σ = 1.5, ω = 1) barely changes settling and raises that to {{place.fast.mass}} times. Always check it; do not infer it from the pole positions.</p>
+<p>All of this is for one step on the nominal plant with no force limit. Poles far to the left ask for forces no actuator has. With a constant offset force the cart stays off target, because this is not integral action.</p>
 <h2>Exercise</h2>
 <p>What would you add to remove the offset, and what would it cost?</p>
 <details><summary>Show answer</summary><p>An integrator of the position error as a fifth state. It removes a constant offset but adds a slow pole to design, and it can wind up while the actuator is saturated. It is not implemented here.</p></details>

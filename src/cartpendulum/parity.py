@@ -43,6 +43,7 @@ def cases() -> list:
         ("angle-limit", "PP", {"x0": [0, five, 0, 0], "cap": 50.0, "rail": 2.5, "angle_limit": TILT}),
         ("angle-only", "Angle-only", {"x0": [0, 0.2, 0, 0], "horizon": 10.0}),
         ("angle-only-rail", "Angle-only", {"x0": [0, 0.2, 0, 0], "horizon": 10.0, "rail": 2.5}),
+        ("angle-only-capped", "Angle-only", {"x0": [0, 0.2, 0, 0], "horizon": 10.0, "rail": 2.5, "cap": 150.0}),
         ("pulse", "LQR R=0.1", {"cap": 200.0, "rail": 2.5, "angle_limit": TILT, "pulse": push}),
         ("sampled", "LQR R=0.01", {"x0": [0, two, 0, 0], "horizon": 20.0, "sample_period": 0.1}),
         ("observer-noise", "LQR R=0.1", {"x0": [0, two, 0, 0], "horizon": 20.0, "sample_period": 0.01, "observer": noisy}),

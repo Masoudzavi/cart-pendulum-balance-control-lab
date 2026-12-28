@@ -1,3 +1,3 @@
 {"pushing":"Hold to push","mechanics":"Forces, release and energy","linearisation":"Exact against linear","structure":"Poles, zeros and frequency response","sensors":"What the sensors can see",
-"comparison":"Two controllers, one step","tracking":"Reference, offset force and prefilter","limits":"Run a constrained case","estimator":"Observer in the loop",
+"comparison":"Two controllers, one step","placement":"Place the four poles yourself","tracking":"Reference, offset force and prefilter","limits":"Run a constrained case","estimator":"Observer in the loop",
 "perturbation":"Push, mismatch and sampled control","geometry":"Move the measured point","paradox":"Angle-only against full-state feedback"}
