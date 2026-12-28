@@ -30,7 +30,8 @@ def controller(name: str, historical: bool = False):
 def build_observer(spec: dict) -> Observer:
     cfg = load("scenarios")["estimation"]
     sensors = SENSORS[spec.get("sensors", "position+angle")]
-    return Observer(sensors, tuple(cfg["observer_poles_s"]), tuple(spec["noise_std"]), spec["seed"])
+    start = tuple(spec.get("initial_estimate", (0.0, 0.0, 0.0, 0.0)))
+    return Observer(sensors, tuple(cfg["observer_poles_s"]), tuple(spec["noise_std"]), spec["seed"], start)
 
 
 def execute(name: str, options: dict, tier: str = "N", plant_factors: dict | None = None, historical: bool = False):
@@ -55,7 +56,8 @@ def execute(name: str, options: dict, tier: str = "N", plant_factors: dict | Non
         "solver": SOLVER,
     }
     if observer is not None:
-        config["observer"] = {"sensors": list(observer.sensors), "poles_s": list(observer.poles)}
+        config["observer"] = {"sensors": list(observer.sensors), "poles_s": list(observer.poles),
+                              "initial_estimate": list(observer.initial_estimate)}
     run_id = run_id_of(config)
     return trace, {"run_id": run_id, **config, "metrics": metrics.evaluate(trace, pulse)}
 
@@ -233,6 +235,8 @@ def estimation():
     cases = [
         ("measured state", base, None),
         ("observer, no noise", {**base, "observer": estimation_options(noisy=False)}, None),
+        ("observer, no noise, estimate started at the true angle",
+         {**base, "observer": {**estimation_options(noisy=False), "initial_estimate": base["x0"]}}, None),
         ("observer, sensor noise", {**base, "observer": estimation_options()}, None),
         ("observer, noise, pendulum mass +20 %", {**base, "observer": estimation_options()}, {"m": 1.2}),
         ("position sensor only, no noise", {**base, "observer": estimation_options("position", noisy=False)}, None),

@@ -348,6 +348,7 @@ export const experiments = {
           timeChart('Angle estimation error', 'θ − estimate (deg)', [run], (r) => toDeg(r.x[1] - r.estimate[1])),
           timeChart('Applied actuator force', 'F (N)', [run], (r) => r.applied),
         ],
+        status: v.guess === -2 ? 'The estimate starts at zero, as in the stored runs.' : 'The stored runs start the estimate at zero: set the estimate error to −2° to match them.',
         table: { head: ['Quantity', 'Value'], rows: [['Outcome', run.metrics.status], ['RMS force (N)', fmt(run.metrics.rms_force_N)], ['RMS position error, second half (m)', fmt(rms[0])], ['RMS angle error, second half (deg)', fmt(toDeg(rms[1]))]] },
       };
     },

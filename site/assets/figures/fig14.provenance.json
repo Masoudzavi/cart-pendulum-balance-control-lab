@@ -23,7 +23,7 @@
  "simulations": [
   {
    "label": "noisy observer with push",
-   "run_id": "106d4be3ade8",
+   "run_id": "0063b44312c2",
    "config": {
     "tier": "X",
     "model_version": "1.0",
@@ -90,6 +90,12 @@
       -7,
       -8,
       -9
+     ],
+     "initial_estimate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ]
     }
    }

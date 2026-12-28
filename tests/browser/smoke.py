@@ -206,6 +206,14 @@ def new_features(browser, base):
         expect(words in diagram.locator("p[role=status]").inner_text(), f"equilibrium {name}")
 
     page.goto(base + "labs/limits.html", wait_until="networkidle")
+    # the run that stopped at the rail has its cart centre on the drawn limit
+    offset = page.evaluate("""() => {
+      const lane = document.querySelector('#xp-limits .lane svg');
+      const limit = Math.min(...[...lane.querySelectorAll('line[stroke="var(--bad)"]')].map((l) => +l.getAttribute('x1')));
+      return +lane.querySelector('g').getAttribute('transform').match(/translate\\(([-\\d.]+)/)[1] - limit;
+    }""")
+    expect(abs(offset) < 0.5, f"cart centre is {offset} units from the limit at the stop")
+
     sweep = page.locator("[data-sweep-for]")
     expect(sweep.locator("tbody button").count() == 100, "100 cells per controller")
     seen = 0

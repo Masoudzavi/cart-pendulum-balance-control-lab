@@ -16,6 +16,7 @@ $$\hat x_{k+1}=A_d\hat x_k+B_dF_k+L\,(y_k-C\hat x_k),\qquad y_k=Cx_k+n_k$$
 <h2>Experiment</h2>
 <div id="xp-estimator" data-experiment="estimator"></div>
 <h2>What it shows, and what it does not</h2>
+<p><strong>Where the estimate starts matters.</strong> The stored runs start the estimate at zero while the pole leans 2°. Without noise that run moves the cart at most {{start.zero.cart}} m with a {{start.zero.force}} N peak; started at the true angle it matches measured-state feedback, {{start.true.cart}} m and {{start.true.force}} N. The smaller excursion is the effect of one particular initial error, not a benefit of using an observer.</p>
 <p>With noise, position alone needs {{noise.single}} N RMS against {{noise.both}} N with both sensors (stored runs). The noisy runs never stay inside the strict recovery bands, so they are reported as not recovered, although the pole stays up. This observer is not a Kalman filter and its poles were not optimised for the noise. No sensor here is real.</p>
 <h2>Exercise</h2>
 <p>Why not make the observer poles much faster?</p>

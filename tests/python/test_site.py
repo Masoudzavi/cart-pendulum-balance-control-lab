@@ -40,6 +40,12 @@ class Page(HTMLParser):
             self._heading = False
 
 
+@pytest.mark.parametrize("path", PAGES, ids=lambda p: p.relative_to(SITE).as_posix())
+def test_heading_levels_are_not_skipped(path):
+    levels = [int(n) for n in re.findall(r"<h([1-6])[ >]", path.read_text(encoding="utf-8"))]
+    assert all(b <= a + 1 for a, b in zip(levels, levels[1:])), levels
+
+
 def test_counts():
     assert len(list((SITE / "learn").glob("[0-9]*.html"))) == 14
     assert len([p for p in (SITE / "labs").glob("*.html") if p.name != "index.html"]) == 7

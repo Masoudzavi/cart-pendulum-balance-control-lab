@@ -65,6 +65,9 @@ def values() -> dict:
     estimation = {r["label"]: r["metrics"] for r in read("estimation")["runs"]}
     out["noise.both"] = f"{estimation['observer, sensor noise']['rms_force_N']:.1f}"
     out["noise.single"] = f"{estimation['position sensor only, noise']['rms_force_N']:.1f}"
+    for key, label in (("zero", "observer, no noise"), ("true", "observer, no noise, estimate started at the true angle")):
+        out[f"start.{key}.cart"] = f"{estimation[label]['max_cart_m']:.2f}"
+        out[f"start.{key}.force"] = f"{estimation[label]['peak_force_N']:.0f}"
     angle = {r["label"]: r["metrics"] for r in read("angle_only")["runs"]}
     out["paradox.p"] = f"{angle['ideal unlimited']['final_state'][0]:.2f}".replace("-", "−")
     out["paradox.v"] = f"{angle['ideal unlimited']['final_state'][2]:.2f}".replace("-", "−")

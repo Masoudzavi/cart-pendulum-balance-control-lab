@@ -128,3 +128,13 @@ def test_the_claims_about_first_motion():
     trace = simulate(E.design()["LQR R=0.01"], reference=1.0, horizon=15, dynamics="linear")
     assert trace.x[:, 0].min() < -1e-3 and K[0] < 0
     assert (trace.x[:, 0] - 2.5 * trace.x[:, 1]).min() >= -1e-12
+
+
+def test_a_correctly_started_noise_free_observer_is_plain_state_feedback():
+    runs = dict(E.estimation())
+    measured = runs["measured state"][0]
+    matched, record = runs["observer, no noise, estimate started at the true angle"]
+    zero = runs["observer, no noise"][0]
+    assert matched.x == pytest.approx(measured.x, abs=1e-3)  # it predicts with the linear model
+    assert np.abs(zero.x[:, 0]).max() < 0.25 * np.abs(measured.x[:, 0]).max()
+    assert record["observer"]["initial_estimate"][1] == pytest.approx(np.deg2rad(2))

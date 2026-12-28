@@ -65,7 +65,8 @@ From rest at angle θ₀, starting to reverse the fall needs `|F| > (M + m) g ta
   placement, 0.382 s for LQR R = 0.01 and 0.394 s for LQR R = 0.1.
 - **Mismatch**: one plant parameter scaled at a time with the gains unchanged. The reported factors
   are linear stability boundaries. "None" means none was found between 0.2 and 5.
-- **Estimation**: sampled predictor observer at 0.01 s on the nominal model, with position and angle
+- **Estimation**: sampled predictor observer at 0.01 s on the nominal model (the estimate starts at zero in the
+  stored runs unless the run says otherwise, and every run records it), with position and angle
   sensors or position alone, seeded Gaussian noise, and ten seeds for the spread. With the angle
   sensor alone the state is not observable. With sensor noise the runs do not stay inside the
   recovery bands, so they are reported as "not recovered by horizon". A Kalman filter is not
