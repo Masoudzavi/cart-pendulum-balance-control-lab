@@ -6,6 +6,7 @@ lab: frequency
 <h2>Predict</h2>
 <p>Instead of the cart, watch a point on the pole at height $r$. At what height do you expect the wrong-way motion to disappear?</p>
 <h2>The idea</h2>
+<p><em>Limits also come from the plant itself, whatever the controller and however good the sensors.</em></p>
 <p>A point high on the pole swings left while the cart moves right. At the right height the two cancel at first, and the zeros change character.</p>
 <figure><img class="only-dark" src="../assets/figures/fig15-dark.svg" alt="Zeros of the virtual output as the height changes"><img class="only-light" src="../assets/figures/fig15-light.svg" alt="Zeros of the virtual output as the height changes"><figcaption>Real parts of the two zeros against the output height, with and without damping.</figcaption></figure>
 <h2>The mathematics</h2>
@@ -13,10 +14,10 @@ lab: frequency
 $$\frac{Y(s)}{F(s)}=\frac{(J_t-hr)s^2+\gamma s-hg}{D(s)}$$
 <p>The $s^2$ coefficient vanishes at $r=J_t/h=2.25$ m, the centre of percussion. Below it the zeros are real, one of each sign. Above it, without damping, they are on the imaginary axis; with damping they move into the <em>right</em> half-plane (a complex pair with a small positive real part, except very close to 2.25 m), so the output is still not minimum phase.</p>
 <p>For the cart position, the unstable pole at {{pole}} and the zero at {{zero}} are close. Any internally stabilising single-input loop around that output has peak sensitivity at least $(p+z)/|p-z|={{bound}}$: some frequency is amplified eightfold.</p>
+<p>Why: the sensitivity $S=1/(1+PC)$ of a stable loop must equal 1 at the right-half-plane zero $z$ and 0 at the unstable pole $p$. So $S(s)=\frac{s-p}{s+p}S_1(s)$ with $S_1$ stable and $S_1(z)=\frac{z+p}{z-p}$. A stable function is nowhere larger inside the half-plane than on the imaginary axis, and $\left|\frac{s-p}{s+p}\right|=1$ there.</p>
 <h2>Experiment</h2>
 <div id="xp-geometry" data-experiment="geometry"></div>
 <figure><img class="only-dark" src="../assets/figures/fig07-dark.svg" alt="Magnitude and phase of the position transfer function"><img class="only-light" src="../assets/figures/fig07-light.svg" alt="Magnitude and phase of the position transfer function"><figcaption>The mirrored zero pair cancels in phase; the fall in phase comes from the integrator and the slow pole.</figcaption></figure>
-<figure><img class="only-dark" src="../assets/figures/fig08-dark.svg" alt="Cart first moves against its final direction"><img class="only-light" src="../assets/figures/fig08-light.svg" alt="Cart first moves against its final direction"><figcaption>Inverse response in the closed loop: to move right, push left first.</figcaption></figure>
 <h2>What it shows, and what it does not</h2>
 <p>In the closed-loop step, the initial dip of $y$ shrinks as $r$ rises and is gone from 2.25 m upwards. The zeros are still in the right half-plane there: there are two of them, so the output starts in the right direction. Choosing the output changes the zeros, not the plant: the unstable pole stays. The sensitivity bound belongs to one input and one output; full-state feedback is a different architecture and is not bounded by it in the same way.</p>
 <h2>Exercise</h2>

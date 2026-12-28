@@ -6,10 +6,18 @@ lab: limits
 <h2>Predict</h2>
 <p>Specification: move 1 m, settle within 30 s on a ±2.5 m rail with 100 N, updating every 0.05 s, and return after a 20 N push. Which of the designs passes?</p>
 <h2>The idea</h2>
+<p><em>The pieces are in place: model, structure, two design methods and their limits.</em></p>
 <p>A review is not a ranking. It states a requirement, runs every candidate under the same conditions, reports failures as plainly as passes, and says what was not tested.</p>
 <figure><img class="only-dark" src="../assets/figures/fig11-dark.svg" alt="Linear and nonlinear response to a small lean agree"><img class="only-light" src="../assets/figures/fig11-light.svg" alt="Linear and nonlinear response to a small lean agree"><figcaption>Near upright the corrected linear model and the nonlinear plant agree; away from it only the second counts.</figcaption></figure>
 <h2>The mathematics</h2>
-<p>Nothing new: the sampled law of lesson 10, the clipped exact plant of lesson 9 and the metrics of the <a href="../reference/index.html#metrics">reference page</a>. The work is in fixing the conditions <em>before</em> looking at results.</p>
+<p>Each requirement becomes a test on the sampled, clipped, nonlinear run, fixed <em>before</em> looking at results:</p>
+<div class="table" tabindex="0" role="group" aria-label="Decision rubric"><table><thead><tr><th>Requirement</th><th>Test</th><th>Fails when</th></tr></thead><tbody>
+<tr><td>Fast enough</td><td>$|p(t)/r-1|\le0.02$ for all $t$ from $t_s$ up to the push; $t_s$ within the limit</td><td>the design is slow</td></tr>
+<tr><td>Physically possible</td><td>$|p|\le p_{rail}$ and $|\theta|\le30^\circ$ to the horizon</td><td>the track or the angle runs out</td></tr>
+<tr><td>Within the actuator</td><td>$|u(t)|\le F_{max}$ at all times</td><td>the command is clipped</td></tr>
+<tr><td>Recovers</td><td>all four states inside the recovery bands for the last 2 s</td><td>the push is not absorbed</td></tr>
+</tbody></table></div>
+<p>The definitions are on the <a href="../reference/index.html#metrics">reference page</a>.</p>
 <h2>Experiment</h2>
 <div id="xp-review" data-experiment="review"></div>
 <h2>What it shows, and what it does not</h2>

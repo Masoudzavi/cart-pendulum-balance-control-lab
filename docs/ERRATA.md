@@ -1,6 +1,6 @@
 # Corrections to the original study
 
-The project starts from an earlier university control study of the same system. Its MATLAB files
+The project extends an original 2025 control study of the same system. Its MATLAB files
 and report are not published. The points below are what changed and why.
 
 ## Damping signs

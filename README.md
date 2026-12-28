@@ -1,10 +1,10 @@
-# Balance Control Lab
+# Cart–Pendulum Dynamics & Balance Control Lab
 
 Cart–pendulum dynamics and balance control: an exact nonlinear model, the corrected linear model,
 pole placement, LQR and input-output linearisation, with limits, disturbances, sampled control and
 state estimation.
 
-Independent engineering project by Masoud Esmaeili, 2026, extending an earlier university study.
+**Independent Engineering Project, 2026** · Masoud Esmaeili
 
 ![The home page: two controllers from the same 5° lean; pole placement has reached the end of the rail, LQR is still recovering](docs/hero.png)
 
@@ -20,14 +20,30 @@ python -m http.server --directory site
 - [Development and checks](docs/DEVELOPMENT.md)
 - [References](docs/REFERENCES.md)
 
+## Method
+
+The model is derived from the energies and checked by finite differences and an energy identity. Python
+(adaptive eighth-order integration) is the reference; a fixed-step browser engine is tested against it.
+Designs are compared on the same plant, scenario, limits and metrics, and every stored run carries its
+configuration and an identifier.
+
+## Selected findings (simulation)
+
+| Finding | Evidence |
+|---|---|
+| From 5° with 100 N, pole placement leaves a ±2.5 m rail without ever saturating (largest command 86 N) | `site/data/stress.json` |
+| With unchanged gains, pole placement tolerates about 7 % extra pendulum mass, LQR R = 0.01 over twice the mass | `site/data/mismatch.json` |
+| Sampled control becomes unstable above 0.188 s (pole placement) and 0.382 s (LQR R = 0.01) | `site/data/sampling.json` |
+| Exact angle control from 0.2 rad leaves the cart 26 m away after 10 s | `site/data/angle_only.json` |
+
+## Provenance
+
+Extends an original study from 2025, carried out as university coursework, on a textbook-derived parameter
+set. See [the corrections](docs/ERRATA.md) and [the development notes](docs/DEVELOPMENT.md).
+
 ## Known limitations
 
 - Simulation only: nothing is verified on hardware or in MATLAB.
-- Only the figures that show stored runs list run identifiers; the others are computed directly from the
-  model, and no figure cites its source equation.
-- The mechanics lab has no eigenmode overlay and no hold-to-push buttons (lesson 1 has them).
-- Lesson 2 has no clickable diagram of the equilibrium positions.
-- The 300-case limit sweep can be downloaded but is not shown on a page.
 - Checked in Edge only; not in Firefox, Safari, on a phone or with a screen reader.
 
 No licence has been chosen yet.

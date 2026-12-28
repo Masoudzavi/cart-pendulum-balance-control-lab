@@ -6,9 +6,11 @@ lab: linear
 <h2>Predict</h2>
 <p>With only an angle sensor, can a computer work out where the cart is?</p>
 <h2>The idea</h2>
+<p><em>Lesson 5 showed that one output can hide a motion. Here is the general test, for inputs and for sensors.</em></p>
 <p>Controllability is about the input side: can the force move every state? Observability is about the output side: do the measurements carry information about every state? They are separate questions.</p>
 <div class="card"><p>force → <strong>[ p, θ, v, ω ]</strong> → sensors<br>Shift the cart one metre: the angle, its rate and every later angle are exactly the same.</p></div>
 <h2>The mathematics</h2>
+<p>With the input known, set it to zero. The measurement and its derivatives at the start are $y=Cx_0$, $\dot y=CAx_0$, $\ddot y=CA^2x_0$ and $y^{(3)}=CA^3x_0$. They determine $x_0$ only if those rows together have four independent directions.</p>
 <p>For measurements $y=Cx$, the state is observable when $[C;\,CA;\,CA^2;\,CA^3]$ has rank 4. The Popov–Belevitch–Hautus test says which mode is missing: $s$ is unobservable when $[sI-A;\,C]$ loses rank. Numerically, rank is decided by singular values relative to the largest one (tolerance $10^{-10}$).</p>
 <p>With position, or position and angle, the rank is 4. With the angle alone it is 3, and the missing mode is $s=0$, the cart position. State feedback $F=-Kx$ needs all four states, so an angle sensor alone cannot support it, however clever the estimator.</p>
 <h2>Experiment</h2>

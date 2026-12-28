@@ -44,11 +44,13 @@
 <h2>Reconciliation with the original study</h2>
 <p>The original linear matrix has positive cross-damping terms; the equations give negative ones, as does the textbook publisher's <a href="https://www.cds.caltech.edu/~murray/FBS/Errata:_In_Example_6.7,_the_A_matrix_has_an_error_in_the_(3,4)_entry.html">erratum for Example 6.7</a>. It moves the slow open-loop pole from −0.00256 to −0.00111 1/s. Closed-loop conclusions barely change: pole placement peaks at 3.581 N historically and 3.573 N corrected.</p>
 <p>Statements of the original report that the computations do not support: an overshoot of 1–2 % (computed 4.91 %), settling in 30–35 s (24.56 s), and LQR with R = 0.01 settling faster than pole placement (25.26 s, slower). Its angle-only study integrated the target equation, not the coupled plant.</p>
+<h2>Provenance</h2>
+<p>This independent 2026 project extends an original study from 2025, carried out as university coursework, on a parameter set derived from a textbook example. The corrected model, the simulation engines, the added studies and this site are new. An AI coding assistant helped to write code, tests and text; the results rest on the checks described on the <a href="../method/index.html">method page</a>.</p>
 <h2>What this does not show</h2>
 <p>No hardware, no measured data, no friction beyond linear damping, no actuator dynamics or sensor quantisation, no certified robustness or region of attraction. Nothing was verified in MATLAB.</p>
 </div>
 
 </main>
-<footer><div class="wrap"><p>Independent engineering project by Masoud Esmaeili, 2026, extending an earlier university study with a textbook-derived parameter set. All results are numerical simulation; nothing here was measured on hardware.</p></div></footer>
+<footer><div class="wrap"><p>Independent engineering project by Masoud Esmaeili, 2026, extending the original 2025 study. All results are numerical simulation; nothing here was measured on hardware.</p></div></footer>
 </body>
 </html>

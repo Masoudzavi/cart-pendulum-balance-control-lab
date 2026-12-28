@@ -6,9 +6,11 @@ lab: linear
 <h2>Predict</h2>
 <p>First, push the upright system to the right with a constant force and no controller: does the cart ever go left? Second, ask a controller that keeps the pole up to move the cart 1 m to the right: which way does it go first?</p>
 <h2>The idea</h2>
+<p><em>Lesson 4 looked at how the system moves by itself. Now pick one thing to watch and see how the force reaches it.</em></p>
 <p>A transfer function describes one input and one output. Its <strong>poles</strong> are how the system moves by itself. Its <strong>zeros</strong> are properties of that particular pair: input signals that the output does not show.</p>
 <figure><img class="only-dark" src="../assets/figures/fig06-dark.svg" alt="Pole-zero plots for cart position and pole angle"><img class="only-light" src="../assets/figures/fig06-light.svg" alt="Pole-zero plots for cart position and pole angle"><figcaption>The position output keeps four poles and has two real zeros; the angle output loses the pole at the origin.</figcaption></figure>
 <h2>The mathematics</h2>
+<p>Transform the linearised equations of lesson 3 with zero initial state: $(M_ts^2+cs)P-hs^2\Theta=F$ and $-hs^2P+(J_ts^2+\gamma s-hg)\Theta=0$. Solving these two for $P$ and $\Theta$ gives:</p>
 $$\frac{P(s)}{F(s)}=\frac{J_ts^2+\gamma s-hg}{D(s)},\qquad\frac{\Theta(s)}{F(s)}=\frac{h\,s^2}{D(s)}$$
 $$D(s)=(M_ts^2+cs)(J_ts^2+\gamma s-hg)-h^2s^4$$
 <p>$D$ has a factor $s$. In $\Theta/F$ it cancels against one of the $s^2$, leaving $hs$ over a cubic: the angle output cannot show the cart-position mode. In $P/F$ there is a zero at $+{{zero}}$, in the right half-plane, and a mirror-image one on the left.</p>

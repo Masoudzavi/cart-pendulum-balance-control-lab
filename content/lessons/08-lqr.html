@@ -6,6 +6,7 @@ lab: controllers
 <h2>Predict</h2>
 <p>The penalty on force, $R$, is made twenty times larger. Does the peak force fall twentyfold? Does the cart arrive much later?</p>
 <h2>The idea</h2>
+<p><em>Lesson 7 chose poles by hand. Which poles are worth their price?</em></p>
 <p>Instead of choosing poles, state what you dislike, namely error and effort, and let the mathematics find the gain that trades them best.</p>
 <figure><img class="only-dark" src="../assets/figures/fig10-dark.svg" alt="Peak force against settling time for five designs"><img class="only-light" src="../assets/figures/fig10-light.svg" alt="Peak force against settling time for five designs"><figcaption>Faster settling is bought with force, for this step and these weights.</figcaption></figure>
 <h2>The mathematics</h2>
@@ -13,6 +14,7 @@ $$J=\int_0^\infty\left(x^\top Qx+RF^2\right)dt,\qquad A^\top P+PA-PBR^{-1}B^\top
 <p>$Q=\mathrm{diag}(1/2^2,\;1/(10\pi/180)^2,\;1,\;1)$: a position error of 2 m counts as much as a tilt of 10°. These scales are <em>penalties</em>, not limits; nothing stops the state or the force from exceeding them.</p>
 <div class="table" tabindex="0" role="group" aria-label="Comparison"><table><thead><tr><th>Design</th><th>2 % settling (s)</th><th>Peak force (N)</th></tr></thead><tbody>
 <tr><td>Pole placement</td><td>{{pp.settle}}</td><td>{{pp.peak}}</td></tr><tr><td>R = 0.01</td><td>{{r001.settle}}</td><td>{{r001.peak}}</td></tr><tr><td>R = 0.09</td><td>{{r009.settle}}</td><td>{{r009.peak}}</td></tr><tr><td>R = 0.1</td><td>{{r01.settle}}</td><td>{{r01.peak}}</td></tr><tr><td>R = 0.2</td><td>{{r02.settle}}</td><td>{{r02.peak}}</td></tr></tbody></table></div>
+<p>Why that equation: suppose the cost still to be paid from state $x$ is $V=x^\top Px$. The best force minimises what is spent now plus the change of $V$, namely $x^\top Qx+RF^2+2x^\top P(Ax+BF)$. Setting the derivative in $F$ to zero gives $F=-R^{-1}B^\top Px$; requiring the minimum to be zero for every $x$ gives the equation for $P$.</p>
 <h2>Experiment</h2>
 <div id="xp-comparison" data-experiment="comparison"></div>
 <h2>What it shows, and what it does not</h2>

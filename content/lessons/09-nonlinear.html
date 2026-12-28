@@ -6,11 +6,13 @@ lab: limits
 <h2>Predict</h2>
 <p>From a 5° lean with a 100 N actuator, pole placement fails on a ±2.5 m rail. Is 200 N enough to save it?</p>
 <h2>The idea</h2>
+<p><em>Lessons 7 and 8 assumed any force and an endless track. Now take both assumptions away.</em></p>
 <p>A linear design assumes it gets whatever force it asks for, on an endless track. A real actuator clips, and a real rail stops. The gain does not know.</p>
 <figure><img class="only-dark" src="../assets/figures/fig12-dark.svg" alt="Outcome of the constraint cases by angle and force limit"><img class="only-light" src="../assets/figures/fig12-light.svg" alt="Outcome of the constraint cases by angle and force limit"><figcaption>{{stress.count}} runs: three angles, four limits, three designs.</figcaption></figure>
 <h2>The mathematics</h2>
 <p>The applied force is $F=\min(\max(u,-F_{max}),F_{max})$ with $u=-Kx$, on the exact equations. A run stops when $|p|$ reaches the rail or $|\theta|$ reaches 30°.</p>
 <p>A necessary condition is simple. From rest at $\theta_0$, the fall can only be turned around before the 30° boundary if the force can exceed about $(M+m)g\tan\theta_0$: {{reversal.2}} N at 2°, {{reversal.5}} N at 5°, {{reversal.10}} N at 10°. Below that, no controller helps.</p>
+<p>It follows from the second acceleration of lesson 13 at rest: $\ddot\theta$ has the sign of $\cos\theta_0\,F+M_tg\sin\theta_0$, which is not negative unless $F<-M_tg\tan\theta_0$. Centripetal terms can help later in a fall, but within 30° not by enough.</p>
 <h2>Experiment</h2>
 <p>Try the rail case with more force, then with a longer rail.</p>
 <div id="xp-limits" data-experiment="limits"></div>

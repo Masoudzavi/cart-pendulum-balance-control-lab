@@ -99,3 +99,12 @@ def test_every_figure_has_verifiable_provenance():
         assert f"data-{record['plotted_data']['sha256'][:12]}" in gallery
         for run in record["simulations"]:
             assert run["run_id"] == E.run_id_of(run["config"])
+
+
+def test_readme_findings_match_the_data():
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    values = build_site.values()
+    for quoted in (values["mismatch.pp.m"] + " %", values["period.pp"] + " s", values["period.r001"] + " s",
+                   values["rail.pp.command"], values["paradox.p"].lstrip("−")[:2] + " m"):
+        assert quoted.split()[0] in text, quoted
+    assert float(values["mismatch.lqr.m"]) > 2

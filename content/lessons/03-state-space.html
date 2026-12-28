@@ -6,9 +6,11 @@ lab: linear
 <h2>Predict</h2>
 <p>At what lean do you expect the linear model's angular acceleration to be visibly wrong: 2°, 10° or 40°?</p>
 <h2>The idea</h2>
+<p><em>Lesson 2 gave the exact equations. Design tools need a simpler, local version of them.</em></p>
 <p>Close to upright, a curve looks like its tangent. Replacing $\sin\theta$ by $\theta$, $\cos\theta$ by 1 and dropping products of small rates turns the equations into $\dot x = Ax+BF$, which has a complete theory.</p>
 <figure><img class="only-dark" src="../assets/figures/fig04-dark.svg" alt="Exact and linear angular acceleration against angle"><img class="only-light" src="../assets/figures/fig04-light.svg" alt="Exact and linear angular acceleration against angle"><figcaption>The linear model is a tangent at the upright point.</figcaption></figure>
 <h2>The mathematics</h2>
+<p>Write the exact model as $\dot x=f(x,F)$. The linear model is its first-order expansion about $x=0$, $F=0$: $A=\partial f/\partial x$ and $B=\partial f/\partial F$.</p>
 <p>With $\mu=M_tJ_t-h^2$, solving the linearised pair of equations gives</p>
 $$\dot v=\frac{J_t(F-cv)+h(hg\theta-\gamma\omega)}{\mu},\qquad\dot\omega=\frac{h(F-cv)+M_t(hg\theta-\gamma\omega)}{\mu}$$
 <p>So the two cross-damping entries, $A_{34}=-\gamma h/\mu$ and $A_{43}=-ch/\mu$, are <strong>negative</strong>. The original scripts this project started from had them positive. You can check the sign without algebra: differentiate the nonlinear right-hand side numerically at upright and compare.</p>

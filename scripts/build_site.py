@@ -135,7 +135,7 @@ def shell(path: str, title: str, description: str, body: str, math: bool) -> str
 <main id="main" class="wrap" tabindex="-1">
 {noscript}{body}
 </main>
-<footer><div class="wrap"><p>Independent engineering project by Masoud Esmaeili, 2026, extending an earlier university study with a textbook-derived parameter set. All results are numerical simulation; nothing here was measured on hardware.</p></div></footer>
+<footer><div class="wrap"><p>Independent engineering project by Masoud Esmaeili, 2026, extending the original 2025 study. All results are numerical simulation; nothing here was measured on hardware.</p></div></footer>
 </body>
 </html>
 """
@@ -169,9 +169,12 @@ def lesson_pages():
         tail = (f'<p>Go further in the laboratory: <a href="../labs/{meta["lab"]}.html">{lab}</a>.</p>\n'
                 f'</article>\n<nav class="pager" aria-label="Lessons">{previous}{following}</nav>')
         pages[f"learn/{stem}.html"] = (meta["title"], meta["question"], head + body + tail)
-    rows = "".join(f'<li><a href="{stem}.html">{meta["title"]}</a><br><span class="lede">{meta["question"]}</span></li>' for stem, meta, _ in items)
+    parts = [("The falling system", 1, 4), ("Input, output, sensors", 5, 6), ("Two design methods", 7, 8),
+             ("Limits and uncertainty", 9, 12), ("Beyond, and judgement", 13, 14)]
+    row = lambda stem, meta: f'<li><a href="{stem}.html">{meta["title"]}</a><br><span class="lede">{meta["question"]}</span></li>'
+    rows = "".join(f'<h2>{name}</h2><ol class="toc" start="{first}">{"".join(row(s, m) for s, m, _ in items[first - 1:last])}</ol>' for name, first, last in parts)
     pages["learn/index.html"] = ("Learn", "Fourteen lessons from a falling pole to a design review.",
-                                 f'<h1>Fourteen lessons</h1><p class="lede">Each one asks for a prediction, derives the model it needs and lets you test it. Read them in order, or jump to a question.</p><ol class="toc">{rows}</ol>')
+                                 f'<h1>Fourteen lessons</h1><p class="lede">Each one asks for a prediction, derives the model it needs and lets you test it. Read them in order, or jump to a question.</p>{rows}')
     return pages
 
 

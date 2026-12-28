@@ -11,6 +11,7 @@ lab: mechanics
 <h2>The mathematics</h2>
 <p>Two different lists matter. The <strong>state</strong> $x=[p,\theta,v,\omega]$ (cart position, pole angle, and their rates) is everything needed to predict the motion. An <strong>output</strong> is what you choose to look at or measure, for example only $\theta$. Keeping the pole upright is a statement about one output. Keeping the system under control is a statement about all four states.</p>
 <p>Near upright, the part of the motion that grows does so like $e^{\lambda t}$ with $\lambda = {{pole}}\,\mathrm{s^{-1}}$. Released from rest, the lean takes about twice as long for its first doubling; after that it doubles roughly every {{doubling}} s while it is still small.</p>
+<p>Where the growth comes from: with no force and friction ignored, the two equations of the next lesson give, near upright, $\ddot\theta\approx\lambda^2\theta$ with $\lambda^2=M_thg/(M_tJ_t-h^2)$. Released from rest at $\theta_0$ the solution is $\theta=\theta_0\cosh\lambda t$: half of it grows, half decays. That is why the first doubling is slow and the later ones are quick.</p>
 <h2>Experiment</h2>
 <p>Hold the arrow buttons or keys to push with 150 N. The simulation runs at half speed. The run ends if the pole passes 30° or the cart reaches the end of the rail. There is also a scripted controller, so the experiment can be watched instead of played.</p>
 <div id="xp-manual" data-experiment="manual"></div>

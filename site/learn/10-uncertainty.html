@@ -24,6 +24,7 @@
 <h2>Predict</h2>
 <p>Which design do you expect to tolerate a heavier pendulum best: the one with the gentlest poles, or the most aggressive LQR?</p>
 <h2>The idea</h2>
+<p><em>Lesson 9 limited the hardware. The world also pushes, differs from the model and samples.</em></p>
 <p>A push is not a command: it acts on the cart regardless of the actuator limit. A wrong parameter is not a push: it changes the dynamics the gain was computed for. A digital controller adds a third thing, holding each command until the next update.</p>
 <div class="card"><p>command <em>u</em> → limit → <em>F</em> → <strong>(+ push)</strong> → cart</p></div>
 <h2>The mathematics</h2>
@@ -40,6 +41,6 @@
 </article>
 <nav class="pager" aria-label="Lessons"><a class="action" href="09-nonlinear.html">← 9. Beyond local feedback</a><a class="action primary" href="11-estimation.html">11. State estimation →</a></nav>
 </main>
-<footer><div class="wrap"><p>Independent engineering project by Masoud Esmaeili, 2026, extending an earlier university study with a textbook-derived parameter set. All results are numerical simulation; nothing here was measured on hardware.</p></div></footer>
+<footer><div class="wrap"><p>Independent engineering project by Masoud Esmaeili, 2026, extending the original 2025 study. All results are numerical simulation; nothing here was measured on hardware.</p></div></footer>
 </body>
 </html>

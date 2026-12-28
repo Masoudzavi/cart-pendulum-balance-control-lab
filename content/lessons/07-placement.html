@@ -6,9 +6,11 @@ lab: controllers
 <h2>Predict</h2>
 <p>A constant unknown force pulls on the cart. Will the designed controller still bring it exactly to the target?</p>
 <h2>The idea</h2>
+<p><em>Lesson 6 established that the force reaches every mode. So every closed-loop pole can be chosen.</em></p>
 <p>Feed back all four states, $F=k_r r-Kx$, and the poles of the closed loop can be put anywhere. Choosing them is choosing how fast errors die out; the price is paid in force.</p>
 <figure><img class="only-dark" src="../assets/figures/fig09-dark.svg" alt="One metre step for pole placement and four LQR designs"><img class="only-light" src="../assets/figures/fig09-light.svg" alt="One metre step for pole placement and four LQR designs"><figcaption>The same 1 m step for all five fixed designs.</figcaption></figure>
 <h2>The mathematics</h2>
+<p>At rest under a constant reference, $0=(A-BK)x+Bk_rr$, so $x=-(A-BK)^{-1}Bk_rr$. Asking the first component to equal $r$ fixes $k_r$.</p>
 <p>The closed loop is $\dot x=(A-BK)x+Bk_rr$. With one input and a controllable pair, the gain that gives four chosen poles is unique. The poles used are $-0.33\pm0.66j$ and $-0.18\pm0.18j$.</p>
 <p>The reference gain is chosen for unit steady-state gain, $k_r=-1/\big(C(A-BK)^{-1}B\big)$. Because this plant already integrates force into position, $k_r$ equals the position gain: the law feeds back the position <em>error</em>. It is still not integral action, so a constant disturbance force leaves a constant offset.</p>
 <h2>Experiment</h2>
