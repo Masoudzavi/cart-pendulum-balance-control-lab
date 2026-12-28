@@ -52,23 +52,25 @@ def clean(value):
     return value
 
 
-def run_entry(label, trace, record, with_trace=True) -> dict:
+def run_entry(label, trace, record, thin=True) -> dict:
     options = record["options"]
     entry = {"label": label, "schema_version": SCHEMA_VERSION, **record,
              "settings": {"reference_m": trace.reference, "horizon_s": trace.horizon, "force_cap_N": trace.cap,
                           "rail_m": options.get("rail"), "angle_limit_rad": options.get("angle_limit")},
              "events": [{"type": trace.reason, "t_s": trace.end}]}
-    if with_trace:
-        cols = columns(trace)
-        keep = keep_indices(cols, len(trace.t))
-        entry["samples_full"] = len(trace.t)
-        entry["trace"] = {"t_s": trace.t[keep], **{k: v[keep] for k, v in cols.items()}}
+    cols = columns(trace)
+    keep = keep_indices(cols, len(trace.t)) if thin else slice(None)
+    entry["samples_full"] = len(trace.t)
+    entry["trace"] = {"t_s": trace.t[keep], **{k: v[keep] for k, v in cols.items()}}
     return entry
 
 
-def studies() -> dict:
-    """name -> payload of data/<name>.json."""
-    runs = lambda generator: [run_entry(label, *result) for label, result in generator]
+STUDIES = ("benchmark", "stress", "threshold_sweep", "angle_only", "disturbance", "sampling", "mismatch", "estimation")
+
+
+def studies(thin: bool = True) -> dict:
+    """name -> payload of data/<name>.json. With thin=False every trace keeps all of its samples."""
+    runs = lambda generator: [run_entry(label, *result, thin=thin) for label, result in generator]
     stress = load("scenarios")["stress"]
     return {
         "benchmark": {"runs": runs(E.benchmark())},
@@ -105,22 +107,28 @@ def write(folder: Path) -> list:
     dump("lab.json", labdata.build())
     for name, payload in studies().items():
         dump(f"{name}.json", {"schema_version": SCHEMA_VERSION, "study": name, **payload})
-        path = folder / f"{name}.csv"
-        if "rows" in payload:
-            rows = clean(payload["rows"])
-            flat = [[json.dumps(v) if isinstance(v, list) else v for v in r.values()] for r in rows]
-            _write_csv(path, rows[0].keys(), flat)
-        else:
-            _write_csv(path, ["label", "run_id", "tier", *SUMMARY],
-                       [[r["label"], r["run_id"], r["tier"], *[clean(r["metrics"].get(k)) for k in SUMMARY]] for r in payload["runs"]])
+        written += write_csv(folder, name, payload)
+    return written
+
+
+def write_csv(folder: Path, name: str, payload: dict) -> list:
+    """The CSV files of one study, which depend on nothing but its JSON payload."""
+    path = folder / f"{name}.csv"
+    if "rows" in payload:
+        rows = clean(payload["rows"])
+        flat = [[json.dumps(v) if isinstance(v, list) else v for v in r.values()] for r in rows]
+        _write_csv(path, rows[0].keys(), flat)
+    else:
+        _write_csv(path, ["label", "run_id", "tier", *SUMMARY],
+                   [[r["label"], r["run_id"], r["tier"], *[clean(r["metrics"].get(k)) for k in SUMMARY]] for r in payload["runs"]])
+    written = [path]
+    if name == "benchmark":
+        path = folder / "benchmark_traces.csv"
+        header = ["run_id", "label", "t_s", *STATE, "command_N", "applied_N", "disturbance_N"]
+        rows = [[r["run_id"], r["label"], *clean([r["trace"][k][i] for k in header[2:]])]
+                for r in payload["runs"] for i in range(len(r["trace"]["t_s"]))]
+        _write_csv(path, header, rows)
         written.append(path)
-        if name == "benchmark":
-            path = folder / "benchmark_traces.csv"
-            header = ["run_id", "label", "t_s", *STATE, "command_N", "applied_N", "disturbance_N"]
-            rows = [[r["run_id"], r["label"], *clean([r["trace"][k][i] for k in header[2:]])]
-                    for r in payload["runs"] for i in range(len(r["trace"]["t_s"]))]
-            _write_csv(path, header, rows)
-            written.append(path)
     return written
 
 

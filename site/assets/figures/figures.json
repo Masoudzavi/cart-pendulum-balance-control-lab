@@ -25,8 +25,8 @@
   "method": "DOP853 integration of the unforced plant, energy evaluated from each state.",
   "dataset_id": "data-491b98074000",
   "simulation_ids": [
-   "2274d3e061f4",
-   "b9b168301136"
+   "1ecc62e32fa2",
+   "39d94fb078b6"
   ],
   "id": "fig02",
   "title": "Energy and dissipation",
@@ -84,8 +84,8 @@
   "method": "DOP853 integration of E1 against the exact discretisation of the linear model.",
   "dataset_id": "data-00ed6f7b0736",
   "simulation_ids": [
-   "669f98bd1bcf",
-   "8e135fdfdca0"
+   "ecf77eab5f44",
+   "bbfe212cfbf2"
   ],
   "id": "fig05",
   "title": "Growth of a small lean",
@@ -223,8 +223,8 @@
   "method": "DOP853 closed loop against the exact discretisation of the linear closed loop.",
   "dataset_id": "data-f8bbdf4e7a64",
   "simulation_ids": [
-   "7129e59ca693",
-   "f04ceb6a0126"
+   "2a151e63b2d1",
+   "e55f6f9de271"
   ],
   "id": "fig11",
   "title": "Linear against nonlinear closed loop",
@@ -252,12 +252,12 @@
   "alt": "Three grids of outcomes by initial angle and force limit.",
   "tier": "N",
   "run_ids": [
-   "74a58369c0db",
-   "477701c350d7",
-   "0b730a4983db",
-   "0533a6327adf",
-   "c206416ddf3c",
-   "f8d28205c02c",
+   "218df3394bea",
+   "4beeb399323c",
+   "dad029e32162",
+   "338c06ca857b",
+   "9752fb7ae210",
+   "c479f7507567",
    "and 30 more in the data file"
   ],
   "data": [
@@ -282,9 +282,9 @@
   "alt": "Cart position and force for two failing runs and one recovering run.",
   "tier": "N",
   "run_ids": [
-   "cd95cc7ddff9",
-   "aebdb2d0948b",
-   "b27924d94a27"
+   "fe6f4fdd1505",
+   "3d74fd269076",
+   "5418f994db2f"
   ],
   "data": [
    "stress.json"
@@ -301,7 +301,7 @@
   "method": "DOP853 integration with a sampled observer and seeded noise.",
   "dataset_id": "data-45e956d915f6",
   "simulation_ids": [
-   "0063b44312c2"
+   "ec234fc60ff0"
   ],
   "id": "fig14",
   "title": "Estimator under noise and a push",
@@ -342,7 +342,7 @@
   "method": "DOP853 integration of E1 under the law of E10.",
   "dataset_id": "data-be594959f2e6",
   "simulation_ids": [
-   "892cfe17a217"
+   "d9ee35d7672a"
   ],
   "id": "fig16",
   "title": "The angle-only paradox",

@@ -110,11 +110,13 @@ def test_transfer_functions_shown_in_the_labs_match_the_state_space_model():
     assert data["sensors"]["angle"]["rank"] == 3 and data["sensors"]["position"]["rank"] == 4
 
 
-def test_run_id_ignores_the_last_bits_of_a_number():
-    config = {"K": [1.2345678912345, -986.73812345678], "name": "PP"}
-    nudged = {"K": [v * (1 + 1e-13) for v in config["K"]], "name": "PP"}
-    assert E.run_id_of(config) == E.run_id_of(nudged)
-    assert E.run_id_of(config) != E.run_id_of({**config, "K": [1.2346, -986.73812345678]})
+def test_run_id_rounds_computed_gains_and_nothing_else():
+    config = {"controller": {"K": [1.2345678912345, -986.73812345678], "kr": 0.5}, "options": {"cap": 100.0, "x0": [0.0, 0.087]}}
+    same = {"controller": {"K": [v * (1 + 1e-13) for v in config["controller"]["K"]], "kr": 0.5}, "options": {"cap": 100, "x0": [0, 0.087]}}
+    assert E.run_id_of(config) == E.run_id_of(same)
+    for options in ({"cap": 100.0 + 1e-9, "x0": [0.0, 0.087]}, {"cap": 100.0, "x0": [0.0, 0.087 + 1e-12]}):
+        assert E.run_id_of({**config, "options": options}) != E.run_id_of(config)
+    assert E.run_id_of({**config, "controller": {"K": [1.2346, -986.73812345678], "kr": 0.5}}) != E.run_id_of(config)
 
 
 def test_the_claims_about_first_motion():

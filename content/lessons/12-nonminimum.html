@@ -10,11 +10,14 @@ lab: frequency
 <p>A point high on the pole swings left while the cart moves right. At the right height the two cancel at first, and the zeros change character.</p>
 <figure><img class="only-dark" src="../assets/figures/fig15-dark.svg" alt="Zeros of the virtual output as the height changes"><img class="only-light" src="../assets/figures/fig15-light.svg" alt="Zeros of the virtual output as the height changes"><figcaption>Real parts of the two zeros against the output height, with and without damping.</figcaption></figure>
 <h2>The mathematics</h2>
+<h3>In plain words</h3>
+<p>To send the cart right, a balancing loop must first tip the pole to the right, and the only way to do that is to move the cart left. "Nonminimum phase" is the name for this built-in wrong-way start. It costs speed: ask for the move faster and the detour gets worse, and no controller watching only the cart can avoid it.</p>
+<h3>As equations</h3>
 <p>For $y=p-r\sin\theta\approx p-r\theta$:</p>
 $$\frac{Y(s)}{F(s)}=\frac{(J_t-hr)s^2+\gamma s-hg}{D(s)}$$
 <p>The $s^2$ coefficient vanishes at $r=J_t/h=2.25$ m, the centre of percussion. Below it the zeros are real, one of each sign. Above it, without damping, they are on the imaginary axis; with damping they move into the <em>right</em> half-plane (a complex pair with a small positive real part, except very close to 2.25 m), so the output is still not minimum phase.</p>
 <p>For the cart position, the unstable pole at {{pole}} and the zero at {{zero}} are close. Any internally stabilising single-input loop around that output has peak sensitivity at least $(p+z)/|p-z|={{bound}}$: some frequency is amplified eightfold.</p>
-<p>Why: the sensitivity $S=1/(1+PC)$ of a stable loop must equal 1 at the right-half-plane zero $z$ and 0 at the unstable pole $p$. So $S(s)=\frac{s-p}{s+p}S_1(s)$ with $S_1$ stable and $S_1(z)=\frac{z+p}{z-p}$. A stable function is nowhere larger inside the half-plane than on the imaginary axis, and $\left|\frac{s-p}{s+p}\right|=1$ there.</p>
+<details><summary>Going further: why the bound holds</summary><p>Why: the sensitivity $S=1/(1+PC)$ of a stable loop must equal 1 at the right-half-plane zero $z$ and 0 at the unstable pole $p$. So $S(s)=\frac{s-p}{s+p}S_1(s)$ with $S_1$ stable and $S_1(z)=\frac{z+p}{z-p}$. A stable function is nowhere larger inside the half-plane than on the imaginary axis, and $\left|\frac{s-p}{s+p}\right|=1$ there.</p></details>
 <h2>Experiment</h2>
 <p>The dashed verticals mark the frequency $|s|$ of each pole and zero. Read them like this:</p>
 <ul>

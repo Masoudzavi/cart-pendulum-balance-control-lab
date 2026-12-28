@@ -22,7 +22,7 @@
  "simulations": [
   {
    "label": "angle-only",
-   "run_id": "892cfe17a217",
+   "run_id": "d9ee35d7672a",
    "config": {
     "tier": "N",
     "model_version": "1.0",

@@ -63,18 +63,25 @@ def execute(name: str, options: dict, tier: str = "N", plant_factors: dict | Non
 
 
 def run_id_of(config: dict) -> str:
-    """Hash of the configuration at 8 significant digits, so that another platform's last bits give the same id."""
+    """Identifier of an experiment: a hash of its whole configuration.
 
-    def rounded(value):
+    Everything that was chosen (plant, initial state, inputs, limits, solver, noise seed, starting estimate)
+    counts at full precision. Only the computed feedback gains are rounded, to 8 significant digits, because
+    their last bits depend on the platform's linear algebra. 100 and 100.0 are the same value.
+    """
+
+    def normal(value, digits=None):
         if isinstance(value, dict):
-            return {k: rounded(v) for k, v in value.items()}
+            return {k: normal(v, 8 if digits is None and k in ("K", "kr") else digits) for k, v in value.items()}
         if isinstance(value, (list, tuple, np.ndarray)):
-            return [rounded(v) for v in value]
+            return [normal(v, digits) for v in value]
         if isinstance(value, np.generic):
             value = value.item()
-        return float(f"{value:.8g}") if isinstance(value, float) else value
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return value
+        return float(value) if digits is None else float(f"{value:.{digits}g}")
 
-    return hashlib.sha256(json.dumps(rounded(config), sort_keys=True).encode()).hexdigest()[:12]
+    return hashlib.sha256(json.dumps(normal(config), sort_keys=True).encode()).hexdigest()[:12]
 
 
 def _radians(deg):

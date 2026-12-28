@@ -6,7 +6,9 @@ Usage: python tests/browser/smoke.py [screenshot-folder]
 """
 import functools
 import json
+import math
 import os
+import tempfile
 import sys
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -82,6 +84,8 @@ def main(shots: Path | None):
         problems += interactions(browser, base)
         problems += new_features(browser, base)
         problems += downloads(browser, base, pages)
+        if browser.browser_type.name == "chromium":
+            problems += zoomed(play, base, pages, shots)
         browser.close()
     server.shutdown()
     for problem in problems[:60]:
@@ -199,6 +203,33 @@ def new_features(browser, base):
     charts = page.locator("#xp-mechanics .chart figcaption").all_inner_texts()
     expect(sum("split into modes" in c for c in charts) == 2, f"mode overlay missing: {charts}")
 
+    page.goto(base + "learn/07-placement.html", wait_until="networkidle")
+    place = page.locator("#xp-placement")
+    before = place.locator("table").first.inner_text()
+    place.locator("#xp-placement-s1").focus()
+    page.keyboard.press("End")
+    page.wait_for_timeout(500)
+    after = place.locator("table").first.inner_text()
+    expect(after != before and "-3" in after, f"moving a pole did not change the gain table: {after[:80]}")
+
+    page.goto(base + "learn/12-nonminimum.html", wait_until="networkidle")
+    drawn = page.evaluate("[...document.querySelectorAll('#xp-geometry svg text')].map((t) => t.textContent)")
+    expect(all(label in drawn for label in ("p 2.68", "p 0.00111", "z 2.09")), f"frequency labels missing: {drawn[:30]}")
+    clipped = page.evaluate("""() => [...document.querySelectorAll('#xp-geometry svg')].flatMap((s) => {
+      const box = s.getBoundingClientRect();
+      return [...s.querySelectorAll('text')].filter((t) => /^[pz] /.test(t.textContent)).filter((t) => {
+        const r = t.getBoundingClientRect(); return r.left < box.left - 1 || r.right > box.right + 1; }).map((t) => t.textContent); })""")
+    expect(not clipped, f"labels cut off: {clipped}")
+
+    page.goto(base + "learn/13-angle-only.html", wait_until="networkidle")
+    paradox = page.locator("#xp-paradox")
+    paradox.locator("select#xp-paradox-rail").select_option("2.5")
+    paradox.locator("select#xp-paradox-cap").select_option("150")
+    page.wait_for_timeout(500)
+    text = paradox.inner_text()
+    expect("lost its authority" in text and "Force applied by the actuator" in text and "Force the law commands" in text,
+           "capped angle-only run does not explain itself")
+
     page.goto(base + "learn/02-dynamics.html", wait_until="networkidle")
     diagram = page.locator("#xp-equilibrium")
     for name, words in (("Upright", "unstable equilibrium"), ("Hanging", "stable equilibrium"), ("Horizontal", "not an equilibrium")):
@@ -234,6 +265,39 @@ def new_features(browser, base):
     xp = page.locator("#xp-limits")
     expect([xp.locator(f"#xp-limits-{k}").input_value() for k in ("theta", "cap", "first")] == ["9", "40", "LQR R=0.1"], "sweep cell did not load")
     page.close()
+    return problems
+
+
+def zoomed(play, base, pages, shots):
+    """Every page under the browser's own 200 % zoom, set through its zoom preference (Edge or Chrome)."""
+    problems = []
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+        (Path(profile) / "Default").mkdir()
+        level = {"partition": {"default_zoom_level": {"x": math.log(2) / math.log(1.2)}}}
+        (Path(profile) / "Default" / "Preferences").write_text(json.dumps(level), encoding="utf-8")
+        try:
+            context = play.chromium.launch_persistent_context(profile, channel="msedge", no_viewport=True, args=["--window-size=1280,900"])
+        except Exception:
+            context = play.chromium.launch_persistent_context(profile, channel="chrome", no_viewport=True, args=["--window-size=1280,900"])
+        page = context.new_page()
+        page.on("pageerror", lambda e: problems.append(f"200 % zoom: {e}"))
+        for name in pages:
+            page.goto(base + name, wait_until="networkidle")
+            width, ratio = page.evaluate("[innerWidth, devicePixelRatio]")
+            if ratio != 2 or width > 660:
+                problems.append(f"200 % zoom was not applied: width {width}, ratio {ratio}")
+                break
+            result = page.evaluate(CHECKS)
+            if result["overflow"] > 0:
+                problems.append(f"{name} at 200 % zoom: overflows by {result['overflow']} px")
+            for key in ("small", "failed"):
+                if result[key]:
+                    problems.append(f"{name} at 200 % zoom: {key} {result[key][:3]}")
+            if shots and name in ("labs/controllers.html", "learn/12-nonminimum.html", "learn/13-angle-only.html"):
+                shots.mkdir(parents=True, exist_ok=True)
+                page.screenshot(path=shots / f"zoom200-{name.replace('/', '-')[:-5]}.png", full_page=True)
+        context.close()
+    print(f"{len(pages)} pages at 200 % browser zoom")
     return problems
 
 

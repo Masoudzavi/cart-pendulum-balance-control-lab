@@ -72,6 +72,33 @@ From rest at angle θ₀, starting to reverse the fall needs `|F| > (M + m) g ta
   recovery bands, so they are reported as "not recovered by horizon". A Kalman filter is not
   included.
 
+## Run identifiers
+
+An identifier is the first 12 hex digits of the SHA-256 of a run's configuration: model and metrics version,
+plant, controller, options (initial state, reference, limits, pulse, sampling, noise seed and starting estimate)
+and solver. All chosen values count at full precision. Only the computed gains are rounded, to 8 significant
+digits, so that another platform's linear algebra gives the same identifier. Consequences: two hand-made
+designs whose gains differ by less than about 1 part in 10⁸ share an identifier; a default and the same value
+written explicitly give different identifiers. Browser runs carry a shorter 32-bit label (`web-…`), which names a
+download and is not proof of identity.
+
+## Checking the data
+
+`scripts/verify_data.py` checks the hashes, the consistency of every stored run, that the CSV files follow from
+the JSON files, and then recomputes every study at full rate. Each stored sample is compared with the fresh
+sample at the same instant; nothing is interpolated, so nothing past the end of a run can match.
+
+| Signal | Absolute | Relative |
+|---|---|---|
+| time | 2e-5 s | 0 |
+| position, velocity, angular rate | 2e-5 | 1e-5 |
+| angle | 2e-6 rad | 1e-5 |
+| commanded and applied force | 2e-3 N | 1e-4 |
+| disturbance | 1e-9 N | 0 |
+
+The committed data is generated with Python 3.12. Python 3.11 with its older NumPy and SciPy reproduces it
+within these tolerances but not byte for byte; the differences seen are in the last stored digit.
+
 ## Stored data
 
 `site/data` holds JSON with the configuration of every run, CSV summaries and a SHA-256 manifest.
