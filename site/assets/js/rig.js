@@ -17,8 +17,8 @@ export function rig(host, { extent, rail = null, target = 0, color = 'a', label 
   // the limit applies to the centre of the cart (the pivot): the run ends when it reaches this line
   if (rail !== null) {
     for (const end of [-rail, rail]) {
-      svg('line', { x1: sx(end), x2: sx(end), y1: FLOOR - 52, y2: FLOOR + 14, stroke: 'var(--bad)', 'stroke-width': 2, 'stroke-dasharray': '6 3' }, root);
-      svg('text', { x: sx(end), y: FLOOR - 57, 'text-anchor': 'middle', fill: 'var(--bad)', 'font-size': 11 }, root, 'limit');
+      svg('line', { x1: sx(end), x2: sx(end), y1: 30, y2: FLOOR + 14, stroke: 'var(--bad)', 'stroke-width': 2, 'stroke-dasharray': '6 3' }, root);
+      svg('text', { x: sx(end), y: 24, 'text-anchor': 'middle', fill: 'var(--bad)', 'font-size': 11 }, root, 'limit');
     }
   }
   svg('line', { x1: sx(target), x2: sx(target), y1: 12, y2: FLOOR + 14, stroke: 'var(--ok)', 'stroke-dasharray': '4 5' }, root);
