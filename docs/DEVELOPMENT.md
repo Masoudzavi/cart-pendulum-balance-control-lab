@@ -15,6 +15,11 @@ node --test tests/js/*.test.mjs
 python scripts/verify_data.py
 ```
 
+## Independent checks
+
+`validation/` re-derives the model and tests the stored results without importing the project; see its
+README for the commands, dependencies, tolerances and limits.
+
 ## Build
 
 ```

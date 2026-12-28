@@ -53,6 +53,16 @@ export function placeMarks(marks, sx, right) {
   return sorted.map((m, i) => ({ ...m, anchor: (sorted[i + 1] && sorted[i + 1].at - m.at < 70) || right - m.at < 60 ? 'end' : 'start' }));
 }
 
+// Ranges with the same scale on both axes that contain every point. ratio is plot height over plot width.
+export function equalScale(points, ratio) {
+  const xs = points.map((p) => p[0]), ys = points.map((p) => p[1]);
+  const [left, right, low, high] = [Math.min(...xs), Math.max(...xs), Math.min(0, ...ys), Math.max(0, ...ys)];
+  const tall = Math.max(Math.abs(low), Math.abs(high));
+  const half = Math.max((right - left) / 2, tall / ratio, 0.25) * 1.18;
+  const centre = (left + right) / 2;
+  return [centre - half, centre + half, -half * ratio, half * ratio];
+}
+
 export function chart(host, spec) {
   const [W, H] = narrow() ? [360, 260] : [560, 300];
   const figure = document.createElement('figure');
@@ -74,11 +84,7 @@ export function chart(host, spec) {
   let [y0, y1] = range([...all.map((p) => p[1]), ...(spec.lines ?? []).map((l) => l.y)]);
   const pad = (y1 - y0) * 0.06;
   y0 -= pad; y1 += pad;
-  if (spec.equal) {
-    const half = Math.max(x1 - x0, y1 - y0) * 0.58, cx = (x0 + x1) / 2;
-    [x0, x1] = [cx - half, cx + half];
-    [y0, y1] = [-half * 0.55, half * 0.55];
-  }
+  if (spec.equal) [x0, x1, y0, y1] = equalScale(all, (H - M.t - M.b) / (W - M.l - M.r));
   const sx = (v) => M.l + ((tx(v) - x0) / (x1 - x0)) * (W - M.l - M.r);
   const sy = (v) => H - M.b - ((v - y0) / (y1 - y0)) * (H - M.t - M.b);
   const text = { fill: 'var(--muted)', 'font-size': 13 };

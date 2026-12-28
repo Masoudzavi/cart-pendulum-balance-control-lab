@@ -16,6 +16,7 @@ python -m http.server --directory site
 ```
 
 - [Method](docs/METHOD.md)
+- [Repeatable scientific checks](validation/README.md), independent of the project code
 - [Corrections to the original study](docs/ERRATA.md)
 - [Development and checks](docs/DEVELOPMENT.md)
 - [References](docs/REFERENCES.md)

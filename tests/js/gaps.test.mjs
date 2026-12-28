@@ -101,3 +101,15 @@ test('a coarse step cannot jump over the decoupling singularity', () => {
     assert.ok(Math.abs(run.end - 1.8018) < 5e-3 && Math.max(...run.data.map((r) => Math.abs(r.x[1]))) < Math.PI / 2);
   }
 });
+
+test('an equal-scale pole plot contains every pole, with the same scale on both axes', async () => {
+  const { equalScale } = await import('../../site/assets/js/charts.js');
+  const sets = [[[-0.33, 0.66], [-0.33, -0.66], [-0.18, 0.18]], lab.open_loop_poles, ...Object.values(lab.closed_loop_poles), [[-3, 0], [-0.1, 1.5]], [[-0.2, 0]]];
+  for (const points of sets) {
+    for (const ratio of [0.45, 0.75]) {
+      const [x0, x1, y0, y1] = equalScale(points, ratio);
+      for (const [x, y] of points) assert.ok(x > x0 && x < x1 && y > y0 && y < y1, `${x},${y} outside ${[x0, x1, y0, y1]}`);
+      near((y1 - y0) / (x1 - x0), ratio, 1e-9);
+    }
+  }
+});
