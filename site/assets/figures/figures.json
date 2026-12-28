@@ -1,5 +1,11 @@
 [
  {
+  "equations": [
+   "eq-motion"
+  ],
+  "method": "Schematic drawn from the sign convention; no computation.",
+  "dataset_id": "data-65153e164d89",
+  "simulation_ids": [],
   "id": "fig01",
   "title": "The system and its signs",
   "caption": "Force and position positive to the right, angle counter-clockwise from upright. Nominal plant M=10, m=80, J=100, l=1, c=0.1, γ=0.01, g=9.8.",
@@ -12,6 +18,16 @@
   "height": 390
  },
  {
+  "equations": [
+   "eq-motion",
+   "eq-energy"
+  ],
+  "method": "DOP853 integration of the unforced plant, energy evaluated from each state.",
+  "dataset_id": "data-491b98074000",
+  "simulation_ids": [
+   "2274d3e061f4",
+   "b9b168301136"
+  ],
   "id": "fig02",
   "title": "Energy and dissipation",
   "caption": "Without damping the energy of the free plant is constant; with damping it can only fall. Damping is exaggerated 1000 times to be visible.",
@@ -24,6 +40,12 @@
   "height": 390
  },
  {
+  "equations": [
+   "eq-linear"
+  ],
+  "method": "Matrix entries and eigenvalues of the historical and corrected A, computed directly.",
+  "dataset_id": "data-a98d4a189152",
+  "simulation_ids": [],
   "id": "fig03",
   "title": "Historical against corrected matrix",
   "caption": "The original scripts had positive cross-damping terms. The correct ones are negative; the slow open-loop pole changes accordingly.",
@@ -36,6 +58,13 @@
   "height": 390
  },
  {
+  "equations": [
+   "eq-motion",
+   "eq-linear"
+  ],
+  "method": "Right-hand side of E1 and of the linear model evaluated on a grid of angles.",
+  "dataset_id": "data-3d8e21c56244",
+  "simulation_ids": [],
   "id": "fig04",
   "title": "Where the linear model holds",
   "caption": "Angular acceleration with no force, rates zero.",
@@ -48,6 +77,16 @@
   "height": 390
  },
  {
+  "equations": [
+   "eq-motion",
+   "eq-linear"
+  ],
+  "method": "DOP853 integration of E1 against the exact discretisation of the linear model.",
+  "dataset_id": "data-00ed6f7b0736",
+  "simulation_ids": [
+   "669f98bd1bcf",
+   "8e135fdfdca0"
+  ],
   "id": "fig05",
   "title": "Growth of a small lean",
   "caption": "Exponential growth at the unstable pole until the pole has fallen far.",
@@ -60,6 +99,12 @@
   "height": 390
  },
  {
+  "equations": [
+   "eq-transfer"
+  ],
+  "method": "Roots of the transfer-function polynomials.",
+  "dataset_id": "data-66a671e164d5",
+  "simulation_ids": [],
   "id": "fig06",
   "title": "Poles and zeros",
   "caption": "The angle output loses the pole at the origin: it cannot show the cart position.",
@@ -74,6 +119,12 @@
   "height": 390
  },
  {
+  "equations": [
+   "eq-transfer"
+  ],
+  "method": "Position transfer function evaluated on the imaginary axis; phase unwrapped.",
+  "dataset_id": "data-25ad7406b1aa",
+  "simulation_ids": [],
   "id": "fig07",
   "title": "Frequency response",
   "caption": "The zero at +2.09 is mirrored by one at −2.09, which cancels its phase. The phase falls at very low frequency because of the integrator and the slow pole.",
@@ -86,6 +137,17 @@
   "height": 390
  },
  {
+  "equations": [
+   "eq-motion",
+   "eq-feedback",
+   "eq-lqr"
+  ],
+  "method": "DOP853 integration of the closed loop for a 1 m step.",
+  "dataset_id": "data-08c605dfc5c9",
+  "simulation_ids": [
+   "7632ab67cd91",
+   "f2b78affa54e"
+  ],
   "id": "fig08",
   "title": "Inverse response",
   "caption": "To move the cart right, both designs first push left.",
@@ -98,6 +160,14 @@
   "height": 390
  },
  {
+  "equations": [
+   "eq-motion",
+   "eq-feedback",
+   "eq-lqr"
+  ],
+  "method": "Stored benchmark runs.",
+  "dataset_id": "data-08f9c86c6f42",
+  "simulation_ids": [],
   "id": "fig09",
   "title": "One step, five designs",
   "caption": "1 m reference, zero initial state, 70 s, no limits. Nominal plant M=10, m=80, J=100, l=1, c=0.1, γ=0.01, g=9.8.",
@@ -118,6 +188,13 @@
   "height": 390
  },
  {
+  "equations": [
+   "eq-feedback",
+   "eq-lqr"
+  ],
+  "method": "Metrics of the stored benchmark runs.",
+  "dataset_id": "data-b7a931ed3b7b",
+  "simulation_ids": [],
   "id": "fig10",
   "title": "Effort and speed",
   "caption": "Faster settling costs force, for these weights and this step.",
@@ -138,6 +215,17 @@
   "height": 390
  },
  {
+  "equations": [
+   "eq-motion",
+   "eq-linear",
+   "eq-feedback"
+  ],
+  "method": "DOP853 closed loop against the exact discretisation of the linear closed loop.",
+  "dataset_id": "data-f8bbdf4e7a64",
+  "simulation_ids": [
+   "7129e59ca693",
+   "f04ceb6a0126"
+  ],
   "id": "fig11",
   "title": "Linear against nonlinear closed loop",
   "caption": "Close agreement from 2°, visible difference from 15°.",
@@ -150,6 +238,13 @@
   "height": 390
  },
  {
+  "equations": [
+   "eq-motion",
+   "eq-limits"
+  ],
+  "method": "Outcomes of the stored constraint runs.",
+  "dataset_id": "data-9585930c3d11",
+  "simulation_ids": [],
   "id": "fig12",
   "title": "Outcomes under limits",
   "caption": "±2.5 m rail, ±30° boundary, 70 s. Solid border: recovered. Dashed: stopped at a limit, with the time.",
@@ -173,6 +268,13 @@
   "height": 340
  },
  {
+  "equations": [
+   "eq-motion",
+   "eq-limits"
+  ],
+  "method": "Traces of three stored constraint runs.",
+  "dataset_id": "data-64369cc3a5b6",
+  "simulation_ids": [],
   "id": "fig13",
   "title": "Failure and recovery",
   "caption": "PP runs out of rail without saturating; LQR 0.1 saturates and fails at 100 N and recovers at 200 N. A cross marks the exact stop.",
@@ -191,6 +293,16 @@
   "height": 400
  },
  {
+  "equations": [
+   "eq-motion",
+   "eq-observer",
+   "eq-limits"
+  ],
+  "method": "DOP853 integration with a sampled observer and seeded noise.",
+  "dataset_id": "data-45e956d915f6",
+  "simulation_ids": [
+   "106d4be3ade8"
+  ],
   "id": "fig14",
   "title": "Estimator under noise and a push",
   "caption": "Position and angle sensors with seeded noise (2 mm, 0.1°), predictor observer at 100 Hz, 50 N push at 8 s, LQR R=0.1.",
@@ -205,6 +317,12 @@
   "height": 560
  },
  {
+  "equations": [
+   "eq-output"
+  ],
+  "method": "Roots of the numerator of E9 for each height.",
+  "dataset_id": "data-b99fa504bd75",
+  "simulation_ids": [],
   "id": "fig15",
   "title": "Zeros of a virtual output",
   "caption": "Output y = p − r sin θ. At r = 2.25 m (dotted) the leading coefficient vanishes. Values are clipped at ±12.",
@@ -217,6 +335,15 @@
   "height": 390
  },
  {
+  "equations": [
+   "eq-motion",
+   "eq-angle"
+  ],
+  "method": "DOP853 integration of E1 under the law of E10.",
+  "dataset_id": "data-be594959f2e6",
+  "simulation_ids": [
+   "892cfe17a217"
+  ],
   "id": "fig16",
   "title": "The angle-only paradox",
   "caption": "From 0.2 rad the angle converges exactly while the cart leaves at growing distance. Unlimited force and track.",

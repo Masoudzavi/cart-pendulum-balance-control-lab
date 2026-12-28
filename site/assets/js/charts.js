@@ -1,6 +1,6 @@
 // Small SVG line charts. Colours come from CSS variables, so both themes share one drawing.
 const NS = 'http://www.w3.org/2000/svg';
-const VARS = { a: 's1', b: 's2', ok: 's3' };
+const VARS = { a: 's1', b: 's2', ok: 's3', m: 'muted' };
 const M = { l: 58, r: 14, t: 12, b: 40 };
 // a narrower drawing on phones keeps the labels readable after scaling
 const narrow = () => globalThis.matchMedia?.('(max-width: 520px)').matches;
@@ -143,8 +143,15 @@ export function chart(host, spec) {
   host.append(figure);
 
   const line = spec.time ? svg('line', { y1: M.t, y2: H - M.b, stroke: 'var(--text)', 'stroke-width': 1, opacity: 0.7 }, root) : null;
+  // spec.marker gives the point of a curve reached at time t, for plots whose axis is not time
+  const dot = spec.marker ? svg('circle', { r: 6, fill: 'none', stroke: 'var(--text)', 'stroke-width': 2 }, root) : null;
   return {
     cursor(t) {
+      if (dot) {
+        const [x, y] = spec.marker(t);
+        dot.setAttribute('cx', sx(x));
+        dot.setAttribute('cy', sy(y));
+      }
       if (!line) return;
       line.setAttribute('x1', sx(t));
       line.setAttribute('x2', sx(t));

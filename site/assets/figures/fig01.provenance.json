@@ -1,0 +1,24 @@
+{
+ "figure": "fig01",
+ "equations": [
+  "eq-motion"
+ ],
+ "method": "Schematic drawn from the sign convention; no computation.",
+ "script": "scripts/render_figures.py:fig01",
+ "plant": {
+  "M": 10.0,
+  "m": 80.0,
+  "J": 100.0,
+  "l": 1.0,
+  "c": 0.1,
+  "gamma": 0.01,
+  "g": 9.8
+ },
+ "plotted_data": {
+  "file": "fig01.csv",
+  "sha256": "65153e164d8933b27e736dbfe8dd3fc606cdbf8482ac6944840be1fb4662e288"
+ },
+ "simulations": [],
+ "stored_run_ids": [],
+ "datasets": []
+}

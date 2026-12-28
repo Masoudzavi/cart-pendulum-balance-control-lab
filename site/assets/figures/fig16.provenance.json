@@ -1,0 +1,79 @@
+{
+ "figure": "fig16",
+ "equations": [
+  "eq-motion",
+  "eq-angle"
+ ],
+ "method": "DOP853 integration of E1 under the law of E10.",
+ "script": "scripts/render_figures.py:fig16",
+ "plant": {
+  "M": 10.0,
+  "m": 80.0,
+  "J": 100.0,
+  "l": 1.0,
+  "c": 0.1,
+  "gamma": 0.01,
+  "g": 9.8
+ },
+ "plotted_data": {
+  "file": "fig16.csv",
+  "sha256": "be594959f2e6e45c04b50a699005aaf965f9751007725dfc1bd1d5c3546c596d"
+ },
+ "simulations": [
+  {
+   "label": "angle-only",
+   "run_id": "892cfe17a217",
+   "config": {
+    "tier": "N",
+    "model_version": "1.0",
+    "metrics_version": "1",
+    "plant": {
+     "M": 10.0,
+     "m": 80.0,
+     "J": 100.0,
+     "l": 1.0,
+     "c": 0.1,
+     "gamma": 0.01,
+     "g": 9.8
+    },
+    "controller": {
+     "name": "Angle-only",
+     "kind": "iol",
+     "wn": 1.0,
+     "zeta": 0.7,
+     "design_plant": {
+      "M": 10.0,
+      "m": 80.0,
+      "J": 100.0,
+      "l": 1.0,
+      "c": 0.1,
+      "gamma": 0.01,
+      "g": 9.8
+     }
+    },
+    "options": {
+     "x0": [
+      0,
+      0.2,
+      0,
+      0
+     ],
+     "horizon": 10.0
+    },
+    "solver": {
+     "method": "DOP853",
+     "rtol": 1e-09,
+     "atol": 1e-11,
+     "max_step": 0.05,
+     "output_step": 0.01
+    }
+   }
+  }
+ ],
+ "stored_run_ids": [
+  "d9ee35d7672a"
+ ],
+ "datasets": [
+  "angle_only.json"
+ ]
+}

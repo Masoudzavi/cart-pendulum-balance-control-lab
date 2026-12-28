@@ -1,0 +1,107 @@
+{
+ "figure": "fig08",
+ "equations": [
+  "eq-motion",
+  "eq-feedback",
+  "eq-lqr"
+ ],
+ "method": "DOP853 integration of the closed loop for a 1 m step.",
+ "script": "scripts/render_figures.py:fig08",
+ "plant": {
+  "M": 10.0,
+  "m": 80.0,
+  "J": 100.0,
+  "l": 1.0,
+  "c": 0.1,
+  "gamma": 0.01,
+  "g": 9.8
+ },
+ "plotted_data": {
+  "file": "fig08.csv",
+  "sha256": "08c605dfc5c9cd5a3275a0ff78832b361946c72298cbd70a1322f36a0951295c"
+ },
+ "simulations": [
+  {
+   "label": "PP",
+   "run_id": "7632ab67cd91",
+   "config": {
+    "tier": "N",
+    "model_version": "1.0",
+    "metrics_version": "1",
+    "plant": {
+     "M": 10.0,
+     "m": 80.0,
+     "J": 100.0,
+     "l": 1.0,
+     "c": 0.1,
+     "gamma": 0.01,
+     "g": 9.8
+    },
+    "controller": {
+     "name": "PP",
+     "kind": "state",
+     "K": [
+      -0.4410449999999789,
+      986.7379743569536,
+      -3.084855625573935,
+      131.65467515754065
+     ],
+     "kr": -0.4410449999999789
+    },
+    "options": {
+     "reference": 1.0,
+     "horizon": 4.0
+    },
+    "solver": {
+     "method": "DOP853",
+     "rtol": 1e-09,
+     "atol": 1e-11,
+     "max_step": 0.05,
+     "output_step": 0.01
+    }
+   }
+  },
+  {
+   "label": "LQR R=0.01",
+   "run_id": "f2b78affa54e",
+   "config": {
+    "tier": "N",
+    "model_version": "1.0",
+    "metrics_version": "1",
+    "plant": {
+     "M": 10.0,
+     "m": 80.0,
+     "J": 100.0,
+     "l": 1.0,
+     "c": 0.1,
+     "gamma": 0.01,
+     "g": 9.8
+    },
+    "controller": {
+     "name": "LQR R=0.01",
+     "kind": "state",
+     "K": [
+      -5.000000000000336,
+      2016.2692694036684,
+      -35.56022591355802,
+      781.0837034052059
+     ],
+     "kr": -5.000000000000337
+    },
+    "options": {
+     "reference": 1.0,
+     "horizon": 4.0
+    },
+    "solver": {
+     "method": "DOP853",
+     "rtol": 1e-09,
+     "atol": 1e-11,
+     "max_step": 0.05,
+     "output_step": 0.01
+    }
+   }
+  }
+ ],
+ "stored_run_ids": [],
+ "datasets": []
+}

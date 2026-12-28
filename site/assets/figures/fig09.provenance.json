@@ -1,0 +1,34 @@
+{
+ "figure": "fig09",
+ "equations": [
+  "eq-motion",
+  "eq-feedback",
+  "eq-lqr"
+ ],
+ "method": "Stored benchmark runs.",
+ "script": "scripts/render_figures.py:fig09",
+ "plant": {
+  "M": 10.0,
+  "m": 80.0,
+  "J": 100.0,
+  "l": 1.0,
+  "c": 0.1,
+  "gamma": 0.01,
+  "g": 9.8
+ },
+ "plotted_data": {
+  "file": "fig09.csv",
+  "sha256": "08f9c86c6f4250c4c137a68a60ba3629b2998b6e5586e41c72cea0bacba8cf41"
+ },
+ "simulations": [],
+ "stored_run_ids": [
+  "fc20375f51fb",
+  "968cefe51b84",
+  "116cbf6fcd44",
+  "dbdd4bfd3aeb",
+  "13ef7a42112d"
+ ],
+ "datasets": [
+  "benchmark.json"
+ ]
+}

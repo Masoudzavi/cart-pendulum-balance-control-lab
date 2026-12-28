@@ -7,7 +7,7 @@ export function rig(host, { extent, rail = null, target = 0, color = 'a', label 
   const narrow = matchMedia('(max-width: 520px)').matches;
   const W = narrow ? 380 : 640;
   const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'rig', role: 'img', 'aria-label': label }, host);
-  const sx = (p) => W / 2 + (p / extent) * (W / 2 - 60);
+  const sx = (p) => W / 2 + (p / extent) * (W / 2 - 66);
   svg('line', { x1: 10, x2: W - 10, y1: FLOOR + 14, y2: FLOOR + 14, stroke: 'var(--control)', 'stroke-width': 2 }, root);
   const step = (extent > 12 ? 10 : extent > 4 ? 2 : 0.5) * (narrow ? 2 : 1);
   for (let v = -Math.floor(extent / step) * step; v <= extent + 1e-9; v += step) {
@@ -15,9 +15,10 @@ export function rig(host, { extent, rail = null, target = 0, color = 'a', label 
     svg('text', { x: sx(v), y: H - 2, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-size': 11 }, root, `${Number(v.toFixed(1))} m`);
   }
   if (rail !== null) {
-    for (const end of [-rail, rail]) svg('rect', { x: sx(end) - 3, y: FLOOR - 22, width: 6, height: 36, fill: 'var(--bad)' }, root);
+    for (const end of [-rail, rail]) svg('rect', { x: sx(end) + Math.sign(end) * 31 - 3, y: FLOOR - 22, width: 6, height: 36, fill: 'var(--bad)' }, root);
   }
   svg('line', { x1: sx(target), x2: sx(target), y1: 12, y2: FLOOR + 14, stroke: 'var(--ok)', 'stroke-dasharray': '4 5' }, root);
+  const offView = svg('text', { x: W / 2, y: 16, 'text-anchor': 'middle', fill: 'var(--bad)', 'font-size': 13 }, root);
   const group = svg('g', {}, root);
   svg('rect', { x: -28, y: FLOOR - 14, width: 56, height: 22, rx: 4, fill: `var(--${color === 'b' ? 's2' : 's1'})` }, group);
   for (const x of [-18, 18]) svg('circle', { cx: x, cy: FLOOR + 9, r: 5, fill: 'var(--muted)' }, group);
@@ -35,6 +36,7 @@ export function rig(host, { extent, rail = null, target = 0, color = 'a', label 
   return {
     set(p, theta, applied = 0, disturbance = 0) {
       const x = sx(Math.max(-extent * 1.1, Math.min(extent * 1.1, p)));
+      offView.textContent = Math.abs(p) > extent * 1.1 ? `cart is off view at ${p.toFixed(1)} m` : '';
       group.setAttribute('transform', `translate(${x} 0)`);
       // theta is counter-clockwise from upright: positive leans left on screen.
       const tipX = -ROD * Math.sin(theta), tipY = FLOOR - 14 - ROD * Math.cos(theta);

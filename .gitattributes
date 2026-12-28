@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.png binary
 *.woff2 binary
+
+site/assets/figures/*.csv text eol=lf

@@ -1,0 +1,65 @@
+{
+ "figure": "fig12",
+ "equations": [
+  "eq-motion",
+  "eq-limits"
+ ],
+ "method": "Outcomes of the stored constraint runs.",
+ "script": "scripts/render_figures.py:fig12",
+ "plant": {
+  "M": 10.0,
+  "m": 80.0,
+  "J": 100.0,
+  "l": 1.0,
+  "c": 0.1,
+  "gamma": 0.01,
+  "g": 9.8
+ },
+ "plotted_data": {
+  "file": "fig12.csv",
+  "sha256": "9585930c3d113ee314a63a70b8e7c712e22daa787c1a4b37be58a37f82073c76"
+ },
+ "simulations": [],
+ "stored_run_ids": [
+  "74a58369c0db",
+  "477701c350d7",
+  "0b730a4983db",
+  "0533a6327adf",
+  "c206416ddf3c",
+  "f8d28205c02c",
+  "cd95cc7ddff9",
+  "b9a005ffbcc1",
+  "53213c79d135",
+  "5ed5fc26fa7c",
+  "bed608072b74",
+  "02e82d78373b",
+  "c400b5c2b1a8",
+  "478758ce6d88",
+  "399e5be96dad",
+  "6c7a5f47a42e",
+  "9b780465d91b",
+  "4c511a53c87b",
+  "201869aaf1a0",
+  "bd96d19942d0",
+  "1f35e659c8ed",
+  "1adfeddef2c0",
+  "cdce899ebad5",
+  "3bb74e0b62f1",
+  "315dee9fe12d",
+  "add4f934527a",
+  "ffaca8acd6ad",
+  "cab7f3ccb3bd",
+  "7859f2b4ad03",
+  "f891718cc2a4",
+  "aebdb2d0948b",
+  "b27924d94a27",
+  "47680ba18547",
+  "675e9b253d2e",
+  "766fcb05bc0b",
+  "b3ba28c65ebc"
+ ],
+ "datasets": [
+  "stress.json",
+  "stress.csv"
+ ]
+}

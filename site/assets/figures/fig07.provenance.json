@@ -1,0 +1,24 @@
+{
+ "figure": "fig07",
+ "equations": [
+  "eq-transfer"
+ ],
+ "method": "Position transfer function evaluated on the imaginary axis; phase unwrapped.",
+ "script": "scripts/render_figures.py:fig07",
+ "plant": {
+  "M": 10.0,
+  "m": 80.0,
+  "J": 100.0,
+  "l": 1.0,
+  "c": 0.1,
+  "gamma": 0.01,
+  "g": 9.8
+ },
+ "plotted_data": {
+  "file": "fig07.csv",
+  "sha256": "25ad7406b1aa41069003f9e9f3bb9e5e8ffac26252ac4d604a30fae32b2cc50d"
+ },
+ "simulations": [],
+ "stored_run_ids": [],
+ "datasets": []
+}

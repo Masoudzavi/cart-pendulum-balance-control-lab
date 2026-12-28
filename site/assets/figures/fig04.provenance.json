@@ -1,0 +1,25 @@
+{
+ "figure": "fig04",
+ "equations": [
+  "eq-motion",
+  "eq-linear"
+ ],
+ "method": "Right-hand side of E1 and of the linear model evaluated on a grid of angles.",
+ "script": "scripts/render_figures.py:fig04",
+ "plant": {
+  "M": 10.0,
+  "m": 80.0,
+  "J": 100.0,
+  "l": 1.0,
+  "c": 0.1,
+  "gamma": 0.01,
+  "g": 9.8
+ },
+ "plotted_data": {
+  "file": "fig04.csv",
+  "sha256": "3d8e21c562442e1c2314ef2e763f6fe297a80d75b63112709904c5039819ad62"
+ },
+ "simulations": [],
+ "stored_run_ids": [],
+ "datasets": []
+}

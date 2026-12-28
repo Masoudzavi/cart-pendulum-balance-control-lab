@@ -2,7 +2,7 @@
 import numpy as np
 from scipy import signal
 
-from . import controllers, linear
+from . import controllers, linear, model
 from .config import load, nominal
 from .simulation import Observer
 
@@ -22,6 +22,30 @@ def _tf(num, den):
             "zeros": _roots(np.roots(num)), "poles": _roots(np.roots(den))}
 
 
+def modes(A) -> list:
+    """Real modes of the upright model. Each vector is scaled to one radian, or one metre for the cart mode."""
+    values, vectors = np.linalg.eig(A)
+    order = np.argsort(values.real)[::-1]
+    names = ("unstable", "cart position", "slow", "fast stable")
+    out = []
+    for name, i in zip(names, order):
+        v = vectors[:, i].real
+        v = v / (v[0] if name == "cart position" else v[1])
+        out.append({"name": name, "eigenvalue": 0.0 if name == "cart position" else float(values[i].real), "vector": [float(x) for x in v]})
+    return out
+
+
+def equilibria(p) -> dict:
+    """Eigenvalues at both equilibria, from central differences of the nonlinear right-hand side."""
+    out = {}
+    for name, angle in (("upright", 0.0), ("hanging", np.pi)):
+        x0, step = np.array([0.0, angle, 0.0, 0.0]), 1e-6
+        J = np.column_stack([(model.rhs(x0 + step * e, 0.0, p) - model.rhs(x0 - step * e, 0.0, p)) / (2 * step) for e in np.eye(4)])
+        J = np.where(np.abs(J) < 1e-9, 0.0, J)
+        out[name] = _roots(np.linalg.eigvals(J))
+    return out
+
+
 def build() -> dict:
     p = nominal()
     A, B = linear.state_space(p)
@@ -38,6 +62,8 @@ def build() -> dict:
                            "Ad": Ad.tolist(), "Bd": Bd.tolist(), "C": C.tolist(), "L": L.tolist()}
     return {
         "open_loop_poles": _roots(np.linalg.eigvals(A)),
+        "modes": modes(A),
+        "equilibria": equilibria(p),
         "historical_poles": _roots(np.linalg.eigvals(Ah)),
         "tf": {"position": _tf(*linear.position_tf(p)), "angle": _tf(*angle_tf(p)),
                "historical position": _tf(np.trim_zeros(num_h, "f"), den_h)},

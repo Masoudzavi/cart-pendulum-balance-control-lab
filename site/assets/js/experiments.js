@@ -94,6 +94,35 @@ export function quadraticRoots(a, b, c) {
 }
 const rootText = (roots) => roots.map(([re, im]) => (Math.abs(im) < 1e-9 ? format(re) : `${format(re)} ${im > 0 ? '+' : '−'} ${format(Math.abs(im))}j`)).join(', ');
 
+// Coefficients c with V c = x, where the columns of V are the mode vectors.
+export function modalCoefficients(modes, x) {
+  const rows = x.map((value, i) => [...modes.map((m) => m.vector[i]), value]);
+  for (let col = 0; col < 4; col++) {
+    let pivot = col;
+    for (let r = col + 1; r < 4; r++) if (Math.abs(rows[r][col]) > Math.abs(rows[pivot][col])) pivot = r;
+    [rows[col], rows[pivot]] = [rows[pivot], rows[col]];
+    for (let r = 0; r < 4; r++) {
+      if (r === col) continue;
+      const f = rows[r][col] / rows[col][col];
+      rows[r] = rows[r].map((v, k) => v - f * rows[col][k]);
+    }
+  }
+  return rows.map((row, i) => row[4] / row[i]);
+}
+
+function modeCharts(lab, x0, exact, horizon) {
+  const c = modalCoefficients(lab.modes, x0);
+  const times = Array.from({ length: 101 }, (_, i) => (horizon * i) / 100);
+  const styles = { unstable: 'a', 'fast stable': 'b', slow: 'ok', 'cart position': 'm' };
+  return [[1, 'Pole angle split into modes (linear model)', 'θ (deg)', toDeg], [0, 'Cart position split into modes (linear model)', 'p (m)', (v) => v]].map(([k, title, y, unit]) => ({
+    title, y, x: 'time (s)', time: true,
+    series: [
+      ...lab.modes.map((m, i) => ({ name: `${m.name} mode`, color: styles[m.name], points: times.map((t) => [t, unit(c[i] * Math.exp(m.eigenvalue * t) * m.vector[k])]) })),
+      { name: 'exact plant', color: 'm', dash: true, points: series(exact, (r) => unit(r.x[k])) },
+    ],
+  }));
+}
+
 export const experiments = {
   energy: {
     title: 'Energy of the unforced and pushed pendulum',
@@ -156,10 +185,12 @@ export const experiments = {
   },
   mechanics: {
     title: 'Open-loop mechanics',
-    controls: [pick('mode', 'Cart force', 'pulse', [['none', 'no force'], ['pulse', 'pulse, 0.2 s to 0.4 s'], ['constant', 'constant']]), num('force', 'Force (N)', 40, -150, 150, 5), num('theta', 'Initial angle (deg)', 3, -45, 45, 1), num('omega', 'Initial angular rate (deg/s)', 0, -40, 40, 5), pick('friction', 'Damping (c and γ)', '1', [['0', 'none'], ['1', 'nominal'], ['1000', '1000 × nominal']]), num('horizon', 'Duration (s)', 2, 0.5, 6, 0.5)],
-    run(v, { design }) {
+    controls: [pick('mode', 'Cart force', 'none', [['none', 'no force'], ['pulse', 'pulse, 0.2 s to 0.4 s'], ['constant', 'constant']]), num('force', 'Force (N)', 40, -150, 150, 5), pick('start', 'Initial state', 'angles', [['angles', 'angle and rate below'], ['unstable', 'on the unstable mode'], ['fast stable', 'on the fast stable mode']]), num('theta', 'Initial angle (deg)', 3, -45, 45, 1), num('omega', 'Initial angular rate (deg/s)', 0, -40, 40, 5), pick('friction', 'Damping (c and γ)', '1', [['0', 'none'], ['1', 'nominal'], ['1000', '1000 × nominal']]), num('horizon', 'Duration (s)', 2, 0.5, 6, 0.5)],
+    run(v, { design, lab }) {
       const plant = plantWith(design, { c: Number(v.friction), gamma: Number(v.friction) });
-      const common = { x0: [0, deg(v.theta), 0, deg(v.omega)], horizon: v.horizon, plant, reference: v.mode === 'constant' ? v.force : 0 };
+      const mode = lab.modes.find((m) => m.name === v.start);
+      const x0 = mode ? mode.vector.map((value) => value * deg(v.theta)) : [0, deg(v.theta), 0, deg(v.omega)];
+      const common = { x0, horizon: v.horizon, plant, reference: v.mode === 'constant' ? v.force : 0 };
       if (v.mode === 'pulse') common.pulse = { start: 0.2, duration: 0.2, force: v.force };
       const exact = openLoop(design, 'exact', 0, common);
       // the linear model is defined for the nominal plant only
@@ -168,8 +199,10 @@ export const experiments = {
         runs, rig: true,
         charts: [
           ...stateCharts(runs).slice(0, 2),
-          { title: 'Phase portrait', x: 'θ (deg)', y: 'ω (deg/s)', series: runs.map((r, i) => ({ name: r.label, points: r.data.map((d) => [toDeg(d.x[1]), toDeg(d.x[3])]), color: i ? 'b' : 'a', dash: !!i })) },
+          { title: 'Phase portrait', x: 'θ (deg)', y: 'ω (deg/s)', marker: (t) => { const r = exact.data.findLast((d) => d.t <= t + 1e-9) ?? exact.data[0]; return [toDeg(r.x[1]), toDeg(r.x[3])]; }, series: runs.map((r, i) => ({ name: r.label, points: r.data.map((d) => [toDeg(d.x[1]), toDeg(d.x[3])]), color: i ? 'b' : 'a', dash: !!i })) },
           timeChart('Mechanical energy of the exact plant', 'E (J)', [exact], (r) => energy(r.x, derived(plant))),
+          // the modes belong to the nominal plant released with no force
+          ...(Number(v.friction) === 1 && v.mode === 'none' ? modeCharts(lab, x0, exact, v.horizon) : []),
         ],
         status: Number(v.friction) === 1 ? '' : 'The linear model is built for nominal damping, so only the exact plant is shown.',
       };
@@ -338,7 +371,7 @@ export const experiments = {
           { title: 'Phase of y / F', x: 'frequency (rad/s)', y: 'deg', logX: true, series: [{ name: 'phase', points: response.phase, color: 'a' }] },
           { title: 'Closed-loop 1 m step: two outputs', x: 'time (s)', y: 'm', time: true, series: [{ name: 'cart position p', points: series(run, (r) => r.x[0]), color: 'a' }, { name: 'output y', points: series(run, output), color: 'b', dash: true }] },
         ],
-        table: { head: ['Quantity', 'Value'], rows: [['Zeros (1/s)', rootText(zeros)], ['Zeros in the right half-plane', String(zeros.filter((z) => z[0] > 1e-9).length)], ['Height where the s² term vanishes, J_t / h (m)', format(p.Jt / p.h)], ['Lowest y in the first 2 s (m)', fmt(Math.min(...run.data.filter((r) => r.t <= 2).map(output)))]] },
+        table: { head: ['Quantity', 'Value'], rows: [['Zeros (1/s)', rootText(zeros)], ['Zeros in the right half-plane', String(zeros.filter((z) => z[0] > 1e-9).length)], ['Height where the s² term vanishes, Jt / h (m)', format(p.Jt / p.h)], ['Lowest y in the first 2 s (m)', fmt(Math.min(...run.data.filter((r) => r.t <= 2).map(output)))]] },
       };
     },
   },

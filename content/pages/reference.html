@@ -1,10 +1,29 @@
 <h1>Reference</h1>
 <div class="prose">
 <h2 id="equations">Equations</h2>
+<p>The gallery figures cite these by number.</p>
+<h3 id="eq-motion">E1 · Equations of motion</h3>
 $$\begin{bmatrix}M+m & -ml\cos\theta\\ -ml\cos\theta & J+ml^2\end{bmatrix}\begin{bmatrix}\ddot p\\ \ddot\theta\end{bmatrix}=\begin{bmatrix}F-c\dot p-ml\sin\theta\,\dot\theta^2\\ mgl\sin\theta-\gamma\dot\theta\end{bmatrix}$$
+<h3 id="eq-energy">E2 · Energy balance</h3>
 $$E=\tfrac12 M_t v^2-h\cos\theta\,v\omega+\tfrac12 J_t\omega^2+hg\cos\theta,\qquad \dot E=Fv-cv^2-\gamma\omega^2$$
-<p>About upright, with $\mu=M_tJ_t-h^2$:</p>
+<h3 id="eq-linear">E3 · Linear model about upright</h3>
+<p>With $\mu=M_tJ_t-h^2$:</p>
 $$A=\begin{bmatrix}0&0&1&0\\0&0&0&1\\0&h^2g/\mu&-cJ_t/\mu&-\gamma h/\mu\\0&M_thg/\mu&-ch/\mu&-\gamma M_t/\mu\end{bmatrix},\quad B=\begin{bmatrix}0\\0\\J_t/\mu\\h/\mu\end{bmatrix}$$
+<h3 id="eq-transfer">E4 · Transfer functions</h3>
+$$\frac{P}{F}=\frac{J_ts^2+\gamma s-hg}{D(s)},\quad\frac{\Theta}{F}=\frac{hs^2}{D(s)},\quad D=(M_ts^2+cs)(J_ts^2+\gamma s-hg)-h^2s^4$$
+<h3 id="eq-feedback">E5 · State feedback and reference gain</h3>
+$$F=k_rr-Kx,\qquad k_r=-\big(C(A-BK)^{-1}B\big)^{-1}$$
+<h3 id="eq-lqr">E6 · LQR</h3>
+$$A^\top P+PA-PBR^{-1}B^\top P+Q=0,\qquad K=R^{-1}B^\top P$$
+<h3 id="eq-limits">E7 · Actuator limit and events</h3>
+$$F=\min\big(\max(u,-F_{max}),F_{max}\big),\qquad\text{stop at }|p|=p_{rail}\text{ or }|\theta|=30^\circ$$
+<h3 id="eq-observer">E8 · Sampled predictor observer</h3>
+$$\hat x_{k+1}=A_d\hat x_k+B_dF_k+L(y_k-C\hat x_k),\qquad F_k=k_rr-K\hat x_k$$
+<h3 id="eq-output">E9 · Virtual output</h3>
+$$y=p-r\sin\theta,\qquad\frac{Y}{F}\approx\frac{(J_t-hr)s^2+\gamma s-hg}{D(s)}$$
+<h3 id="eq-angle">E10 · Angle-only linearisation</h3>
+$$\ddot\theta=\frac{h\cos\theta\,(F-cv-h\sin\theta\,\omega^2)+M_t(hg\sin\theta-\gamma\omega)}{M_tJ_t-h^2\cos^2\theta}\;\overset{!}{=}\;-\omega_n^2\theta-2\zeta\omega_n\omega$$
+<p>Units of the gains: $K_1$ N/m, $K_2$ N/rad, $K_3$ N·s/m, $K_4$ N·s/rad.</p>
 <h2 id="symbols">Symbols and units</h2>
 <div class="table" tabindex="0" role="group" aria-label="Symbols"><table><thead><tr><th>Symbol</th><th>Meaning</th><th>Nominal</th></tr></thead><tbody>
 <tr><td>$p, v$</td><td>cart position and velocity, positive to the right</td><td>m, m/s</td></tr>

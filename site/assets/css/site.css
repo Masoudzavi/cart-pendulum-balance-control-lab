@@ -91,3 +91,10 @@ figcaption{font-size:14px;margin-top:10px}figcaption p{margin-bottom:6px}
 @media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "live" "findings";grid-template-rows:none}.hero-live{margin-top:4px}}
 @media (max-width:520px){.top nav a{padding:0 7px;font-size:13px}body{font-size:15px}.wrap{padding:0 14px}.xp-body,.xp-controls{padding-left:10px;padding-right:10px}}
 @media print{.top,.xp-controls,.player{display:none}}
+.hold{touch-action:none;user-select:none;-webkit-user-select:none}.hold[aria-pressed=true]{background:var(--a);color:var(--on-a)}
+.xp-body label{font-size:14px}.xp-body label select{width:auto;margin-left:6px}
+.equilibrium{max-width:340px;margin:8px 0}
+.sweep table{border-collapse:separate;border-spacing:3px}.sweep th,.sweep td{border:0;padding:0;text-align:center;font-size:12px}.sweep th[scope=row]{padding-right:6px}
+.sweep button{width:44px;min-height:44px;padding:0;line-height:1.1;font-size:12px}.sweep small{display:block;font-size:10px}
+.sweep .rec{border:2px solid var(--ok)}.sweep .fail{border:2px dashed var(--bad)}.sweep .open{border:2px dotted var(--b)}
+.sweep .below{background:transparent;color:var(--muted)}.sweep button[aria-pressed=true]{outline:3px solid var(--a);outline-offset:1px}

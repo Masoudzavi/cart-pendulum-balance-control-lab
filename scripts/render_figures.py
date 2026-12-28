@@ -4,6 +4,7 @@ Each figure is written as a dark SVG, a light SVG, a 2x PNG and a CSV of the plo
 Usage: python scripts/render_figures.py [output-folder]
 """
 import csv
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -70,6 +71,11 @@ class Plot:
         self.fig, axes = plt.subplots(rows, cols, figsize=(9, height), squeeze=False, layout="constrained")
         self.ax = axes.ravel()
         self.rows = []
+        self.runs = []
+
+    def simulated(self, label, config):
+        """Records a simulation made for this figure, with the identifier of its configuration."""
+        self.runs.append({"label": label, "run_id": E.run_id_of(config), "config": config})
 
     def line(self, ax, x, y, label, color=0, dash=False, **kw):
         x, y = thin(x, y)
@@ -138,6 +144,7 @@ def fig02(g):
         plant = P.scaled("c", factor).scaled("gamma", factor)
         tr = open_loop([0, np.deg2rad(30), 0, 0], 6.0, plant)
         energy = np.array([model.energy(x, plant) for x in tr.x])
+        g.simulated(label, {"plant": plant.as_dict(), "x0": tr.x[0].tolist(), "force_N": 0.0, "horizon_s": 6.0, "solver": E.SOLVER})
         g.line(ax, tr.t, energy - energy[0], label, i)
     ax.legend()
 
@@ -179,6 +186,7 @@ def fig05(g):
     for i, angle in enumerate((1.0, 0.1)):
         tr = open_loop([0, np.deg2rad(angle), 0, 0], 2.2)
         t, x = linear_run([0, np.deg2rad(angle), 0, 0], 2.2)
+        g.simulated(f"{angle} deg", {"plant": P.as_dict(), "x0": tr.x[0].tolist(), "force_N": 0.0, "horizon_s": 2.2, "solver": E.SOLVER})
         g.line(ax, tr.t, np.abs(np.rad2deg(tr.x[:, 1])), f"exact, {angle}°", i)
         g.line(ax, t, np.abs(np.rad2deg(x[:, 1])), f"linear, {angle}°", i, dash=True)
     ax.set_yscale("log")
@@ -218,7 +226,8 @@ def fig08(g):
     ax = g.axis(0, "First 4 s of a 1 m step", "time (s)", "cart position (m)")
     u = g.axis(1, "Force", "time (s)", "F (N)")
     for i, name in enumerate(("PP", "LQR R=0.01")):
-        tr, _ = E.execute(name, {"reference": 1.0, "horizon": 4.0})
+        tr, record = E.execute(name, {"reference": 1.0, "horizon": 4.0})
+        g.runs.append({"label": name, "run_id": record["run_id"], "config": {k: v for k, v in record.items() if k not in ("run_id", "metrics", "estimation_rms")}})
         g.line(ax, tr.t, tr.x[:, 0], name, i, dash=bool(i))
         g.line(u, tr.t, tr.applied, name, i, dash=bool(i))
     ax.axhline(0, color=g.c["muted"], lw=1)
@@ -258,6 +267,7 @@ def fig11(g):
         x0 = [0, np.deg2rad(angle), 0, 0]
         tr = simulate(law, x0=x0, reference=0.0, horizon=20)
         t, x = linear_run(x0, 20, K=np.array(law.K))
+        g.simulated(f"{angle:g} deg", {"plant": P.as_dict(), "controller": law.as_dict(), "x0": x0, "horizon_s": 20.0, "solver": E.SOLVER})
         g.line(ax, tr.t, tr.x[:, 0], "nonlinear", 0)
         g.line(ax, t, x[:, 0], "linear", 1, dash=True)
         ax.legend()
@@ -308,8 +318,9 @@ def fig13(g):
 def fig14(g):
     cfg = E.load("scenarios")["estimation"]
     base = E._estimation_base()
-    tr, _ = E.execute(cfg["controller"], {**base, "horizon": 20.0, "observer": E.estimation_options(),
-                                          "pulse": {"start": 8.0, "duration": 0.5, "force": 50.0}}, "X")
+    tr, record = E.execute(cfg["controller"], {**base, "horizon": 20.0, "observer": E.estimation_options(),
+                                               "pulse": {"start": 8.0, "duration": 0.5, "force": 50.0}}, "X")
+    g.runs.append({"label": "noisy observer with push", "run_id": record["run_id"], "config": {k: v for k, v in record.items() if k not in ("run_id", "metrics", "estimation_rms")}})
     g.fig.set_size_inches(9, 5.6)
     for i, (title, unit, k, scale) in enumerate((("Cart position", "m", 0, 1), ("Pole angle", "deg", 1, 180 / np.pi), ("Cart velocity (not measured)", "m/s", 2, 1))):
         ax = g.axis(i, title, "time (s)", unit)
@@ -342,7 +353,8 @@ def fig15(g):
 
 
 def fig16(g):
-    tr, _ = E.execute("Angle-only", {"x0": [0, 0.2, 0, 0], "horizon": 10.0})
+    tr, record = E.execute("Angle-only", {"x0": [0, 0.2, 0, 0], "horizon": 10.0})
+    g.runs.append({"label": "angle-only", "run_id": record["run_id"], "config": {k: v for k, v in record.items() if k not in ("run_id", "metrics", "estimation_rms")}})
     g.fig.set_size_inches(9, 5.6)
     for i, (title, unit, values) in enumerate((("Pole angle", "rad", tr.x[:, 1]), ("Cart position", "m", tr.x[:, 0]),
                                                ("Cart velocity", "m/s", tr.x[:, 2]), ("Force", "N", tr.applied))):
@@ -384,10 +396,41 @@ def catalogue():
     ]
 
 
+# figure -> (equations on the reference page, how the numbers are produced)
+PROVENANCE = {
+    "fig01": (["motion"], "Schematic drawn from the sign convention; no computation."),
+    "fig02": (["motion", "energy"], "DOP853 integration of the unforced plant, energy evaluated from each state."),
+    "fig03": (["linear"], "Matrix entries and eigenvalues of the historical and corrected A, computed directly."),
+    "fig04": (["motion", "linear"], "Right-hand side of E1 and of the linear model evaluated on a grid of angles."),
+    "fig05": (["motion", "linear"], "DOP853 integration of E1 against the exact discretisation of the linear model."),
+    "fig06": (["transfer"], "Roots of the transfer-function polynomials."),
+    "fig07": (["transfer"], "Position transfer function evaluated on the imaginary axis; phase unwrapped."),
+    "fig08": (["motion", "feedback", "lqr"], "DOP853 integration of the closed loop for a 1 m step."),
+    "fig09": (["motion", "feedback", "lqr"], "Stored benchmark runs."),
+    "fig10": (["feedback", "lqr"], "Metrics of the stored benchmark runs."),
+    "fig11": (["motion", "linear", "feedback"], "DOP853 closed loop against the exact discretisation of the linear closed loop."),
+    "fig12": (["motion", "limits"], "Outcomes of the stored constraint runs."),
+    "fig13": (["motion", "limits"], "Traces of three stored constraint runs."),
+    "fig14": (["motion", "observer", "limits"], "DOP853 integration with a sampled observer and seeded noise."),
+    "fig15": (["output"], "Roots of the numerator of E9 for each height."),
+    "fig16": (["motion", "angle"], "DOP853 integration of E1 under the law of E10."),
+}
+
+
+def provenance(key, figure_runs, run_ids, data, csv_path) -> dict:
+    equations, method = PROVENANCE[key]
+    digest = hashlib.sha256(csv_path.read_bytes()).hexdigest()
+    return {"figure": key, "equations": [f"eq-{name}" for name in equations], "method": method,
+            "script": f"scripts/render_figures.py:{key}", "plant": nominal().as_dict(),
+            "plotted_data": {"file": csv_path.name, "sha256": digest},
+            "simulations": figure_runs, "stored_run_ids": run_ids, "datasets": data}
+
+
 def render(folder: Path) -> list:
     folder.mkdir(parents=True, exist_ok=True)
     listing = []
     for key, draw, (rows, cols), title, caption, limitation, alt, tier, run_ids, data in catalogue():
+        figure_runs = []
         for theme in THEMES:
             g = Plot(theme, rows, cols)
             draw(g)
@@ -401,8 +444,13 @@ def render(folder: Path) -> list:
                     writer = csv.writer(handle, lineterminator="\n")
                     writer.writerow(["panel", "series", "x", "y"])
                     writer.writerows(g.rows)
+                figure_runs = g.runs
             plt.close(g.fig)
-        listing.append({"id": key, "title": title, "caption": caption, "limitation": limitation, "alt": alt, "tier": tier,
+        record = provenance(key, figure_runs, run_ids, data, folder / f"{key}.csv")
+        (folder / f"{key}.provenance.json").write_text(json.dumps(record, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
+        listing.append({"equations": record["equations"], "method": record["method"],
+                        "dataset_id": f"data-{record['plotted_data']['sha256'][:12]}",
+                        "simulation_ids": [r["run_id"] for r in figure_runs], "id": key, "title": title, "caption": caption, "limitation": limitation, "alt": alt, "tier": tier,
                         "run_ids": run_ids if len(run_ids) <= 6 else [*run_ids[:6], f"and {len(run_ids) - 6} more in the data file"],
                         "data": data, "width": width, "height": height})
     (folder / "figures.json").write_text(json.dumps(listing, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")

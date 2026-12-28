@@ -1,0 +1,86 @@
+{
+ "figure": "fig05",
+ "equations": [
+  "eq-motion",
+  "eq-linear"
+ ],
+ "method": "DOP853 integration of E1 against the exact discretisation of the linear model.",
+ "script": "scripts/render_figures.py:fig05",
+ "plant": {
+  "M": 10.0,
+  "m": 80.0,
+  "J": 100.0,
+  "l": 1.0,
+  "c": 0.1,
+  "gamma": 0.01,
+  "g": 9.8
+ },
+ "plotted_data": {
+  "file": "fig05.csv",
+  "sha256": "00ed6f7b0736fbf5804c275249da7c1fa8a759c64852bcd8bc1245f463700086"
+ },
+ "simulations": [
+  {
+   "label": "1.0 deg",
+   "run_id": "669f98bd1bcf",
+   "config": {
+    "plant": {
+     "M": 10.0,
+     "m": 80.0,
+     "J": 100.0,
+     "l": 1.0,
+     "c": 0.1,
+     "gamma": 0.01,
+     "g": 9.8
+    },
+    "x0": [
+     0.0,
+     0.017453292519943295,
+     0.0,
+     0.0
+    ],
+    "force_N": 0.0,
+    "horizon_s": 2.2,
+    "solver": {
+     "method": "DOP853",
+     "rtol": 1e-09,
+     "atol": 1e-11,
+     "max_step": 0.05,
+     "output_step": 0.01
+    }
+   }
+  },
+  {
+   "label": "0.1 deg",
+   "run_id": "8e135fdfdca0",
+   "config": {
+    "plant": {
+     "M": 10.0,
+     "m": 80.0,
+     "J": 100.0,
+     "l": 1.0,
+     "c": 0.1,
+     "gamma": 0.01,
+     "g": 9.8
+    },
+    "x0": [
+     0.0,
+     0.0017453292519943296,
+     0.0,
+     0.0
+    ],
+    "force_N": 0.0,
+    "horizon_s": 2.2,
+    "solver": {
+     "method": "DOP853",
+     "rtol": 1e-09,
+     "atol": 1e-11,
+     "max_step": 0.05,
+     "output_step": 0.01
+    }
+   }
+  }
+ ],
+ "stored_run_ids": [],
+ "datasets": []
+}

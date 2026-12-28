@@ -1,0 +1,24 @@
+{
+ "figure": "fig15",
+ "equations": [
+  "eq-output"
+ ],
+ "method": "Roots of the numerator of E9 for each height.",
+ "script": "scripts/render_figures.py:fig15",
+ "plant": {
+  "M": 10.0,
+  "m": 80.0,
+  "J": 100.0,
+  "l": 1.0,
+  "c": 0.1,
+  "gamma": 0.01,
+  "g": 9.8
+ },
+ "plotted_data": {
+  "file": "fig15.csv",
+  "sha256": "b99fa504bd759f81d2e17edb186b98cb28515b2953ac199d42a5a1fbc8c07362"
+ },
+ "simulations": [],
+ "stored_run_ids": [],
+ "datasets": []
+}

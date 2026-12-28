@@ -1,0 +1,86 @@
+{
+ "figure": "fig02",
+ "equations": [
+  "eq-motion",
+  "eq-energy"
+ ],
+ "method": "DOP853 integration of the unforced plant, energy evaluated from each state.",
+ "script": "scripts/render_figures.py:fig02",
+ "plant": {
+  "M": 10.0,
+  "m": 80.0,
+  "J": 100.0,
+  "l": 1.0,
+  "c": 0.1,
+  "gamma": 0.01,
+  "g": 9.8
+ },
+ "plotted_data": {
+  "file": "fig02.csv",
+  "sha256": "491b98074000f057fb31e9ac96a8a68c5efb71d6622dce2e761dd3f0c471117e"
+ },
+ "simulations": [
+  {
+   "label": "no damping",
+   "run_id": "2274d3e061f4",
+   "config": {
+    "plant": {
+     "M": 10.0,
+     "m": 80.0,
+     "J": 100.0,
+     "l": 1.0,
+     "c": 0.0,
+     "gamma": 0.0,
+     "g": 9.8
+    },
+    "x0": [
+     0.0,
+     0.5235987755982988,
+     0.0,
+     0.0
+    ],
+    "force_N": 0.0,
+    "horizon_s": 6.0,
+    "solver": {
+     "method": "DOP853",
+     "rtol": 1e-09,
+     "atol": 1e-11,
+     "max_step": 0.05,
+     "output_step": 0.01
+    }
+   }
+  },
+  {
+   "label": "1000 \u00d7 nominal damping",
+   "run_id": "b9b168301136",
+   "config": {
+    "plant": {
+     "M": 10.0,
+     "m": 80.0,
+     "J": 100.0,
+     "l": 1.0,
+     "c": 100.0,
+     "gamma": 10.0,
+     "g": 9.8
+    },
+    "x0": [
+     0.0,
+     0.5235987755982988,
+     0.0,
+     0.0
+    ],
+    "force_N": 0.0,
+    "horizon_s": 6.0,
+    "solver": {
+     "method": "DOP853",
+     "rtol": 1e-09,
+     "atol": 1e-11,
+     "max_step": 0.05,
+     "output_step": 0.01
+    }
+   }
+  }
+ ],
+ "stored_run_ids": [],
+ "datasets": []
+}

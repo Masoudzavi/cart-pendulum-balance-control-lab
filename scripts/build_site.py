@@ -16,7 +16,7 @@ DATA = ROOT / "site" / "data"
 NAV = [("learn", "Learn"), ("labs", "Labs"), ("gallery", "Gallery"), ("research", "Research"),
        ("reference", "Reference"), ("method", "Method")]
 LABS = [
-    ("mechanics", "Mechanics and open loop", "Push the cart, release the pole, follow the energy.", ["mechanics"]),
+    ("mechanics", "Mechanics and open loop", "Push the cart, release the pole, follow the energy.", ["pushing", "mechanics"]),
     ("linear", "State space and zeros", "Where the linear model holds, what the zeros are, what the sensors see.", ["linearisation", "structure", "sensors"]),
     ("controllers", "Controller synthesis and tracking", "Pole placement and LQR on the same step.", ["comparison", "tracking"]),
     ("limits", "Constraints and the nonlinear map", "Force limit, rail length and initial lean.", ["limits"]),
@@ -182,14 +182,19 @@ def lab_pages():
         intro = (CONTENT / "pages" / f"lab-{key}.html").read_text(encoding="utf-8")
         blocks = []
         for name in experiments:
-            extra = f'\n<h2>Stored results, {{{{stress.count}}}} runs</h2>\n<p>Green border: recovered. Dashed red: stopped at a limit. Choose a cell to load it above.</p>\n<div data-map-for="xp-{name}"></div>' if name == "limits" else ""
+            extra = f'\n<h2>Stored results, {{{{stress.count}}}} runs</h2>\n<p>Green border: recovered. Dashed red: stopped at a limit. Choose a cell to load it above.</p>\n<div data-map-for="xp-{name}"></div>\n<h2 id="sweep">Fine sweep, {{{{sweep.count}}}} runs</h2>\n<p>Initial angle against force limit on a ±2.5 m rail. R recovered, T stopped at the rail, A stopped at the angle boundary, with the terminal time in seconds. Faded cells have less force than is needed to reverse the fall. Sampled cases only: nothing is implied between cells.</p>\n<div data-sweep-for="xp-{name}"></div>' if name == "limits" else ""
             heading = (CONTENT / "pages" / "experiment-titles.json")
             label = json.loads(heading.read_text(encoding="utf-8"))[name]
-            blocks.append(f'<h2>{label}</h2>\n<div id="xp-{name}" data-experiment="{name}"></div>{extra}')
+            host = 'data-experiment="manual" data-mode="lab"' if name == "pushing" else f'data-experiment="{name}"'
+            blocks.append(f'<h2>{label}</h2>\n<div id="xp-{name}" {host}></div>{extra}')
         pages[f"labs/{key}.html"] = (title, summary, f'<p class="crumbs"><a href="index.html">Labs</a> / {title}</p>\n<h1>{title}</h1>\n{intro}\n' + "\n".join(blocks))
     pages["labs/index.html"] = ("Labs", "Seven laboratories running the model in your browser.",
                                 f'<h1>Seven laboratories</h1><p class="lede">The model runs in your browser. Every run has an identifier and can be downloaded with its configuration.</p><h2>Choose a question</h2><div class="grid">{"".join(cards)}</div>')
     return pages
+
+
+NUMBERS = {f"eq-{name}": f"E{i}" for i, name in enumerate(
+    ("motion", "energy", "linear", "transfer", "feedback", "lqr", "limits", "observer", "output", "angle"), 1)}
 
 
 def gallery_page():
@@ -198,11 +203,15 @@ def gallery_page():
     for number, f in enumerate(figures, 1):
         base = f"../assets/figures/{f['id']}"
         links = " · ".join(f'<a href="../data/{name}">{name}</a>' for name in f["data"])
-        ids = f"Runs: <code>{', '.join(f['run_ids'])}</code>. " if f["run_ids"] else ""
+        runs_used = f["run_ids"] or f["simulation_ids"]
+        ids = f"Runs: <code>{', '.join(runs_used)}</code>. " if runs_used else ""
+        equations = ", ".join(f'<a href="../reference/index.html#{e}">{NUMBERS[e]}</a>' for e in f["equations"])
+        source = f'<p>Equations {equations}. {f["method"]} Plotted numbers <code>{f["dataset_id"]}</code>. <a href="{base}.provenance.json">Parameters and configuration</a>.</p>'
         blocks.append(
             f'<figure id="{f["id"]}"><a href="{base}.png" aria-label="Open figure {number} at full size"><img class="only-dark" src="{base}-dark.svg" alt="{html.escape(f["alt"])}" loading="lazy" width="{f["width"]}" height="{f["height"]}">'
             f'<img class="only-light" src="{base}-light.svg" alt="{html.escape(f["alt"])}" loading="lazy" width="{f["width"]}" height="{f["height"]}"></a>'
             f'<figcaption><p><strong>{number}. {f["title"]}.</strong> {f["caption"]}</p><p><em>Limitation:</em> {f["limitation"]}</p>'
+            f'{source}'
             f'<p>Evidence {f["tier"]}. {ids}<a href="{base}.png">PNG</a> · <a href="{base}-dark.svg">SVG</a> · <a href="{base}.csv">plotted numbers</a>{" · " + links if links else ""}</p></figcaption></figure>')
     return ("Gallery", "Sixteen reproducible figures with their data.",
             f'<h1>Sixteen figures</h1><p class="lede">Drawn by <code>scripts/render_figures.py</code> from the model and the stored runs, in the order of the argument.</p>\n' + "\n".join(blocks))

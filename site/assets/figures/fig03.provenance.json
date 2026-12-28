@@ -1,0 +1,24 @@
+{
+ "figure": "fig03",
+ "equations": [
+  "eq-linear"
+ ],
+ "method": "Matrix entries and eigenvalues of the historical and corrected A, computed directly.",
+ "script": "scripts/render_figures.py:fig03",
+ "plant": {
+  "M": 10.0,
+  "m": 80.0,
+  "J": 100.0,
+  "l": 1.0,
+  "c": 0.1,
+  "gamma": 0.01,
+  "g": 9.8
+ },
+ "plotted_data": {
+  "file": "fig03.csv",
+  "sha256": "a98d4a189152666b030346954f78a185a6c28838582e80eb3c6440a95d3a2c89"
+ },
+ "simulations": [],
+ "stored_run_ids": [],
+ "datasets": []
+}

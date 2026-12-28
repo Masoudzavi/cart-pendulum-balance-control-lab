@@ -1,0 +1,31 @@
+{
+ "figure": "fig13",
+ "equations": [
+  "eq-motion",
+  "eq-limits"
+ ],
+ "method": "Traces of three stored constraint runs.",
+ "script": "scripts/render_figures.py:fig13",
+ "plant": {
+  "M": 10.0,
+  "m": 80.0,
+  "J": 100.0,
+  "l": 1.0,
+  "c": 0.1,
+  "gamma": 0.01,
+  "g": 9.8
+ },
+ "plotted_data": {
+  "file": "fig13.csv",
+  "sha256": "64369cc3a5b68672150c0e5b97bdc3950c20c697fdb36ce10cb544ca7c13f518"
+ },
+ "simulations": [],
+ "stored_run_ids": [
+  "cd95cc7ddff9",
+  "aebdb2d0948b",
+  "b27924d94a27"
+ ],
+ "datasets": [
+  "stress.json"
+ ]
+}

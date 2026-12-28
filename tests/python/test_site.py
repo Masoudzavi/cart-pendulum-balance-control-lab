@@ -80,3 +80,22 @@ def test_every_lesson_has_the_teaching_loop(path):
     assert page.headings == ["Predict", "The idea", "The mathematics", "Experiment", "What it shows, and what it does not", "Exercise"]
     text = path.read_text(encoding="utf-8")
     assert "data-experiment" in text and "<details>" in text
+
+
+def test_every_figure_has_verifiable_provenance():
+    import hashlib
+
+    from cartpendulum import experiments as E
+
+    folder = SITE / "assets" / "figures"
+    reference = Page(SITE / "reference" / "index.html").ids
+    gallery = (SITE / "gallery" / "index.html").read_text(encoding="utf-8")
+    for figure in json.loads((folder / "figures.json").read_text(encoding="utf-8")):
+        record = json.loads((folder / f"{figure['id']}.provenance.json").read_text(encoding="utf-8"))
+        assert record["equations"] and set(record["equations"]) <= set(reference) and record["method"]
+        assert record["plant"]["M"] == 10
+        data = folder / record["plotted_data"]["file"]
+        assert hashlib.sha256(data.read_bytes()).hexdigest() == record["plotted_data"]["sha256"]
+        assert f"data-{record['plotted_data']['sha256'][:12]}" in gallery
+        for run in record["simulations"]:
+            assert run["run_id"] == E.run_id_of(run["config"])

@@ -1,0 +1,107 @@
+{
+ "figure": "fig11",
+ "equations": [
+  "eq-motion",
+  "eq-linear",
+  "eq-feedback"
+ ],
+ "method": "DOP853 closed loop against the exact discretisation of the linear closed loop.",
+ "script": "scripts/render_figures.py:fig11",
+ "plant": {
+  "M": 10.0,
+  "m": 80.0,
+  "J": 100.0,
+  "l": 1.0,
+  "c": 0.1,
+  "gamma": 0.01,
+  "g": 9.8
+ },
+ "plotted_data": {
+  "file": "fig11.csv",
+  "sha256": "f8bbdf4e7a6437a52164a1052214f52ca0b7743c33823f0d1c8788f763c95791"
+ },
+ "simulations": [
+  {
+   "label": "2 deg",
+   "run_id": "7129e59ca693",
+   "config": {
+    "plant": {
+     "M": 10.0,
+     "m": 80.0,
+     "J": 100.0,
+     "l": 1.0,
+     "c": 0.1,
+     "gamma": 0.01,
+     "g": 9.8
+    },
+    "controller": {
+     "name": "LQR R=0.01",
+     "kind": "state",
+     "K": [
+      -5.000000000000336,
+      2016.2692694036684,
+      -35.56022591355802,
+      781.0837034052059
+     ],
+     "kr": -5.000000000000337
+    },
+    "x0": [
+     0,
+     0.03490658503988659,
+     0,
+     0
+    ],
+    "horizon_s": 20.0,
+    "solver": {
+     "method": "DOP853",
+     "rtol": 1e-09,
+     "atol": 1e-11,
+     "max_step": 0.05,
+     "output_step": 0.01
+    }
+   }
+  },
+  {
+   "label": "15 deg",
+   "run_id": "f04ceb6a0126",
+   "config": {
+    "plant": {
+     "M": 10.0,
+     "m": 80.0,
+     "J": 100.0,
+     "l": 1.0,
+     "c": 0.1,
+     "gamma": 0.01,
+     "g": 9.8
+    },
+    "controller": {
+     "name": "LQR R=0.01",
+     "kind": "state",
+     "K": [
+      -5.000000000000336,
+      2016.2692694036684,
+      -35.56022591355802,
+      781.0837034052059
+     ],
+     "kr": -5.000000000000337
+    },
+    "x0": [
+     0,
+     0.2617993877991494,
+     0,
+     0
+    ],
+    "horizon_s": 20.0,
+    "solver": {
+     "method": "DOP853",
+     "rtol": 1e-09,
+     "atol": 1e-11,
+     "max_step": 0.05,
+     "output_step": 0.01
+    }
+   }
+  }
+ ],
+ "stored_run_ids": [],
+ "datasets": []
+}
