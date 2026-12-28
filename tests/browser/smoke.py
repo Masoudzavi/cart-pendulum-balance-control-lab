@@ -213,6 +213,9 @@ def new_features(browser, base):
     expect(after != before and "-3" in after, f"moving a pole did not change the gain table: {after[:80]}")
 
     page.goto(base + "learn/12-nonminimum.html", wait_until="networkidle")
+    page.locator("#xp-geometry-r").focus()
+    page.keyboard.press("Home")  # r = 0, the cart itself
+    page.wait_for_timeout(500)
     drawn = page.evaluate("[...document.querySelectorAll('#xp-geometry svg text')].map((t) => t.textContent)")
     expect(all(label in drawn for label in ("p 2.68", "p 0.00111", "z 2.09")), f"frequency labels missing: {drawn[:30]}")
     clipped = page.evaluate("""() => [...document.querySelectorAll('#xp-geometry svg')].flatMap((s) => {
