@@ -1,9 +1,12 @@
 """Opens every built page in a real browser at three widths and both themes.
 
-Needs Playwright (pip install playwright) and an installed Edge or Chrome; it downloads no browser.
+Needs Playwright (pip install playwright) and an installed Edge or Chrome; set SITE_BROWSER=firefox to use
+Playwright's Firefox instead (python -m playwright install firefox).
 Usage: python tests/browser/smoke.py [screenshot-folder]
 """
 import functools
+import json
+import os
 import sys
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -40,10 +43,14 @@ def main(shots: Path | None):
     pages = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html"))
     problems, visits = [], 0
     with sync_playwright() as play:
-        try:
-            browser = play.chromium.launch(channel="msedge")
-        except Exception:
-            browser = play.chromium.launch(channel="chrome")
+        if os.environ.get("SITE_BROWSER") == "firefox":
+            browser = play.firefox.launch()
+        else:
+            try:
+                browser = play.chromium.launch(channel="msedge")
+            except Exception:
+                browser = play.chromium.launch(channel="chrome")
+        print(f"{browser.browser_type.name} {browser.version}")
         for width in WIDTHS:
             for theme in ("dark", "light"):
                 context = browser.new_context(viewport={"width": width, "height": 900}, color_scheme=theme)
@@ -73,6 +80,8 @@ def main(shots: Path | None):
                         page.screenshot(path=shots / f"{name.replace('/', '-')[:-5]}-{width}-{theme}.png", full_page=True)
                 context.close()
         problems += interactions(browser, base)
+        problems += new_features(browser, base)
+        problems += downloads(browser, base, pages)
         browser.close()
     server.shutdown()
     for problem in problems[:60]:
@@ -152,6 +161,105 @@ def interactions(browser, base):
         zoomed.goto(base + name, wait_until="networkidle")
         over = zoomed.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         expect(over <= 0, f"{name} overflows by {over} px at 200 % zoom")
+    return problems
+
+
+def new_features(browser, base):
+    problems = []
+    page = browser.new_page(viewport={"width": 1280, "height": 900})
+    page.on("pageerror", lambda e: problems.append(f"new features: {e}"))
+
+    def expect(condition, message):
+        if not condition:
+            problems.append(f"new features: {message}")
+
+    page.goto(base + "labs/mechanics.html", wait_until="networkidle")
+    push = page.locator("#xp-pushing")
+    readout = lambda: push.locator(".readout").inner_text()
+    start = readout()
+    push.get_by_role("button", name="Step 0.1 s, push right").click()
+    expect("t 0.1 s" in readout() and "F 150 N" in readout(), f"step button: {readout()}")
+    push.get_by_role("button", name="Stop and reset").click()
+    expect(readout() == start, "reset after stepping")
+    push.get_by_role("button", name="Start", exact=True).click()
+    hold = push.get_by_role("button", name="Hold to push right", exact=False)
+    hold.focus()
+    page.keyboard.down("Space")
+    page.wait_for_timeout(600)
+    expect("F 150 N" in readout() and hold.get_attribute("aria-pressed") == "true", f"holding Space: {readout()}")
+    page.keyboard.up("Space")
+    page.wait_for_timeout(200)
+    expect("F 0 N" in readout(), f"release: {readout()}")
+    box = hold.bounding_box()
+    page.mouse.move(box["x"] + 10, box["y"] + 10)
+    page.mouse.down()
+    page.wait_for_timeout(300)
+    expect("F 150 N" in readout(), "holding the pointer")
+    page.mouse.up()
+    charts = page.locator("#xp-mechanics .chart figcaption").all_inner_texts()
+    expect(sum("split into modes" in c for c in charts) == 2, f"mode overlay missing: {charts}")
+
+    page.goto(base + "learn/02-dynamics.html", wait_until="networkidle")
+    diagram = page.locator("#xp-equilibrium")
+    for name, words in (("Upright", "unstable equilibrium"), ("Hanging", "stable equilibrium"), ("Horizontal", "not an equilibrium")):
+        diagram.get_by_role("button", name=name, exact=True).click()
+        expect(words in diagram.locator("p[role=status]").inner_text(), f"equilibrium {name}")
+
+    page.goto(base + "labs/limits.html", wait_until="networkidle")
+    sweep = page.locator("[data-sweep-for]")
+    expect(sweep.locator("tbody button").count() == 100, "100 cells per controller")
+    seen = 0
+    for name in ("PP", "LQR R=0.01", "LQR R=0.1"):
+        sweep.locator("select").select_option(name)
+        seen += sweep.locator("tbody button").count()
+    expect(seen == 300, f"{seen} sweep cells")
+    first = sweep.locator("tbody button").first
+    first.focus()
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("ArrowRight")
+    expect("9 degrees, 40 newtons" in page.evaluate("document.activeElement.getAttribute('aria-label')"), "arrow keys in the sweep grid")
+    page.keyboard.press("Enter")
+    detail = sweep.locator("[role=status]").inner_text()
+    expect("9°, 40 N" in detail and "Terminal time" in detail, f"sweep detail: {detail}")
+    sweep.get_by_role("button", name="Run this case", exact=False).click()
+    page.wait_for_timeout(300)
+    xp = page.locator("#xp-limits")
+    expect([xp.locator(f"#xp-limits-{k}").input_value() for k in ("theta", "cap", "first")] == ["9", "40", "LQR R=0.1"], "sweep cell did not load")
+    page.close()
+    return problems
+
+
+def downloads(browser, base, pages):
+    """Every JSON and CSV button of every experiment: complete, consistent with each other, exact at the end."""
+    problems, count = [], 0
+    page = browser.new_page(viewport={"width": 1280, "height": 900}, accept_downloads=True)
+    for name in pages:
+        page.goto(base + name, wait_until="networkidle")
+        buttons = page.locator(".xp .stage-buttons button", has_text="JSON:")
+        for index in range(buttons.count()):
+            files = []
+            for button in (buttons.nth(index), buttons.nth(index).locator("xpath=following-sibling::button[1]")):
+                with page.expect_download() as info:
+                    button.click()
+                files.append(Path(info.value.path()).read_text(encoding="utf-8"))
+                count += 1
+            data = json.loads(files[0])
+            rows = files[1].strip().splitlines()[2:]
+            last = [float(v) for v in rows[-1].split(",")]
+            end = data["trace"][-1]
+            ok = (
+                {"run_id", "plant", "controller", "options", "solver", "terminal", "metrics", "trace"} <= data.keys()
+                and len(rows) == len(data["trace"])
+                and data["terminal"]["t_s"] == end["t"] == last[0]
+                and last[1:5] == end["x"]
+                and data["metrics"]["end_s"] == end["t"]
+                and data["metrics"]["final_state"] == end["x"]
+                and data["run_id"] in files[1].splitlines()[0]
+            )
+            if not ok:
+                problems.append(f"download: {name} #{index}")
+    page.close()
+    print(f"{count} downloaded files checked")
     return problems
 
 

@@ -59,3 +59,11 @@ test('the browser reproduces the outcome and stop time of all 300 stored sweep r
   }
   assert.deepEqual(wrong, []);
 });
+
+test('neighbouring axis ticks never share a label', async () => {
+  const { ticks, tickLabel } = await import('../../site/assets/js/charts.js');
+  for (const [lo, hi] of [[782.3, 782.9], [-0.004, 0.004], [0, 70], [-175, 25], [0, 0.35]]) {
+    const marks = ticks(lo, hi, 5), labels = marks.map((v) => tickLabel(v, marks[1] - marks[0]));
+    assert.equal(new Set(labels).size, labels.length, labels.join(' '));
+  }
+});

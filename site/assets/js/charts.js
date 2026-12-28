@@ -21,6 +21,9 @@ export function ticks(lo, hi, n = 5) {
   return out;
 }
 
+// Tick labels take their decimals from the spacing, so neighbouring ticks never read the same.
+export const tickLabel = (v, step) => (step > 0 && step < 1e4 && Math.abs(v) < 1e6 && step >= 1e-6 ? v.toFixed(Math.max(0, Math.ceil(-Math.log10(step) - 1e-9))) : format(v));
+
 export const format = (v) => {
   if (!Number.isFinite(v)) return '–';
   const a = Math.abs(v);
@@ -80,9 +83,10 @@ export function chart(host, spec) {
     svg('line', { x1: x, x2: x, y1: M.t, y2: H - M.b, ...grid }, root);
     svg('text', { x, y: H - M.b + 17, 'text-anchor': 'middle', ...text }, root, format(spec.logX ? 10 ** v : v));
   }
-  for (const v of ticks(y0, y1, 5)) {
+  const marks = ticks(y0, y1, 5);
+  for (const v of marks) {
     svg('line', { x1: M.l, x2: W - M.r, y1: sy(v), y2: sy(v), ...grid, 'stroke-width': v === 0 ? 2 : 1 }, root);
-    svg('text', { x: M.l - 7, y: sy(v) + 4, 'text-anchor': 'end', ...text }, root, format(v));
+    svg('text', { x: M.l - 7, y: sy(v) + 4, 'text-anchor': 'end', ...text }, root, tickLabel(v, marks[1] - marks[0]));
   }
   svg('text', { x: (M.l + W - M.r) / 2, y: H - 6, 'text-anchor': 'middle', ...text }, root, spec.x);
   svg('text', { transform: `translate(14 ${(M.t + H - M.b) / 2}) rotate(-90)`, 'text-anchor': 'middle', ...text }, root, spec.y);

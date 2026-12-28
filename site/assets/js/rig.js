@@ -7,15 +7,19 @@ export function rig(host, { extent, rail = null, target = 0, color = 'a', label 
   const narrow = matchMedia('(max-width: 520px)').matches;
   const W = narrow ? 380 : 640;
   const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'rig', role: 'img', 'aria-label': label }, host);
-  const sx = (p) => W / 2 + (p / extent) * (W / 2 - 66);
+  const sx = (p) => W / 2 + (p / extent) * (W / 2 - 60);
   svg('line', { x1: 10, x2: W - 10, y1: FLOOR + 14, y2: FLOOR + 14, stroke: 'var(--control)', 'stroke-width': 2 }, root);
   const step = (extent > 12 ? 10 : extent > 4 ? 2 : 0.5) * (narrow ? 2 : 1);
   for (let v = -Math.floor(extent / step) * step; v <= extent + 1e-9; v += step) {
     svg('line', { x1: sx(v), x2: sx(v), y1: FLOOR + 14, y2: FLOOR + 19, stroke: 'var(--control)' }, root);
     svg('text', { x: sx(v), y: H - 2, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-size': 11 }, root, `${Number(v.toFixed(1))} m`);
   }
+  // the limit applies to the centre of the cart (the pivot): the run ends when it reaches this line
   if (rail !== null) {
-    for (const end of [-rail, rail]) svg('rect', { x: sx(end) + Math.sign(end) * 31 - 3, y: FLOOR - 22, width: 6, height: 36, fill: 'var(--bad)' }, root);
+    for (const end of [-rail, rail]) {
+      svg('line', { x1: sx(end), x2: sx(end), y1: FLOOR - 52, y2: FLOOR + 14, stroke: 'var(--bad)', 'stroke-width': 2, 'stroke-dasharray': '6 3' }, root);
+      svg('text', { x: sx(end), y: FLOOR - 57, 'text-anchor': 'middle', fill: 'var(--bad)', 'font-size': 11 }, root, 'limit');
+    }
   }
   svg('line', { x1: sx(target), x2: sx(target), y1: 12, y2: FLOOR + 14, stroke: 'var(--ok)', 'stroke-dasharray': '4 5' }, root);
   const offView = svg('text', { x: W / 2, y: 16, 'text-anchor': 'middle', fill: 'var(--bad)', 'font-size': 13 }, root);
