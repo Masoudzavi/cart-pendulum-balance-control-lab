@@ -1,5 +1,6 @@
 // What each experiment computes. No page access here, so that tests can run every control headless.
 import { energy, derived, rhs } from './engine/model.js';
+import { evaluate } from './engine/metrics.js';
 import { deg, toDeg, execute, series } from './run.js';
 import { format } from './charts.js';
 
@@ -52,7 +53,9 @@ function workAndLoss(run, plant) {
 
 // Open-loop runs: a constant force is state feedback with zero gain.
 function openLoop(design, label, force, options) {
-  return execute(design, 'Constant force', options, label, { name: 'Constant force', kind: 'state', K: [0, 0, 0, 0], kr: 1 });
+  const run = execute(design, 'Constant force', options, label, { name: 'Constant force', kind: 'state', K: [0, 0, 0, 0], kr: 1 });
+  // here 'reference' carries the force, so it must not be scored as a position target
+  return { ...run, metrics: evaluate(design, { ...run, reference: 0 }, options.pulse ?? null) };
 }
 
 const polePoints = (poles) => poles.map(([re, im]) => [re, im]);

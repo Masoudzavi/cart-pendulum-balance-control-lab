@@ -17,7 +17,14 @@ from cartpendulum import export  # noqa: E402
 DATA = ROOT / "site" / "data"
 
 
+def summary(trace):
+    """First, last, lowest and highest value of each column. Thinning keeps all four."""
+    return {k: [v[0], v[-1], min(v), max(v)] for k, v in trace.items()}
+
+
 def differences(a, b, where="", rel=1e-4, absolute=1e-6):
+    if where.endswith("/trace") and isinstance(a, dict) and isinstance(b, dict):
+        a, b = summary(a), summary(b)
     if isinstance(a, dict) and isinstance(b, dict):
         if a.keys() != b.keys():
             return [f"{where}: keys differ"]

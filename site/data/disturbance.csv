@@ -1,13 +1,13 @@
 label,run_id,tier,status,reason,end_s,peak_force_N,peak_command_N,rms_force_N,max_cart_m,max_angle_deg,saturation_fraction,rise_10_90_s,settling_2pct_s,overshoot_pct,min_position_m,recovered,recovery_after_s
-PP | 20 N push,0c26ae7af7a1,X,rail limit,rail limit,5.589353,45.28883,45.28883,25.66315,2.5,2.548711,0.0,,,,-2.5,False,
-PP | 50 N push,49d27560ff20,X,rail limit,rail limit,3.827749,113.855,113.855,73.01577,2.5,6.406169,0.0,,,,-2.5,False,
-PP | 100 N push,a86c6521a331,X,angle limit,angle limit,3.241854,200.0,626.8035,143.4493,2.100905,30.0,0.4108309,,,,-2.100905,False,
-PP | 150 N push,f77feb355ded,X,angle limit,angle limit,2.306838,200.0,628.7557,125.7686,0.3898998,30.0,0.3280845,,,,0.0,False,
-LQR R=0.01 | 20 N push,87b6fc45e892,X,recovered,horizon,70.0,29.83664,29.83664,2.271334,0.208715,0.5309862,0.0,,,,-0.208715,True,17.06
-LQR R=0.01 | 50 N push,b448d8dc4978,X,recovered,horizon,70.0,74.59082,74.59082,5.67896,0.5220048,1.327523,0.0,,,,-0.5220048,True,18.74
-LQR R=0.01 | 100 N push,276c3edf2256,X,recovered,horizon,70.0,149.1761,149.1761,11.36239,1.045563,2.655454,0.0,,,,-1.045563,True,29.92
-LQR R=0.01 | 150 N push,59a631a608cd,X,recovered,horizon,70.0,200.0,232.279,17.10082,1.627268,4.103628,0.002285714,,,,-1.627268,True,32.28
-LQR R=0.1 | 20 N push,feafa6203323,X,recovered,horizon,70.0,29.71697,29.71697,2.270861,0.3787382,0.5597935,0.0,,,,-0.3787382,True,31.21
-LQR R=0.1 | 50 N push,edf2fa989963,X,recovered,horizon,70.0,74.29114,74.29114,5.677835,0.9472795,1.39955,0.0,,,,-0.9472795,True,53.01
-LQR R=0.1 | 100 N push,890a635be2da,X,recovered,horizon,70.0,148.5731,148.5731,11.36054,1.897663,2.799578,0.0,,,,-1.897663,True,58.31
-LQR R=0.1 | 150 N push,474bb19c6dd0,X,rail limit,rail limit,6.634139,200.0,230.0943,55.23909,2.5,4.313778,0.02261032,,,,-2.5,False,
+PP | 20 N push,987e13b16a62,X,rail limit,rail limit,5.589353,45.28883,45.28883,25.66315,2.5,2.548711,0.0,,,,-2.5,False,
+PP | 50 N push,29bb4e447805,X,rail limit,rail limit,3.827749,113.855,113.855,73.01577,2.5,6.406169,0.0,,,,-2.5,False,
+PP | 100 N push,c52d916d6a1a,X,angle limit,angle limit,3.241854,200.0,626.8035,143.4493,2.100905,30.0,0.4108309,,,,-2.100905,False,
+PP | 150 N push,a7304a3cf4d4,X,angle limit,angle limit,2.306838,200.0,628.7557,125.7686,0.3898998,30.0,0.3280845,,,,0.0,False,
+LQR R=0.01 | 20 N push,2c3b4d912651,X,recovered,horizon,70.0,29.83664,29.83664,2.271334,0.208715,0.5309862,0.0,,,,-0.208715,True,17.06
+LQR R=0.01 | 50 N push,92369ade68fb,X,recovered,horizon,70.0,74.59082,74.59082,5.67896,0.5220048,1.327523,0.0,,,,-0.5220048,True,18.74
+LQR R=0.01 | 100 N push,961b803664aa,X,recovered,horizon,70.0,149.1761,149.1761,11.36239,1.045563,2.655454,0.0,,,,-1.045563,True,29.92
+LQR R=0.01 | 150 N push,1e62b238c43a,X,recovered,horizon,70.0,200.0,232.279,17.10082,1.627268,4.103628,0.002285714,,,,-1.627268,True,32.28
+LQR R=0.1 | 20 N push,034269e11653,X,recovered,horizon,70.0,29.71697,29.71697,2.270861,0.3787382,0.5597935,0.0,,,,-0.3787382,True,31.21
+LQR R=0.1 | 50 N push,9ea3739e5b9b,X,recovered,horizon,70.0,74.29114,74.29114,5.677835,0.9472795,1.39955,0.0,,,,-0.9472795,True,53.01
+LQR R=0.1 | 100 N push,beebc121def0,X,recovered,horizon,70.0,148.5731,148.5731,11.36054,1.897663,2.799578,0.0,,,,-1.897663,True,58.31
+LQR R=0.1 | 150 N push,b22ddf13d4ff,X,rail limit,rail limit,6.634139,200.0,230.0943,55.23909,2.5,4.313778,0.02261032,,,,-2.5,False,

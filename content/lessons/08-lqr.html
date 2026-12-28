@@ -16,7 +16,7 @@ $$J=\int_0^\infty\left(x^\top Qx+RF^2\right)dt,\qquad A^\top P+PA-PBR^{-1}B^\top
 <h2>Experiment</h2>
 <div id="xp-comparison" data-experiment="comparison"></div>
 <h2>What it shows, and what it does not</h2>
-<p>LQR is optimal for its own cost and linear model, not "better" in general. $\int F^2dt$ measures effort in that cost; it is not the mechanical work, which is $\int Fv\,dt$. A lighter penalty also places a fast pole near the mirror image of the unstable one.</p>
+<p>LQR is optimal for its own cost and linear model, not "better" in general. $\int F^2dt$ measures effort in that cost; it is not the mechanical work, which is $\int Fv\,dt$. All four designs keep a pair of fast poles near $-2.68$, the mirror image of the unstable one; the penalty mainly moves the slow pair.</p>
 <h2>Exercise</h2>
 <p>Why does even a very large $R$ not give a very small closed-loop fast pole?</p>
 <details><summary>Show answer</summary><p>The unstable pole must be moved into the left half-plane. With expensive control, LQR puts it at its mirror image, about $-2.68$: stabilising has a minimum price.</p></details>

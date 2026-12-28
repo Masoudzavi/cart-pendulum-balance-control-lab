@@ -20,4 +20,14 @@ python -m http.server --directory site
 - [Development and checks](docs/DEVELOPMENT.md)
 - [References](docs/REFERENCES.md)
 
+## Known limitations
+
+- Simulation only: nothing is verified on hardware or in MATLAB.
+- Only the figures that show stored runs list run identifiers; the others are computed directly from the
+  model, and no figure cites its source equation.
+- The mechanics lab has no eigenmode overlay and no hold-to-push buttons (lesson 1 has them).
+- Lesson 2 has no clickable diagram of the equilibrium positions.
+- The 300-case limit sweep can be downloaded but is not shown on a page.
+- Checked in Edge only; not in Firefox, Safari, on a phone or with a screen reader.
+
 No licence has been chosen yet.

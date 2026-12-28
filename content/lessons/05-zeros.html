@@ -1,10 +1,10 @@
 <!--
 title: Transfer functions and zeros
-question: Why does the cart first move the wrong way?
+question: Why must a balanced cart first move the wrong way?
 lab: linear
 -->
 <h2>Predict</h2>
-<p>A constant force to the right is applied to the upright system. Where is the cart after half a second, and after one and a half?</p>
+<p>First, push the upright system to the right with a constant force and no controller: does the cart ever go left? Second, ask a controller that keeps the pole up to move the cart 1 m to the right: which way does it go first?</p>
 <h2>The idea</h2>
 <p>A transfer function describes one input and one output. Its <strong>poles</strong> are how the system moves by itself. Its <strong>zeros</strong> are properties of that particular pair: input signals that the output does not show.</p>
 <figure><img class="only-dark" src="../assets/figures/fig06-dark.svg" alt="Pole-zero plots for cart position and pole angle"><img class="only-light" src="../assets/figures/fig06-light.svg" alt="Pole-zero plots for cart position and pole angle"><figcaption>The position output keeps four poles and has two real zeros; the angle output loses the pole at the origin.</figcaption></figure>
@@ -16,7 +16,8 @@ $$D(s)=(M_ts^2+cs)(J_ts^2+\gamma s-hg)-h^2s^4$$
 <p>Switch between outputs, then look at the step response and at what the original matrix would have predicted.</p>
 <div id="xp-structure" data-experiment="structure"></div>
 <h2>What it shows, and what it does not</h2>
-<p>A right-half-plane zero means the output first moves away from where it ends up going, and it limits how fast any stabilising loop can move that output. These transfer functions describe an unstable linear model, so a long step response has no physical meaning.</p>
+<p>With no controller the force step only ever moves the cart to the right: the unstable pole dominates and the pole falls. The wrong-way motion appears once a loop keeps the pole up. The right-half-plane zero stays in that closed loop, so a commanded move to the right starts to the left, and it limits how fast any stabilising loop can move the cart. These transfer functions describe an unstable linear model, so a long open-loop step has no physical meaning.</p>
+<figure><img class="only-dark" src="../assets/figures/fig08-dark.svg" alt="Closed loop: the cart first moves left to travel right"><img class="only-light" src="../assets/figures/fig08-light.svg" alt="Closed loop: the cart first moves left to travel right"><figcaption>With a stabilising loop: to move right, the cart first goes left.</figcaption></figure>
 <h2>Exercise</h2>
 <p>Why can a controller not cancel the right-half-plane zero with a matching pole?</p>
 <details><summary>Show answer</summary><p>The controller would need an unstable pole that the output no longer shows. The signal between controller and plant would grow without limit while the measured position looked fine.</p></details>

@@ -10,7 +10,7 @@ lab: limits
 <figure><img class="only-dark" src="../assets/figures/fig12-dark.svg" alt="Outcome of the constraint cases by angle and force limit"><img class="only-light" src="../assets/figures/fig12-light.svg" alt="Outcome of the constraint cases by angle and force limit"><figcaption>{{stress.count}} runs: three angles, four limits, three designs.</figcaption></figure>
 <h2>The mathematics</h2>
 <p>The applied force is $F=\min(\max(u,-F_{max}),F_{max})$ with $u=-Kx$, on the exact equations. A run stops when $|p|$ reaches the rail or $|\theta|$ reaches 30°.</p>
-<p>A necessary condition is simple. From rest at $\theta_0$, the pole's angular acceleration can only be turned around if $|F|>(M+m)g\tan\theta_0$: {{reversal.2}} N at 2°, {{reversal.5}} N at 5°, {{reversal.10}} N at 10°. Below that, no controller helps.</p>
+<p>A necessary condition is simple. From rest at $\theta_0$, the fall can only be turned around before the 30° boundary if the force can exceed about $(M+m)g\tan\theta_0$: {{reversal.2}} N at 2°, {{reversal.5}} N at 5°, {{reversal.10}} N at 10°. Below that, no controller helps.</p>
 <h2>Experiment</h2>
 <p>Try the rail case with more force, then with a longer rail.</p>
 <div id="xp-limits" data-experiment="limits"></div>

@@ -109,8 +109,8 @@ def shell(path: str, title: str, description: str, body: str, math: bool) -> str
     depth = path.count("/")
     root = "../" * depth
     section = path.split("/")[0]
-    nav = "".join(
-        f'<a href="{root}{key}/index.html"{" aria-current=\"page\"" if key == section else ""}>{label}</a>' for key, label in NAV)
+    current = ' aria-current="page"'
+    nav = "".join(f'<a href="{root}{key}/index.html"{current if key == section else ""}>{label}</a>' for key, label in NAV)
     katex = f'<link rel="stylesheet" href="{root}assets/vendor/katex/katex.min.css">\n' if math else ""
     scripted = "data-experiment" in body
     module = f'<script type="module" src="{root}assets/js/page.js"></script>\n' if scripted else ""
@@ -188,7 +188,7 @@ def lab_pages():
             blocks.append(f'<h2>{label}</h2>\n<div id="xp-{name}" data-experiment="{name}"></div>{extra}')
         pages[f"labs/{key}.html"] = (title, summary, f'<p class="crumbs"><a href="index.html">Labs</a> / {title}</p>\n<h1>{title}</h1>\n{intro}\n' + "\n".join(blocks))
     pages["labs/index.html"] = ("Labs", "Seven laboratories running the model in your browser.",
-                                f'<h1>Seven laboratories</h1><p class="lede">The model runs in your browser. Every run has an identifier and can be downloaded with its configuration.</p><div class="grid">{"".join(cards)}</div>')
+                                f'<h1>Seven laboratories</h1><p class="lede">The model runs in your browser. Every run has an identifier and can be downloaded with its configuration.</p><h2>Choose a question</h2><div class="grid">{"".join(cards)}</div>')
     return pages
 
 

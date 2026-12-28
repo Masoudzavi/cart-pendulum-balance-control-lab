@@ -49,3 +49,14 @@ test('the frequency response agrees with a direct evaluation at one point', () =
   const { mag, phase } = bode([1], [1, 1], 0, 0, 2);
   assert.ok(Math.abs(mag[0][1] + 10 * Math.log10(2)) < 1e-9 && Math.abs(phase[0][1] + 45) < 1e-9);
 });
+
+test('a downloaded run names its plant, solver and models, and open-loop forces are not scored as targets', () => {
+  const [historical] = experiments.structure.run({ ...defaults('structure'), output: 'historical position' }, data).runs;
+  const [corrected] = experiments.structure.run(defaults('structure'), data).runs;
+  assert.ok(historical.config.plant.M && historical.config.solver.max_step_s && historical.config.linear_model.A);
+  assert.notEqual(historical.id, corrected.id);
+  assert.equal(corrected.metrics.settling_2pct_s, null);
+  assert.equal(corrected.metrics.overshoot_pct, null);
+  const [observed] = experiments.estimator.run(defaults('estimator'), data).runs;
+  assert.ok(observed.config.observer_design.L.length);
+});

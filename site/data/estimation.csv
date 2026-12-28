@@ -1,7 +1,7 @@
 label,run_id,tier,status,reason,end_s,peak_force_N,peak_command_N,rms_force_N,max_cart_m,max_angle_deg,saturation_fraction,rise_10_90_s,settling_2pct_s,overshoot_pct,min_position_m,recovered,recovery_after_s
-measured state,a2b9fdb20379,X,recovered,horizon,70.0,66.16412,66.16412,3.307643,0.9409515,2.0,0.0,,,,-0.9409515,True,
-"observer, no noise",67363625069a,X,recovered,horizon,70.0,103.8441,103.8441,5.698834,0.18998,2.004108,0.0,,,,-0.18998,True,
-"observer, sensor noise",f720ddde12a9,X,not recovered by horizon,horizon,70.0,106.0632,106.0632,6.344442,0.1884248,2.004319,0.0,,,,-0.1884248,False,
-"observer, noise, pendulum mass +20 %",bacae73b348f,X,not recovered by horizon,horizon,70.0,106.3393,106.3393,6.295114,0.1918364,2.006478,0.0,,,,-0.1918364,False,
-"position sensor only, no noise",36c2ee761167,X,recovered,horizon,70.0,91.3574,91.3574,6.987056,0.3289526,2.230637,0.0,,,,-0.3289526,True,
-"position sensor only, noise",7f0ce0630b69,X,not recovered by horizon,horizon,70.0,173.1102,173.1102,36.79433,0.3287074,2.147216,0.0,,,,-0.3287074,False,
+measured state,3664d9bdaeea,X,recovered,horizon,70.0,66.16412,66.16412,3.307643,0.9409515,2.0,0.0,,,,-0.9409515,True,
+"observer, no noise",599a2dce40b2,X,recovered,horizon,70.0,103.8441,103.8441,5.698834,0.18998,2.004108,0.0,,,,-0.18998,True,
+"observer, sensor noise",0f490d568604,X,not recovered by horizon,horizon,70.0,106.0632,106.0632,6.344442,0.1884248,2.004319,0.0,,,,-0.1884248,False,
+"observer, noise, pendulum mass +20 %",b53f2da75abf,X,not recovered by horizon,horizon,70.0,106.3393,106.3393,6.295114,0.1918364,2.006478,0.0,,,,-0.1918364,False,
+"position sensor only, no noise",86bbd811998c,X,recovered,horizon,70.0,91.3574,91.3574,6.987056,0.3289526,2.230637,0.0,,,,-0.3289526,True,
+"position sensor only, noise",9672b90b660d,X,not recovered by horizon,horizon,70.0,173.1102,173.1102,36.79433,0.3287074,2.147216,0.0,,,,-0.3287074,False,

@@ -56,8 +56,23 @@ def execute(name: str, options: dict, tier: str = "N", plant_factors: dict | Non
     }
     if observer is not None:
         config["observer"] = {"sensors": list(observer.sensors), "poles_s": list(observer.poles)}
-    run_id = hashlib.sha256(json.dumps(config, sort_keys=True, default=float).encode()).hexdigest()[:12]
+    run_id = run_id_of(config)
     return trace, {"run_id": run_id, **config, "metrics": metrics.evaluate(trace, pulse)}
+
+
+def run_id_of(config: dict) -> str:
+    """Hash of the configuration at 8 significant digits, so that another platform's last bits give the same id."""
+
+    def rounded(value):
+        if isinstance(value, dict):
+            return {k: rounded(v) for k, v in value.items()}
+        if isinstance(value, (list, tuple, np.ndarray)):
+            return [rounded(v) for v in value]
+        if isinstance(value, np.generic):
+            value = value.item()
+        return float(f"{value:.8g}") if isinstance(value, float) else value
+
+    return hashlib.sha256(json.dumps(rounded(config), sort_keys=True).encode()).hexdigest()[:12]
 
 
 def _radians(deg):
@@ -91,7 +106,7 @@ def _historical_step(name, A, B, options):
     config = {"tier": "H", "model_version": MODEL_VERSION, "metrics_version": METRICS_VERSION, "plant": nominal().as_dict(),
               "controller": law.as_dict(), "options": {**options, "dynamics": "historical linear matrix"},
               "solver": {"method": "exact zero-input discretisation", "output_step": step}}
-    run_id = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()[:12]
+    run_id = run_id_of(config)
     return trace, {"run_id": run_id, **config, "metrics": metrics.evaluate(trace)}
 
 

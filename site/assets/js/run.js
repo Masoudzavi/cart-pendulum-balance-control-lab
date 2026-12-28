@@ -14,7 +14,13 @@ export function runId(config) {
 
 export function execute(design, name, options, label = name, controller = design.controllers[name]) {
   const result = simulate(design, controller, options);
-  const config = { engine: 'browser fixed-step RK4', model_version: '1.0', controller, options };
+  const config = {
+    engine: 'browser fixed-step RK4', model_version: '1.0', controller, options,
+    plant: options.plant ?? design.plant,
+    solver: { output_step_s: options.outputStep ?? 0.01, max_step_s: options.maxStep ?? 0.01 },
+    ...(options.dynamics === 'linear' ? { linear_model: { A: design.A, B: design.B } } : {}),
+    ...(options.observer ? { observer_design: design.observer } : {}),
+  };
   return { label, ...result, config, id: runId(config), metrics: evaluate(design, result, options.pulse ?? null) };
 }
 

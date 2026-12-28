@@ -9,6 +9,7 @@ from cartpendulum.config import ROOT
 
 FORBIDDEN = (".mlx", ".mat", ".docx", ".doc", ".pdf", ".zip", ".jpg", ".jpeg", ".pptx", ".xlsx")
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com)[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+ALLOWED = {"noreply" + "@" + "github.com"}  # GitHub's committer address for merges made on the web
 USER_PATH = re.compile(r"[A-Za-z]:(\\|/){1,4}Users(\\|/)|(?<![A-Za-z0-9_])/(home|Users|c/Users)/[A-Za-z]")
 SECRET = re.compile(r"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY")
 
@@ -31,7 +32,7 @@ def test_no_private_file_types_were_ever_committed():
 
 @pytest.mark.parametrize("pattern", [EMAIL, USER_PATH, SECRET], ids=["email", "user path", "secret"])
 def test_tracked_text_and_log_are_clean(pattern):
-    assert [name for name, text in texts() if pattern.search(text)] == []
+    assert [name for name, text in texts() if any(m.group(0) not in ALLOWED for m in pattern.finditer(text))] == []
 
 
 def test_the_patterns_do_catch_what_they_claim():
@@ -44,7 +45,7 @@ def test_commits_use_the_noreply_address_without_co_authors():
     log = git("log", "--all", "--format=%ae%x09%ce%x09%B%x00")
     for record in filter(str.strip, log.split("\0")):
         author, committer, message = record.strip().split("\t", 2)
-        assert author.endswith("@users.noreply.github.com") and committer.endswith("@users.noreply.github.com")
+        assert author.endswith("@users.noreply.github.com") and (committer.endswith("@users.noreply.github.com") or committer == "noreply@github.com")
         assert "co-authored-by" not in message.lower()
 
 

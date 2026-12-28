@@ -108,3 +108,23 @@ def test_transfer_functions_shown_in_the_labs_match_the_state_space_model():
             tf = data["tf"][name]
             assert np.polyval(tf["num"], s) / np.polyval(tf["den"], s) == pytest.approx(response[index], rel=1e-9)
     assert data["sensors"]["angle"]["rank"] == 3 and data["sensors"]["position"]["rank"] == 4
+
+
+def test_run_id_ignores_the_last_bits_of_a_number():
+    config = {"K": [1.2345678912345, -986.73812345678], "name": "PP"}
+    nudged = {"K": [v * (1 + 1e-13) for v in config["K"]], "name": "PP"}
+    assert E.run_id_of(config) == E.run_id_of(nudged)
+    assert E.run_id_of(config) != E.run_id_of({**config, "K": [1.2346, -986.73812345678]})
+
+
+def test_the_claims_about_first_motion():
+    """No wrong way without a controller; wrong way with one; gone for a point above 2.25 m."""
+    Ad, Bd = linear.discretize(A, B, 0.01)
+    x = np.zeros(4)
+    for _ in range(2000):
+        x = Ad @ x + Bd * 10.0
+        assert x[0] >= 0
+    K = np.array(E.design()["LQR R=0.01"].K)
+    trace = simulate(E.design()["LQR R=0.01"], reference=1.0, horizon=15, dynamics="linear")
+    assert trace.x[:, 0].min() < -1e-3 and K[0] < 0
+    assert (trace.x[:, 0] - 2.5 * trace.x[:, 1]).min() >= -1e-12
