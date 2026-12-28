@@ -1,10 +1,32 @@
-# Before publication
+# Publication checklist
 
-Each item needs the author's decision or an action not yet taken.
+State on 28 December 2026. Nothing has been pushed or published; the repository has no remote.
 
-- [ ] Choose licences for code and for text and figures; add `LICENSE` files.
-- [ ] Confirm the year quoted for the original study and the right to publish a rebuild of it.
-- [ ] Push to a private repository and get the CI matrix green.
-- [ ] Set the identifier-scan secret, and run the scan over the full history.
-- [ ] Review the site by hand with a screen reader and on a real phone.
-- [ ] Approve visibility, Pages and the release; then add the live link to the README.
+## Blockers: each needs your decision or an action that has not been authorised
+
+- [ ] **Licence.** Confirm or change the proposal in `licensing/PROPOSAL.md`, then add `LICENSE` files.
+- [ ] **Right to publish a rebuild** of the 2025 coursework study. Confirm that no course or university
+      rule forbids it.
+- [ ] **Private push and hosted CI.** The workflow is valid locally but has never run; Linux is untested.
+- [ ] **Identifier-scan secret** (`STUDENT_ID_PATTERN`) in the repository settings, if you want CI to scan.
+      Without it the test is reported as skipped.
+- [ ] **Your own read-through** of the site, lessons and reports.
+
+## Recommended before publication
+
+- [ ] Open the site on a real phone and hold the push buttons.
+- [ ] Try it with a screen reader, and in Safari if available.
+- [ ] Ask one person who is new to the subject to work through lessons 1 to 6.
+
+## Only after separate approval
+
+- [ ] Make the repository public; enable Pages (needs a Pages workflow or setting, not yet created).
+- [ ] Add the live link to the README, tag a release, update the profile.
+
+## Done
+
+- [x] Original study year verified from the source files: 2025.
+- [x] No private file, identifier, personal address or machine path in the working tree or history
+      (see the release report).
+- [x] README image captured from the site itself.
+- [x] Third-party licence texts included (`THIRD_PARTY.md`).
