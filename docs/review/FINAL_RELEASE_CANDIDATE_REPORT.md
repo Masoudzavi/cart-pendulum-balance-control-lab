@@ -134,9 +134,8 @@ went into temporary folders, removed afterwards. The project's dependencies are 
 
 ## Unresolved publication blockers
 
-1. Your confirmation of the licences (proposed: MIT for code, CC BY 4.0 for text and figures).
-2. Your right to publish a rebuild of the 2025 coursework study.
-3. Your final review.
+1. Your right to publish a rebuild of the 2025 coursework study.
+2. Your final review.
 
 ## Stored data hashes (SHA-256)
 

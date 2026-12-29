@@ -47,4 +47,7 @@ set. See [the corrections](docs/ERRATA.md) and [the development notes](docs/DEVE
 - Simulation only: nothing is verified on hardware or in MATLAB.
 - Browser checks cover Edge and Firefox on Windows; not Safari, a real phone, touch input or a screen reader.
 
-No licence has been chosen yet.
+## Licence
+
+Code: [MIT](LICENSE). Text, figures and data: [CC BY 4.0](LICENSE-content). Third-party material keeps its own
+licences: see [THIRD_PARTY.md](THIRD_PARTY.md). Details are in [licensing](docs/licensing/LICENSING.md).

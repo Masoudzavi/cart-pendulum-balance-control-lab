@@ -93,7 +93,7 @@ The three contracts that were partly met in release candidate 1 are now met:
 | Title, provenance, restrained voice, no hardware or novelty claim | Met | |
 | Original study year verified, not invented | Met | files dated September 2025 |
 | Privacy audit | Met | see the release report |
-| Licences prepared as options | Met | `docs/licensing/PROPOSAL.md`, not in effect |
+| Licences | Met | chosen by the author; `LICENSE`, `LICENSE-content` |
 | External benchmark | Met, from page text only | references were not operated |
 | Six documents | Met | `docs/review/` and `docs/PUBLICATION_CHECKLIST.md` |
 | No publication, tag, Pages or profile change | Met | private repository; pushes approved by the author |

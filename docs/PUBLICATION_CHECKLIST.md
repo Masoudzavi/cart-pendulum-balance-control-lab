@@ -4,7 +4,7 @@ State on 29 December 2026. The repository is pushed to a private GitHub reposito
 
 ## Blockers: each needs your decision or an action that has not been authorised
 
-- [ ] **Licence.** Confirm or change the proposal in `licensing/PROPOSAL.md`, then add `LICENSE` files.
+- [x] Licences chosen and added: MIT for code, CC BY 4.0 for text, figures and data (`licensing/LICENSING.md`).
 - [ ] **Right to publish a rebuild** of the 2025 coursework study. Confirm that no course or university
       rule forbids it.
 - [x] Private push and hosted CI: green on Linux and Windows, Python 3.11 and 3.12.
