@@ -33,13 +33,18 @@ CHECKS = """() => {
 }"""
 
 
+class Server(ThreadingHTTPServer):
+    # The default queue of 5 can refuse connections when a page asks for many files at once.
+    request_queue_size = 128
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
 
 def main(shots: Path | None):
-    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(SITE)))
+    server = Server(("127.0.0.1", 0), functools.partial(Quiet, directory=str(SITE)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}/"
     pages = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html"))
