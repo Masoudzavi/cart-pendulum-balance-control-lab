@@ -45,6 +45,6 @@ set. See [the corrections](docs/ERRATA.md) and [the development notes](docs/DEVE
 ## Known limitations
 
 - Simulation only: nothing is verified on hardware or in MATLAB.
-- Checked in Edge only; not in Firefox, Safari, on a phone or with a screen reader.
+- Browser checks cover Edge and Firefox on Windows; not Safari, a real phone, touch input or a screen reader.
 
 No licence has been chosen yet.

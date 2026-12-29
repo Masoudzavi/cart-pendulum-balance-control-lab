@@ -1,12 +1,14 @@
 # Stage 3 engineering review
 
-28 December 2026. Reviewed from commit `d640f7d` (end of Stage 2). The review was carried out by the same
+28 December 2026. Reviewed from commit `d640f7d` (end of Stage 2); corrective round from `910fec1`
+(release candidate 1). The review was carried out by the same
 assistant that helped build the project, with the author's direction; it is not an external review.
 
 ## Verdict
 
-The numerical results held up: no stored outcome, gain or metric was found to be wrong. What was wrong was
-mostly in statements, records and portability. All defects below are corrected. The project is ready for the
+The stored results held up: no stored outcome, gain or metric was found to be wrong. One **browser
+experiment did show a wrong outcome** (D19), found in the corrective round; release candidate 1 had it.
+Everything else was in statements, records, checks and portability. All defects below are corrected. The project is ready for the
 author's review as a private release candidate; publication still has open decisions (see
 `../PUBLICATION_CHECKLIST.md`).
 
@@ -49,6 +51,29 @@ Test names are in `tests/python`, `tests/js` or `tests/browser`. Results of the 
 
 Also corrected during the review: the new privacy rule matched its own source, and GitHub's web-merge
 committer address would have failed the author check.
+
+## Corrective round (release candidate 2)
+
+| ID | Original behaviour | Root cause | Correction | Independent evidence | Regression test |
+|---|---|---|---|---|---|
+| D19 | Lesson 13 in the browser, ±2.5 m rail and 150 N: the run passed through 90°, went on to about 116° and reported “rail limit” at 1.95 s. The Python reference stopped at 1.80 s at the decoupling singularity | the event watched \|cos θ\| − 0.001, which is positive again after a step jumps across 90°, so no sign change was seen | the signed cosine is watched, in both engines | stored Python result (1.801831 s); separate integrator in `validation/check_studies.py` | `test_a_coarse_step_cannot_jump_over_the_decoupling_singularity`; JavaScript equivalent; parity case `angle-only-capped` |
+| D20 | Equal-scale pole plots could put poles outside the drawing | the vertical range came from the horizontal spread only | both ranges contain every point at one scale | screenshot: two of four poles were missing | “an equal-scale pole plot contains every pole” |
+| D21 (was D3, completed) | `verify_data.py` compared only the first, last, lowest and highest value of each thinned signal | too weak a summary | every stored sample is compared with the fresh full-rate sample at the same instant; order, coverage, end, terminal event and metrics are checked | a trace with two samples swapped, same ends and extremes, now fails | `test_reordered_values_with_the_same_ends_and_extremes_are_rejected` and six altered-trajectory cases |
+| D22 (was D2, completed) | run identifiers rounded the whole configuration to 8 digits, so experiments differing below that shared an identifier | rounding applied to chosen values as well as computed gains | only computed gains are rounded; policy in `docs/METHOD.md` | — | `test_run_id_rounds_computed_gains_and_nothing_else`, `test_every_stored_identifier_stands_for_one_configuration` |
+
+Why the browser and stored results disagreed without any test noticing: parity cases did not include the
+clipped angle-only run. It is now one of 12.
+
+### The three lesson contracts
+
+| Lesson | Added | Check |
+|---|---|---|
+| 7 | move two pole pairs; Ackermann gain computed in the browser; requested and achieved poles, gain, tracking, settling, overshoot, peak force, mass and update-period limits, original poles alongside | gains and both limits match SciPy (`design.test.mjs`) |
+| 12 | labelled poles and zeros; frequency marks on magnitude and phase; table of marks; physical reading and limits of the open-loop curves | mark positions and half-plane flags tested; labels checked inside the drawing at phone width |
+| 13 | applied and commanded force on separate plots (commanded on a logarithmic scale), authority cos θ, cart velocity, reason and time of termination, deviation while clipped and not | `gaps.test.mjs` |
+
+Lessons 6, 8 and 12 now open with a plain-language account; the derivations of the Riccati equation and of the
+sensitivity bound, and the PBH test, are behind a “Going further” disclosure.
 
 ## The four specification gaps
 

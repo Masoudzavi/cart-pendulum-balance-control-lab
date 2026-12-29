@@ -27,7 +27,7 @@ to the repository root.
 | Disturbance, saturation, rail termination | Met | 66 runs re-integrated separately |
 | Recovery and settling definitions | Met | margins and finer-grid recomputation |
 | Feedback linearisation, singularity, internal dynamics | Met | tests; analysis in the report |
-| Python and JavaScript parity | Met | 11 reference cases and 300 sweep cases |
+| Python and JavaScript parity | Met | 12 reference cases and 300 sweep cases; D19 found and fixed |
 | Convergence and solver sensitivity | Met | tolerance and step studies |
 | Every quantitative claim supported | Partly | numbers on pages come from the data at build time; quoted numbers in `docs/` and README are tested; qualitative sentences were reviewed by hand |
 
@@ -43,10 +43,26 @@ Lesson and laboratory contracts from the design specification that are only part
 
 | Contract | Missing |
 |---|---|
-| Lesson 7: shift poles and predict effort | designs are fixed presets; poles cannot be moved |
-| Lesson 13: toggle p, θ, command and applied force | the command is not charted separately from the applied force |
-| Lesson 12: labelled poles and zero on the Bode experiment | labelled on the gallery figure, not on the interactive plot |
-| Optional Kalman, swing-up, MPC | not attempted |
+| Optional Kalman, swing-up, MPC, integral control | excluded by the author’s decision |
+
+The three contracts that were partly met in release candidate 1 are now met:
+
+| Contract | Implementation | Test |
+|---|---|---|
+| Lesson 7: shift poles and predict effort | `design.js`, “placement” experiment | `design.test.mjs`, browser check |
+| Lesson 12: labelled poles and zeros on the frequency experiment | `charts.js` marks and labels | `gaps.test.mjs`, browser check |
+| Lesson 13: command and applied force, separately | “paradox” experiment | `gaps.test.mjs`, browser check |
+
+## Corrective requirements
+
+| Requirement | Status | Evidence |
+|---|---|---|
+| Trajectory verification on reference instants, no extrapolation | Met | `src/cartpendulum/verify.py`, `tests/python/test_review.py` |
+| Reordered trajectory with equal ends and extremes rejected | Met | same |
+| Run-identifier policy documented and tested | Met | `docs/METHOD.md`, `test_studies.py`, `test_review.py` |
+| Standalone validation scripts with instructions and limits | Met | `validation/` |
+| Beginner intuition in lessons 6, 8, 12 | Met; not tried on a learner | lesson sources |
+| Real browser zoom at 200 % | Met in Edge for all pages; not done in Firefox | `smoke.py::zoomed` |
 
 ## 4. Visual and accessibility
 
@@ -56,7 +72,7 @@ Lesson and laboratory contracts from the design specification that are only part
 | Mechanical accuracy of the animation | Met | pole angle true; position to scale; cart and rod sizes symbolic (stated) |
 | Chart synchronisation | Met | one clock drives animation, cursors and the phase point |
 | Keyboard and reduced motion | Met for the tested paths | |
-| 200 % zoom | Partly | emulated by a 640 px layout on four pages |
+| 200 % zoom | Met in Edge | the browser’s own zoom setting, all 28 pages |
 | Screen reader, real phone, Safari | Not done | |
 | README hero sharp and from the real site | Met | 2560 × 1720, `scripts/capture_hero.py` |
 
@@ -68,7 +84,7 @@ Lesson and laboratory contracts from the design specification that are only part
 | Python 3.11 and Firefox | Met | local, Windows |
 | CI workflow valid | Met locally (YAML parse, actionlint) | |
 | Hosted CI, Linux | Not verifiable here | needs a private push |
-| Every JSON and CSV export | Met | stored files by `verify_data.py`; 80 browser downloads checked |
+| Every JSON and CSV export | Met | stored files by `verify_data.py`; 88 browser downloads checked |
 
 ## 6–9. Positioning, privacy, benchmark, deliverables
 

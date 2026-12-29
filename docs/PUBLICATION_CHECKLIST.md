@@ -25,8 +25,9 @@ State on 28 December 2026. Nothing has been pushed or published; the repository 
 
 ## Done
 
-- [x] Original study year verified from the source files: 2025.
+- [x] Original study year 2025, verified from the source files and confirmed by the author.
 - [x] No private file, identifier, personal address or machine path in the working tree or history
       (see the release report).
 - [x] README image captured from the site itself.
 - [x] Third-party licence texts included (`THIRD_PARTY.md`).
+- [x] Release candidate 2: lesson contracts, stronger data verification, standalone checks.

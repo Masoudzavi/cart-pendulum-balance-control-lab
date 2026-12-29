@@ -6,8 +6,10 @@
 
 Checks were made with code that does not import the project wherever that was possible: a symbolic
 derivation in SymPy, a separate integrator written on NumPy and SciPy, and separate linear-algebra
-calculations. These scripts were run for the review and are not part of the repository; the claims that can
-regress are also covered by tests in `tests/`.
+calculations. Sanitised versions are now in [`validation/`](../../validation/README.md): they import nothing
+from the project, state their tolerances and can be run by a third party. They were written by the same
+development assistant that helped build the project, so this is **not an independent peer review**. The sweeps
+over tolerance, step size, seeds and recovery margin below were run once with scripts that are not kept.
 
 ## Results
 
@@ -32,7 +34,9 @@ regress are also covered by tests in `tests/`.
 | Settling | 1 ms output grid and tighter tolerance | changes by at most 6 ms; peak and overshoot unchanged |
 | Observer | augmented linear recursion; final sample | agrees; last estimate errors < 1e-18 without noise |
 | Mass mismatch, pole placement | Jacobian of the nonlinear plant | stable at 1.07, unstable at 1.075 (linear boundary 1.0725) |
-| Browser parity | 11 reference cases and all 300 sweep cases | same outcomes; sweep stop times within 2 ms |
+| Browser parity | 12 reference cases and all 300 sweep cases | same outcomes; sweep stop times within 2 ms |
+| Pole placement in the browser | five pole sets against SciPy | gains within 1e-5, mass and period limits within 1e-4 |
+| Stored traces | every stored sample against a full-rate recomputation | within the per-signal tolerances in `docs/METHOD.md` |
 
 ## Surprising results, examined
 
@@ -55,6 +59,15 @@ clipped at 150 N and the run stops at the declared decoupling margin.
 
 **Below the threshold force no run recovers.** The threshold is a necessary condition within ±30°, from
 θ̈ at rest; centripetal terms cannot close the gap inside that boundary (bounded numerically for 1°–10°).
+
+**A browser run passed through the singularity.** See D19 in the engineering review. It shows that agreement
+on tested cases does not cover untested ones: the clipped angle-only case was not among the parity cases.
+
+## Numerical reproducibility
+
+Python 3.12 is the environment that generates the committed data, and it reproduces all of it byte for byte.
+Python 3.11, with NumPy 2.4.6 and SciPy 1.17.1, passes verification but writes a few files with differences in
+the last stored digit (values are in the release report).
 
 ## Limitations
 
