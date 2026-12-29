@@ -1,13 +1,13 @@
 # Publication checklist
 
-State on 28 December 2026. Nothing has been pushed or published; the repository has no remote.
+State on 29 December 2026. The repository is pushed to a private GitHub repository; nothing is published.
 
 ## Blockers: each needs your decision or an action that has not been authorised
 
 - [ ] **Licence.** Confirm or change the proposal in `licensing/PROPOSAL.md`, then add `LICENSE` files.
 - [ ] **Right to publish a rebuild** of the 2025 coursework study. Confirm that no course or university
       rule forbids it.
-- [ ] **Private push and hosted CI.** The workflow is valid locally but has never run; Linux is untested.
+- [x] Private push and hosted CI: green on Linux and Windows, Python 3.11 and 3.12.
 - [ ] **Identifier-scan secret** (`STUDENT_ID_PATTERN`) in the repository settings, if you want CI to scan.
       Without it the test is reported as skipped.
 - [ ] **Your own read-through** of the site, lessons and reports.

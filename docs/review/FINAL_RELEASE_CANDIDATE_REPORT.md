@@ -2,7 +2,7 @@
 
 **Cart–Pendulum Dynamics & Balance Control Lab**, version 1.0.0rc2. 29 December 2026.
 
-Private and local: no remote, nothing pushed, published, tagged or enabled.
+Pushed to a private GitHub repository with the author's approval. Nothing is published, tagged or enabled.
 
 ## Commit
 
@@ -45,7 +45,7 @@ environments from the lock files.
 | `validation/check_model.py` | 25 of 25 checks passed |
 | `validation/check_studies.py --sweep` | all 69 stored runs and 300 of 300 sweep cases: same outcome and stop time |
 | `validation/check_claims.py` | 9 of 9 checks passed |
-| CI workflow | `actionlint` reports nothing; **never run on GitHub** |
+| CI workflow | `actionlint` reports nothing; see “Hosted CI” |
 
 On 3.11 the files that differ are `design.json` and `lab.json` (one value each, by 1e-9) and
 `estimation.json` (251 values, at most 1e-6). Verification passes and the 3.12 files remain the stored ones.
@@ -57,6 +57,21 @@ working copy before the report commit.
 because the network was unavailable. Only those parts were rerun, on the same commit; nothing they test had
 changed. Wall-clock times are not quoted: the laptop slept and carried other work, so they mean nothing as a
 benchmark. CI was linted in the working copy, not the clone.
+
+## Hosted CI
+
+First run, commit `8cf6dd6`: the four test jobs passed; the browser job reported 3 problems, two refused
+connections to its local test server and one experiment that then did not load. The server's connection queue
+was enlarged from 5 (commit `c0e5817`, a change to `tests/browser/smoke.py` only). Second run, `c0e5817`:
+all five jobs passed.
+
+| Job | Result |
+|---|---|
+| Ubuntu and Windows, Python 3.11 and 3.12 | 237 passed, 1 skipped; 51 JavaScript tests; data verified; three validation scripts |
+| Windows, Edge (Chromium 159) | 28 pages, 168 visits, 88 downloaded files, 200 % zoom, 0 problems |
+
+The identifier scan is skipped there: no secret is stored on GitHub. CI runs `check_studies.py` without
+`--sweep` and does not run Firefox or compare rebuilt data byte for byte.
 
 ## Changed files
 
@@ -115,14 +130,13 @@ went into temporary folders, removed afterwards. The project's dependencies are 
 - The lessons have not been tried on a learner, and no independent person has reviewed the science.
 - Accessibility: not tested with a screen reader or touch input; charts are SVG with text summaries and tables
   where provided; 200 % zoom was checked in Edge only.
-- Not tested: Linux, macOS, Safari, a real phone, hosted CI.
+- Not tested: macOS, Safari, a real phone. Linux was tested in CI only, without a browser.
 
 ## Unresolved publication blockers
 
 1. Your confirmation of the licences (proposed: MIT for code, CC BY 4.0 for text and figures).
 2. Your right to publish a rebuild of the 2025 coursework study.
-3. A private push and a green CI run.
-4. Your final review.
+3. Your final review.
 
 ## Stored data hashes (SHA-256)
 

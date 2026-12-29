@@ -83,7 +83,7 @@ The three contracts that were partly met in release candidate 1 are now met:
 | Fresh clone install, tests, data rebuild with duration, environment, hashes | Met | `FINAL_RELEASE_CANDIDATE_REPORT.md` |
 | Python 3.11 and Firefox | Met | local, Windows |
 | CI workflow valid | Met locally (YAML parse, actionlint) | |
-| Hosted CI, Linux | Not verifiable here | needs a private push |
+| Hosted CI, Linux | Met | all five jobs passed on commit `c0e5817` |
 | Every JSON and CSV export | Met | stored files by `verify_data.py`; 88 browser downloads checked |
 
 ## 6–9. Positioning, privacy, benchmark, deliverables
@@ -96,4 +96,4 @@ The three contracts that were partly met in release candidate 1 are now met:
 | Licences prepared as options | Met | `docs/licensing/PROPOSAL.md`, not in effect |
 | External benchmark | Met, from page text only | references were not operated |
 | Six documents | Met | `docs/review/` and `docs/PUBLICATION_CHECKLIST.md` |
-| No push, publication, tag, Pages, profile change | Met | the repository has no remote |
+| No publication, tag, Pages or profile change | Met | private repository; pushes approved by the author |
