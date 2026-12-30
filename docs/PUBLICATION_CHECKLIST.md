@@ -24,7 +24,7 @@ State on 30 December 2026, version 1.0.0. The repository and the website are pub
 - [x] Repository public and Pages enabled, approved by the author on 30 December 2026.
 - [x] Live site checked: every file identical to the repository, all pages and experiments load.
 - [x] Live link in the README; `v1.0.0` tag and release, approved by the author.
-- [ ] Portfolio and profile entry.
+- [x] Portfolio and profile entry.
 
 ## Done
 
