@@ -35,13 +35,14 @@ $$\ddot\theta=\frac{h\cos\theta\,(F-cv-h\sin\theta\,\omega^2)+M_t(hg\sin\theta-\
 <tr><td>$g$</td><td>gravity</td><td>9.8 m/s²</td></tr>
 <tr><td>$M_t, J_t, h$</td><td>$M+m$, $J+ml^2$, $ml$</td><td>90 kg, 180 kg·m², 80 kg·m</td></tr>
 </tbody></table></div>
-<h2 id="metrics">Metrics, version 1</h2>
+<h2 id="metrics">Metrics, version 2</h2>
 <ul>
 <li><strong>Rise</strong>: time from 10 % to 90 % of the step.</li>
 <li><strong>2 % settling</strong>: first sample after the last departure of more than 2 %; not defined for a stopped run.</li>
 <li><strong>Peak and RMS force</strong>: of the applied actuator force.</li>
 <li><strong>Saturation</strong>: time for which the commanded force exceeds the limit.</li>
 <li><strong>Recovered</strong>: the horizon completed and, over the final 2 s, position within 0.02 m, angle within 0.5°, velocity within 0.02 m/s and angular rate within 0.5°/s.</li>
+<li><strong>Disturbance outcome</strong>: not applied, run ended early, recovered or not recovered; a push that never acts is not a recovery.</li>
 </ul>
 <h2 id="glossary">Glossary</h2>
 <dl>

@@ -107,6 +107,19 @@ def test_every_figure_has_verifiable_provenance():
             assert run["run_id"] == E.run_id_of(run["config"])
 
 
+def test_reference_page_names_the_current_metrics_version():
+    from cartpendulum import METRICS_VERSION
+
+    assert f"Metrics, version {METRICS_VERSION}<" in (ROOT / "site" / "reference" / "index.html").read_text(encoding="utf-8")
+
+
+def test_readme_step_table_matches_the_data():
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    values = build_site.values()
+    for name, key in (("Pole placement", "pp"), ("LQR R = 0.01", "r001"), ("LQR R = 0.2", "r02")):
+        assert f"| {name} | {values[key + '.settle']} | {values[key + '.peak']} | {values[key + '.overshoot']} |" in text
+
+
 def test_readme_findings_match_the_data():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     values = build_site.values()

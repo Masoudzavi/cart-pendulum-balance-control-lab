@@ -1,13 +1,14 @@
 # Publication checklist
 
-State on 29 December 2026. The repository is pushed to a private GitHub repository; nothing is published.
+State on 30 December 2026, version 1.0.0. The repository is pushed to a private GitHub repository; nothing is published.
 
 ## Blockers: each needs your decision or an action that has not been authorised
 
 - [x] Licences chosen and added: MIT for code, CC BY 4.0 for text, figures and data (`licensing/LICENSING.md`).
 - [ ] **Right to publish a rebuild** of the 2025 coursework study. Confirm that no course or university
       rule forbids it.
-- [x] Private push and hosted CI: green on Linux and Windows, Python 3.11 and 3.12.
+- [x] Private push and hosted CI: green on Linux and Windows, Python 3.11 and 3.12,
+      Edge and Firefox.
 - [ ] **Identifier-scan secret** (`STUDENT_ID_PATTERN`) in the repository settings, if you want CI to scan.
       Without it the test is reported as skipped.
 - [ ] **Your own read-through** of the site, lessons and reports.
@@ -32,4 +33,5 @@ State on 29 December 2026. The repository is pushed to a private GitHub reposito
 - [x] Third-party licence texts included (`THIRD_PARTY.md`).
 - [x] Release candidate 2: lesson contracts, stronger data verification, standalone checks.
 - [x] Release candidate 3: second-review findings corrected (`review/RC3_CORRECTIVE_REPORT.md`).
+- [x] Version 1.0.0 prepared: full local verification, internal links of all 28 pages, privacy scan.
 - [x] The author's approval to merge `corrective/1.0.0rc3` into `main` (30 December 2026).
