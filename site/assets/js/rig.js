@@ -33,7 +33,7 @@ export function rig(host, { extent, rail = null, target = 0, color = 'a', label 
   const push = svg('path', { stroke: 'var(--bad)', 'stroke-width': 3, fill: 'none', 'stroke-dasharray': '5 3' }, root);
 
   const arrow = (from, y, newtons) => {
-    if (Math.abs(newtons) < 0.05) return '';
+    if (!Number.isFinite(newtons) || Math.abs(newtons) < 0.05) return '';
     const dir = Math.sign(newtons), length = 12 + Math.min(70, Math.abs(newtons) * 0.4), to = from + dir * length;
     return `M${from} ${y}H${to}M${to - dir * 8} ${y - 6}L${to} ${y}L${to - dir * 8} ${y + 6}`;
   };

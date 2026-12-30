@@ -26,6 +26,7 @@ $$\frac{Y(s)}{F(s)}=\frac{(J_t-hr)s^2+\gamma s-hg}{D(s)}$$
 <li><strong>z {{mark.zero}}</strong> for the cart itself (set $r$ to 0; the experiment opens at $r=1$, where the label reads z 2.8): two zeros, one in each half-plane. Their phase contributions cancel, so the phase plot gives no warning of the right-half-plane one.</li>
 </ul>
 <p>Because the plant is unstable, these curves are the formula evaluated on the imaginary axis, not a measurable sinusoidal response, and no gain or phase margin can be read from them.</p>
+<p>The damping control changes γ everywhere in the experiment: zeros, poles, both frequency curves and the plant used for the step. The feedback gain is not redesigned; it stays the one found at nominal damping. The figures above and below are drawn at the stated damping only.</p>
 <div id="xp-geometry" data-experiment="geometry"></div>
 <figure><img class="only-dark" src="../assets/figures/fig07-dark.svg" alt="Magnitude and phase of the position transfer function"><img class="only-light" src="../assets/figures/fig07-light.svg" alt="Magnitude and phase of the position transfer function"><figcaption>The mirrored zero pair cancels in phase; the fall in phase comes from the integrator and the slow pole.</figcaption></figure>
 <h2>What it shows, and what it does not</h2>

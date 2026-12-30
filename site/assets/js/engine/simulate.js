@@ -79,19 +79,28 @@ export function simulate(design, controller, options = {}) {
   let x = [...x0], t = 0, reason = HORIZON, nextOutput = 0, nextSample = 0;
   const data = [];
 
+  // the force the law asks for, or NaN where the law is not defined
+  const commandAt = (state) => {
+    try {
+      return controlForce(controller, state, reference);
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      return NaN;
+    }
+  };
   const record = (time, state) => {
-    const command = samplePeriod ? held : controlForce(controller, state, reference);
+    const command = samplePeriod ? held : commandAt(state);
     const row = { t: time, x: [...state], command, applied: clip(command), disturbance: pulseAt(time) };
     if (estimate) Object.assign(row, { estimate: [...estimate], measurement: measured && [...measured] });
     data.push(row);
   };
   const takeSample = (state) => {
     if (!obs) {
-      held = controlForce(controller, state, reference);
+      held = commandAt(state);
       return null;
     }
     measured = obs.C.map((row, i) => dot(row, state) + observer.noise_std[i] * gauss());
-    held = controlForce(controller, estimate, reference);
+    held = commandAt(estimate);
     const innovation = measured.map((y, i) => y - dot(obs.C[i], estimate));
     return obs.Ad.map((row, i) => dot(row, estimate) + obs.Bd[i] * clip(held) + dot(obs.L[i], innovation));
   };
@@ -106,10 +115,17 @@ export function simulate(design, controller, options = {}) {
   try {
     for (let s = 0; s + 1 < breaks.length && reason === HORIZON; s++) {
       const start = breaks[s], stop = breaks[s + 1];
-      if (pending) { estimate = pending; pending = null; }
+      // the estimate advances only at sample instants; pulse edges split the integration but not the sampling
       if (nextSample < samples.length && start >= samples[nextSample] - 1e-9) {
+        if (pending) estimate = pending;
         pending = takeSample(x);
         nextSample++;
+        if (Number.isNaN(held)) {
+          reason = SINGULARITY;
+          t = start;
+          record(t, x);
+          break;
+        }
       }
       const external = pulseAt(start);
       const f = samplePeriod
@@ -152,7 +168,9 @@ export function simulate(design, controller, options = {}) {
     }
   } catch (error) {
     if (!(error instanceof RangeError)) throw error;
-    reason = FAILED;
+    // a trial step reached the angle at which the law is undefined
+    reason = SINGULARITY;
+    if (!data.length || data.at(-1).t < t) record(t, x);
   }
   return { data, reason, end: data.at(-1).t, horizon, reference, cap };
 }

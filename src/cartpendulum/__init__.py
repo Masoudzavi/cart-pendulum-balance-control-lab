@@ -10,4 +10,4 @@ Evidence tiers used by every dataset:
   X  extension added after the original study
 """
 MODEL_VERSION = "1.0"
-METRICS_VERSION = "1"
+METRICS_VERSION = "2"

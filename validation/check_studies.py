@@ -5,7 +5,7 @@ Usage: python validation/check_studies.py [--sweep]     (--sweep adds the 300-ca
 import sys
 
 import numpy as np
-from common import FAILURES, NOMINAL, check, gains, numeric, stored
+from common import FAILURES, NOMINAL, check, gains, numeric, stayed_inside, stored
 from scipy.integrate import solve_ivp
 
 STOP_TOLERANCE_S = 2e-3
@@ -46,7 +46,7 @@ def run(law, x0, horizon, cap=None, rail=None, angle=None, pulse=None, period=No
         cuts |= set(np.arange(0, horizon, period).tolist())
     cuts = sorted(cuts)
     x = np.array(x0, float)
-    trail = [x[None]]
+    trail, instants = [x[None]], [np.zeros(1)]
     for a, b in zip(cuts[:-1], cuts[1:]):
         if b - a < 1e-9:
             continue
@@ -57,18 +57,19 @@ def run(law, x0, horizon, cap=None, rail=None, angle=None, pulse=None, period=No
                         events=events or None, max_step=0.05, t_eval=times)
         if sol.t.size:
             trail.append(sol.y.T)
+            instants.append(sol.t)
         if sol.status == 1:
             which = next(i for i, found in enumerate(sol.t_events) if found.size)
-            return names[which], sol.t_events[which][0], np.vstack(trail)
+            return names[which], sol.t_events[which][0], np.vstack(trail), np.concatenate(instants)
         x = sol.y[:, -1]
-    return "horizon", horizon, np.vstack(trail)
+    return "horizon", horizon, np.vstack(trail), np.concatenate(instants)
 
 
 def compare(label, result, metrics):
-    reason, end, trail = result
+    reason, end, trail, times = result
     same = reason == metrics["reason"] and abs(end - metrics["end_s"]) <= STOP_TOLERANCE_S * max(1.0, end)
     if same and reason == "horizon" and "recovered" in metrics and label.split()[0] != "angle_only":
-        same = bool(np.all(np.abs(trail[-100:]) <= BANDS)) == metrics["recovered"]
+        same = stayed_inside(times, trail, BANDS) == metrics["recovered"]
     return same
 
 
@@ -88,8 +89,8 @@ if "--sweep" in sys.argv:
     bad, rows = [], stored("threshold_sweep")["rows"]
     for r in rows:
         k = K[r["controller"]]
-        reason, end, trail = run(lambda x: -k @ x, [0, np.deg2rad(r["angle_deg"]), 0, 0], 70.0, r["force_cap_N"], 2.5, np.deg2rad(30))
-        status = reason if reason != "horizon" else ("recovered" if np.all(np.abs(trail[-100:]) <= BANDS) else "not recovered by horizon")
+        reason, end, trail, times = run(lambda x: -k @ x, [0, np.deg2rad(r["angle_deg"]), 0, 0], 70.0, r["force_cap_N"], 2.5, np.deg2rad(30))
+        status = reason if reason != "horizon" else ("recovered" if stayed_inside(times, trail, BANDS) else "not recovered by horizon")
         if status != r["status"] or abs(end - r["end_s"]) > STOP_TOLERANCE_S * max(1.0, end):
             bad.append((r["controller"], r["angle_deg"], r["force_cap_N"], status, r["status"]))
     check(not bad, f"sweep: {len(rows) - len(bad)} of {len(rows)} match {bad[:3]}")

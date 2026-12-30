@@ -11,6 +11,8 @@ import sympy as sp
 from scipy.linalg import solve_continuous_are
 from scipy.signal import place_poles
 
+from recovery import stayed_inside  # noqa: F401  (used by check_studies.py)
+
 DATA = Path(__file__).resolve().parents[1] / "site" / "data"
 NOMINAL = dict(M=10.0, m=80.0, J=100.0, l=1.0, c=0.1, gamma=0.01, g=9.8)
 POLES = [-0.33 + 0.66j, -0.33 - 0.66j, -0.18 + 0.18j, -0.18 - 0.18j]

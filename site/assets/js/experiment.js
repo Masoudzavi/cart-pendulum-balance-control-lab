@@ -27,6 +27,9 @@ function table({ head, rows }, caption) {
   return el('div', { class: 'table', tabindex: '0', role: 'group', 'aria-label': caption }, t);
 }
 
+// a force is undefined only where the control law itself is (at 90 degrees)
+const newtons = (v) => (Number.isFinite(v) ? v.toFixed(1) : 'undefined');
+
 // State at time time: the last sample not after it, so nothing is drawn past a stop.
 const at = (data, time) => {
   let lo = 0, hi = data.length - 1;
@@ -115,7 +118,7 @@ export function mount(host, id, data, extras = {}) {
         const r = at(run.data, t);
         view.set(r.x[0], r.x[1], r.applied, r.disturbance);
         const stopped = run.reason !== 'horizon' && t >= run.end - 1e-9 ? ` · stopped: ${run.reason}` : '';
-        note.textContent = `p ${r.x[0].toFixed(3)} m · θ ${toDeg(r.x[1]).toFixed(2)}° · F ${r.applied.toFixed(1)} N${stopped}`;
+        note.textContent = `p ${r.x[0].toFixed(3)} m · θ ${toDeg(r.x[1]).toFixed(2)}° · F ${newtons(r.applied)}${Number.isFinite(r.applied) ? ' N' : ''}${stopped}`;
       }
       for (const c of cursors) c.cursor(t);
     };
@@ -167,7 +170,7 @@ export function mount(host, id, data, extras = {}) {
       rows.push([t.toFixed(2), ...result.runs.flatMap((run) => {
         if (t > run.end + 1e-9) return ['stopped', '', ''];
         const r = at(run.data, t);
-        return [r.x[0].toFixed(3), toDeg(r.x[1]).toFixed(2), r.applied.toFixed(1)];
+        return [r.x[0].toFixed(3), toDeg(r.x[1]).toFixed(2), newtons(r.applied)];
       })]);
     }
     const head = ['t (s)', ...result.runs.flatMap((r) => [`p (m), ${r.label}`, 'θ (deg)', 'F (N)'])];

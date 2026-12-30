@@ -58,8 +58,29 @@ def execute(name: str, options: dict, tier: str = "N", plant_factors: dict | Non
     if observer is not None:
         config["observer"] = {"sensors": list(observer.sensors), "poles_s": list(observer.poles),
                               "initial_estimate": list(observer.initial_estimate)}
+    config = exported(config)
     run_id = run_id_of(config)
     return trace, {"run_id": run_id, **config, "metrics": metrics.evaluate(trace, pulse)}
+
+
+GAINS = ("K", "kr")
+
+
+def exported(value, digits=None):
+    """A configuration as it is written to JSON: plain types at full precision, computed gains at 8 digits.
+
+    This is what `run_id_of` hashes (apart from writing 100 as 100.0), so an exported configuration
+    gives back its identifier exactly. It is separate from the rounding applied to results.
+    """
+    if isinstance(value, dict):
+        return {k: exported(v, 8 if digits is None and k in GAINS else digits) for k, v in value.items()}
+    if isinstance(value, (list, tuple, np.ndarray)):
+        return [exported(v, digits) for v in value]
+    if isinstance(value, np.generic):
+        value = value.item()
+    if digits is None or isinstance(value, bool) or not isinstance(value, (int, float)):
+        return value
+    return float(f"{value:.{digits}g}")
 
 
 def run_id_of(config: dict) -> str:
@@ -72,7 +93,7 @@ def run_id_of(config: dict) -> str:
 
     def normal(value, digits=None):
         if isinstance(value, dict):
-            return {k: normal(v, 8 if digits is None and k in ("K", "kr") else digits) for k, v in value.items()}
+            return {k: normal(v, 8 if digits is None and k in GAINS else digits) for k, v in value.items()}
         if isinstance(value, (list, tuple, np.ndarray)):
             return [normal(v, digits) for v in value]
         if isinstance(value, np.generic):
@@ -115,6 +136,7 @@ def _historical_step(name, A, B, options):
     config = {"tier": "H", "model_version": MODEL_VERSION, "metrics_version": METRICS_VERSION, "plant": nominal().as_dict(),
               "controller": law.as_dict(), "options": {**options, "dynamics": "historical linear matrix"},
               "solver": {"method": "exact zero-input discretisation", "output_step": step}}
+    config = exported(config)
     run_id = run_id_of(config)
     return trace, {"run_id": run_id, **config, "metrics": metrics.evaluate(trace)}
 
@@ -144,6 +166,31 @@ def threshold_sweep():
                     "status": record["metrics"]["status"], "end_s": record["metrics"]["end_s"],
                     "reversal_force_N": model.fall_reversal_force(_radians(angle), nominal()),
                 }
+
+
+CONFIG_KEYS = ("tier", "model_version", "metrics_version", "plant", "controller", "options", "solver", "observer")
+
+
+def configuration(record: dict) -> dict:
+    """The part of a stored run that its identifier is computed from."""
+    return {k: record[k] for k in CONFIG_KEYS if k in record}
+
+
+def sweep_configurations() -> dict:
+    """One full configuration per controller; a sweep row changes only the initial angle and the force limit."""
+    base = load("scenarios")["stress"]
+    return {name: configuration(execute(name, _bounded(base, 0.0, 1.0), "X")[1]) for name in base["controllers"]}
+
+
+def sweep_row_configuration(configurations: dict, row: dict) -> dict:
+    config = configurations[row["controller"]]
+    options = {**config["options"], "x0": [0.0, _radians(row["angle_deg"]), 0.0, 0.0], "cap": float(row["force_cap_N"])}
+    return {**config, "options": options}
+
+
+def seed_configuration(configuration_: dict, seed: int) -> dict:
+    observer = {**configuration_["options"]["observer"], "seed": seed}
+    return {**configuration_, "options": {**configuration_["options"], "observer": observer}}
 
 
 def angle_only():
@@ -183,6 +230,11 @@ def sampling():
                        "angle_limit": _radians(limits["angle_limit_deg"]), "horizon": cfg["horizon_s"],
                        "sample_period": period}
             yield f"{name} | {period} s", execute(name, options, "X")
+
+
+def seed_spread_configuration() -> dict:
+    name, base = load("scenarios")["estimation"]["controller"], _estimation_base()
+    return configuration(execute(name, {**base, "observer": estimation_options()}, "X")[1])
 
 
 def stable_factor_range(name: str, parameter: str, low: float, high: float):
@@ -259,7 +311,7 @@ def estimation():
 def estimation_seed_spread(seeds=range(2026, 2036)):
     """The same noisy case over several seeds, so that no single draw is presented as typical."""
     name, base = load("scenarios")["estimation"]["controller"], _estimation_base()
-    out = []
+    out = []  # each row is seed_configuration(seed_spread_configuration(), seed)
     for seed in seeds:
         trace, record = execute(name, {**base, "observer": estimation_options(seed=seed)}, "X")
         out.append({"seed": seed, "run_id": record["run_id"], "status": record["metrics"]["status"],

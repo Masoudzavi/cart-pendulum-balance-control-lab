@@ -18,7 +18,7 @@
 <div class="prose">
 <p class="lede">Can a force on the cart stabilise the pendulum, follow a position command and respect physical limits at once, and what happens if only the pole angle is controlled?</p>
 <h2>Method</h2>
-<p>The nonlinear equations are derived from the energies, linearised about upright and checked by finite differences and an energy identity. Gains are computed in Python. Runs use an adaptive eighth-order solver; the browser engine uses fixed-step RK4 and is tested against it.</p>
+<p>The nonlinear equations are derived from the energies, linearised about upright and checked by finite differences and an energy identity. The stored gains are computed in Python; the pole-placement experiment also computes gains in the browser, checked against SciPy. Runs use an adaptive eighth-order solver; the browser engine uses fixed-step RK4 and is tested against it.</p>
 <h2>Results</h2>
 <div class="table" tabindex="0" role="group" aria-label="Step results"><table><thead><tr><th>1 m step, nonlinear plant, no limits</th><th>2 % settling (s)</th><th>Peak force (N)</th><th>Overshoot (%)</th></tr></thead><tbody>
 <tr><td>Pole placement</td><td>24.56</td><td>3.573</td><td>4.91</td></tr>

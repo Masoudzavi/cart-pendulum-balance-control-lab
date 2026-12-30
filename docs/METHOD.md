@@ -34,7 +34,9 @@ Every run carries one of these.
 - State feedback is `F = kr·r − K x`. The prefilter `kr` gives unit DC gain to position; it is not
   integral action.
 
-Gains are computed in Python. The browser engine receives them and does not design its own.
+The stored and preset gains are computed in Python, and the browser engine receives them. One experiment, lesson 7’s pole placement, computes its own gain in the browser (`design.js`, Ackermann’s formula), reports the polynomial residual and warns about repeated poles. LQR gains are never computed in the browser.
+
+Stability limits quoted for pendulum mass, other parameters and update period are numerical results for one gain, one linear model and one parameter varied at a time. They are not margins of the nonlinear system or of another configuration.
 
 ## Simulation
 
@@ -79,7 +81,27 @@ plant, controller, options (initial state, reference, limits, pulse, sampling, n
 and solver. All chosen values count at full precision. Only the computed gains are rounded, to 8 significant
 digits, so that another platform's linear algebra gives the same identifier. Consequences: two hand-made
 designs whose gains differ by less than about 1 part in 10⁸ share an identifier; a default and the same value
-written explicitly give different identifiers. Browser runs carry a shorter 32-bit label (`web-…`), which names a
+written explicitly give different identifiers.
+
+Exported configurations are not rounded like results: they are written at full precision (gains at the 8 digits
+that are hashed), so every identifier can be recomputed from the JSON alone. A study run holds its own
+configuration. A row of the 300-case sweep is its controller's entry in `configurations` with the row's initial
+angle and force limit; a row of the seed spread is `seed_spread_configuration` with the row's seed.
+`experiments.sweep_row_configuration` and `seed_configuration` state the two rules.
+
+## Recovery and disturbances
+
+A run has recovered when it reached its horizon, lasted at least 2 s, and every sample of the last 2 s of
+simulated time is inside all four bands. The window is time, not a number of samples.
+
+A run with a force pulse also reports `disturbance_outcome`: `not applied` (zero force, or the pulse starts at or
+after the end of the run), `run ended early` (the run stopped at a limit after the pulse began), `recovered`, or
+`not recovered` (including a pulse still acting at the horizon). `recovery_after_s` exists only for `recovered`.
+
+## Controllers at 90 degrees
+
+The angle-only law divides by cos θ. A run that reaches |cos θ| = 0.001 stops with `decoupling singularity`.
+Where |cos θ| < 10⁻⁶ the law has no value: the command and applied force are `null` in JSON and empty in CSV. Browser runs carry a shorter 32-bit label (`web-…`), which names a
 download and is not proof of identity.
 
 ## Checking the data

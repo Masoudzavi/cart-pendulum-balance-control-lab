@@ -29,6 +29,17 @@ export function stateSpace(p) {
   };
 }
 
+// Cart position over force, highest power first with a monic denominator, and the numerator for the point
+// y = p - r sin(theta). Every coefficient comes from the plant given.
+export function transferFunction(p, r = 0) {
+  const Mt = p.M + p.m, Jt = p.J + p.m * p.l ** 2, h = p.m * p.l, mu = Mt * Jt - h * h;
+  const lead = Jt - h * r;
+  return {
+    num: (Math.abs(lead) < 1e-9 ? [p.gamma, -h * p.g] : [lead, p.gamma, -h * p.g]).map((v) => v / mu),
+    den: [1, (p.gamma * Mt + p.c * Jt) / mu, (p.c * p.gamma - Mt * h * p.g) / mu, (-p.c * h * p.g) / mu, 0],
+  };
+}
+
 // Monic coefficients, highest power first, of the polynomial with these roots (complex pairs included).
 export function polynomial(roots) {
   let c = [[1, 0]];
@@ -69,7 +80,8 @@ export function characteristic(M) {
 }
 
 // Durand-Kerner iteration for all roots of a monic polynomial.
-export function roots(c) {
+export function solveRoots(c) {
+  let converged = false;
   const n = c.length - 1;
   const bound = 1 + Math.max(...c.slice(1).map(Math.abs));
   let z = Array.from({ length: n }, (_, i) => {
@@ -89,12 +101,21 @@ export function roots(c) {
       moved = Math.max(moved, Math.hypot(...step));
       return [zi[0] - step[0], zi[1] - step[1]];
     });
-    if (moved < 1e-13) break;
+    if (moved < 1e-13) { converged = true; break; }
   }
-  return z.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  return { roots: z.sort((a, b) => a[0] - b[0] || a[1] - b[1]), converged };
 }
 
+export const roots = (c) => solveRoots(c).roots;
+
 export const eigenvalues = (M) => roots(characteristic(M));
+
+const orders = (n) => (n === 1 ? [[0]] : orders(n - 1).flatMap((o) => Array.from({ length: n }, (_, i) => [...o.slice(0, i), n - 1, ...o.slice(i)])));
+
+// Largest distance under the best one-to-one pairing of two sets of poles.
+export function matchError(wanted, achieved) {
+  return Math.min(...orders(wanted.length).map((order) => Math.max(...wanted.map(([re, im], i) => Math.hypot(achieved[order[i]][0] - re, achieved[order[i]][1] - im)))));
+}
 
 // Exact zero-order-hold discretisation by scaling and squaring of the augmented matrix.
 export function discretize(A, B, period) {
@@ -151,8 +172,16 @@ export function placement(design, poles) {
   const loop = closedLoop(A, B, K);
   // unit gain from the reference to the cart position
   const kr = -1 / solve(loop, B)[0];
-  const achieved = eigenvalues(loop);
+  const polynomialWanted = polynomial(poles), polynomialGot = characteristic(loop);
+  // how closely the gain gives the requested characteristic polynomial: this does not depend on root finding
+  const residual = Math.max(...polynomialGot.map((v, i) => Math.abs(v - polynomialWanted[i]) / Math.max(1e-12, Math.abs(polynomialWanted[i]))));
+  const { roots: achieved, converged } = solveRoots(polynomialGot);
   const wanted = [...poles].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  const error = Math.max(...wanted.map(([re, im]) => Math.min(...achieved.map(([x, y]) => Math.hypot(x - re, y - im)))));
-  return { K, kr, achieved, requested: wanted, error };
+  const error = matchError(wanted, achieved);
+  const separation = Math.min(...wanted.flatMap((a, i) => wanted.slice(i + 1).map((b) => Math.hypot(a[0] - b[0], a[1] - b[1]))));
+  const warnings = [];
+  if (!(residual <= 1e-8)) warnings.push('The gain does not reproduce the requested polynomial accurately: do not rely on it.');
+  if (separation < 0.05) warnings.push('Some requested poles are repeated or nearly so. Their computed positions are far less accurate than the gain, and a small change in the plant moves them a lot.');
+  else if (!converged || !(error <= 1e-6)) warnings.push('The root iteration did not settle, so the achieved poles shown are approximate.');
+  return { K, kr, achieved, requested: wanted, error, residual, converged, warnings };
 }

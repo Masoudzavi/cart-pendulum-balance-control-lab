@@ -19,6 +19,7 @@ python -m http.server --directory site
 - [Repeatable scientific checks](validation/README.md), independent of the project code
 - [Corrections to the original study](docs/ERRATA.md)
 - [Development and checks](docs/DEVELOPMENT.md)
+- [Roadmap proposal](docs/ROADMAP.md), not implemented
 - [References](docs/REFERENCES.md)
 
 ## Method
@@ -29,6 +30,8 @@ Designs are compared on the same plant, scenario, limits and metrics, and every 
 configuration and an identifier.
 
 ## Selected findings (simulation)
+
+Stability limits are numerical results for one set of gains on the linear model, varying one quantity at a time.
 
 | Finding | Evidence |
 |---|---|

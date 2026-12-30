@@ -22,11 +22,11 @@
  "simulations": [
   {
    "label": "angle-only",
-   "run_id": "d9ee35d7672a",
+   "run_id": "7dabaea73a96",
    "config": {
     "tier": "N",
     "model_version": "1.0",
-    "metrics_version": "1",
+    "metrics_version": "2",
     "plant": {
      "M": 10.0,
      "m": 80.0,
@@ -71,7 +71,7 @@
   }
  ],
  "stored_run_ids": [
-  "d9ee35d7672a"
+  "7dabaea73a96"
  ],
  "datasets": [
   "angle_only.json"

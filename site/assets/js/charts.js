@@ -47,10 +47,20 @@ export function thin(points, buckets = 600) {
 }
 
 // spec: {title, x, y, series: [{name, points, color, dash, markers, labels}], lines: [{y, name}], marks: [{x, name}], logX, equal}
-// Sorted by position. A label goes left of its line when the next line is close or the edge is near.
+// Sorted by position. A label goes left of its line when the next line is close or the edge is near, and each
+// takes the first row in which it does not run into an earlier label.
 export function placeMarks(marks, sx, right) {
   const sorted = marks.map((m) => ({ name: m.name, at: sx(m.x) })).sort((a, b) => a.at - b.at);
-  return sorted.map((m, i) => ({ ...m, anchor: (sorted[i + 1] && sorted[i + 1].at - m.at < 70) || right - m.at < 60 ? 'end' : 'start' }));
+  const taken = [];
+  return sorted.map((m, i) => {
+    const anchor = (sorted[i + 1] && sorted[i + 1].at - m.at < 70) || right - m.at < 60 ? 'end' : 'start';
+    // about 7.5 drawing units per character at this font size
+    const width = m.name.length * 7.5, left = anchor === 'end' ? m.at - 4 - width : m.at + 4;
+    let row = 0;
+    while (taken.some((t) => t.row === row && left < t.right + 4 && left + width > t.left - 4)) row++;
+    taken.push({ row, left, right: left + width });
+    return { ...m, anchor, row };
+  });
 }
 
 // Ranges with the same scale on both axes that contain every point. ratio is plot height over plot width.
@@ -124,9 +134,9 @@ export function chart(host, spec) {
     }
   }
   // vertical markers at chosen x values, with labels kept apart
-  for (const [index, mark] of placeMarks(spec.marks ?? [], sx, W - M.r).entries()) {
+  for (const mark of placeMarks(spec.marks ?? [], sx, W - M.r)) {
     svg('line', { x1: mark.at, x2: mark.at, y1: M.t, y2: H - M.b, stroke: 'var(--muted)', 'stroke-width': 1.2, 'stroke-dasharray': '3 4' }, root);
-    svg('text', { x: mark.at + (mark.anchor === 'end' ? -4 : 4), y: M.t + 13 + (index % 2) * 16, 'text-anchor': mark.anchor, fill: 'var(--text)', 'font-size': 13 }, root, mark.name);
+    svg('text', { x: mark.at + (mark.anchor === 'end' ? -4 : 4), y: M.t + 13 + mark.row * 16, 'text-anchor': mark.anchor, fill: 'var(--text)', 'font-size': 13 }, root, mark.name);
   }
   const legend = document.createElement('div');
   legend.className = 'legend';

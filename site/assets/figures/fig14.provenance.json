@@ -23,11 +23,11 @@
  "simulations": [
   {
    "label": "noisy observer with push",
-   "run_id": "ec234fc60ff0",
+   "run_id": "c7e43d2716dc",
    "config": {
     "tier": "X",
     "model_version": "1.0",
-    "metrics_version": "1",
+    "metrics_version": "2",
     "plant": {
      "M": 10.0,
      "m": 80.0,
@@ -41,12 +41,12 @@
      "name": "LQR R=0.1",
      "kind": "state",
      "K": [
-      -1.581138830084089,
-      1895.4625280945713,
-      -18.458526662714068,
-      722.160202859717
+      -1.5811388,
+      1895.4625,
+      -18.458527,
+      722.1602
      ],
-     "kr": -1.581138830084088
+     "kr": -1.5811388
     },
     "options": {
      "x0": [

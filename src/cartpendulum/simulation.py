@@ -120,7 +120,8 @@ def simulate(
         raise ValueError("the observer runs on samples: give sample_period")
 
     A, B = linear.state_space(plant)
-    clip = (lambda u: u) if cap is None else (lambda u: min(cap, max(-cap, u)))
+    # an undefined command (NaN) stays undefined: min and max would silently turn it into the limit
+    clip = (lambda u: u) if cap is None else (lambda u: u if np.isnan(u) else min(cap, max(-cap, u)))
     deriv = (lambda y, f: A @ y + B * f) if dynamics == "linear" else (lambda y, f: model.rhs(y, f, plant))
 
     limits = []
@@ -163,8 +164,15 @@ def simulate(
     next_output, next_sample = 0, 0
     reason, t = HORIZON, 0.0
 
+    def command_at(state):
+        """The force the law asks for, or NaN where the law is not defined."""
+        try:
+            return controller.force(state, reference)
+        except DomainError:
+            return float("nan")
+
     def record(time, state):
-        command = held if sample_period else controller.force(state, reference)
+        command = held if sample_period else command_at(state)
         rows.append(
             (time, state.copy(), command, clip(command), pulse.value(time) if pulse else 0.0,
              None if estimate is None else estimate.copy(), None if measured is None else measured.copy())
@@ -173,11 +181,11 @@ def simulate(
     def take_sample(state):
         nonlocal held, measured, estimate
         if not observer:
-            held = controller.force(state, reference)
+            held = command_at(state)
             return None
         Ad, Bd, C, L = obs
         measured = C @ state + np.array([s * gauss() for s in observer.noise_std])
-        held = controller.force(estimate, reference)
+        held = command_at(estimate)
         return Ad @ estimate + Bd * clip(held) + L @ (measured - C @ estimate)
 
     for name, fn, _ in limits:
@@ -191,11 +199,16 @@ def simulate(
         breaks = [0.0]
 
     for start, stop in zip(breaks[:-1], breaks[1:]):
-        if pending is not None:
-            estimate, pending = pending, None
+        # the estimate advances only at sample instants; pulse edges split the integration but not the sampling
         if next_sample < len(samples) and start >= samples[next_sample] - 1e-9:
+            if pending is not None:
+                estimate = pending
             pending = take_sample(x)
             next_sample += 1
+            if np.isnan(held):
+                reason, t = SINGULARITY, start
+                record(start, x)
+                break
         external = pulse.value(start) if pulse else 0.0
         if sample_period:
             force = lambda y: clip(held) + external
@@ -210,8 +223,11 @@ def simulate(
         try:
             sol = solve_ivp(lambda _, y: deriv(y, force(y)), (start, stop), x, method="DOP853",
                             rtol=rtol, atol=atol, max_step=max_step, events=events, dense_output=True)
-        except (DomainError, FloatingPointError, OverflowError):
-            reason = FAILED
+        except (DomainError, FloatingPointError, OverflowError) as error:
+            # a trial step reached the angle at which the law is undefined, or the arithmetic failed
+            reason = SINGULARITY if isinstance(error, DomainError) else FAILED
+            if not rows or rows[-1][0] < start:
+                record(start, x)
             break
         end = float(sol.t[-1])
         fired = [(float(sol.t_events[k][0]), name) for k, (name, _, _) in enumerate(limits) if len(sol.t_events[k])]

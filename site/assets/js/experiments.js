@@ -1,7 +1,7 @@
 // What each experiment computes. No page access here, so that tests can run every control headless.
 import { energy, derived, rhs } from './engine/model.js';
 import { evaluate } from './engine/metrics.js';
-import { placement, massLimit, periodLimit } from './design.js';
+import { placement, massLimit, periodLimit, stateSpace, transferFunction, closedLoop, eigenvalues, roots } from './design.js';
 import { deg, toDeg, execute, series } from './run.js';
 import { format } from './charts.js';
 
@@ -309,17 +309,17 @@ export const experiments = {
           ...stateCharts(runs, { p: [{ y: v.reference, name: 'reference' }] }),
         ],
         tables: [
-          { head: ['Design', 'Value'], rows: [['Requested poles (1/s)', rootText(chosen.requested)], ['Achieved poles (1/s)', rootText(chosen.achieved)], ['Largest distance between them (1/s)', format(chosen.error)], ['Gain K (N/m, N/rad, N·s/m, N·s/rad)', chosen.K.map((k) => k.toFixed(3)).join(', ')], ['Reference gain kr (N/m)', chosen.kr.toFixed(4)]] },
+          { head: ['Design', 'Value'], rows: [['Requested poles (1/s)', rootText(chosen.requested)], ['Achieved poles (1/s)', rootText(chosen.achieved)], ['Largest distance, one-to-one pairing (1/s)', format(chosen.error)], ['Characteristic polynomial, largest relative error', format(chosen.residual)], ['Gain K (N/m, N/rad, N·s/m, N·s/rad)', chosen.K.map((k) => k.toFixed(3)).join(', ')], ['Reference gain kr (N/m)', chosen.kr.toFixed(4)]] },
           { head: ['Response and robustness', 'your poles', 'original poles'], rows: [
             ['2 % settling (s)', fmt(yours.metrics.settling_2pct_s), fmt(original.metrics.settling_2pct_s)],
             ['Overshoot (%)', fmt(yours.metrics.overshoot_pct), fmt(original.metrics.overshoot_pct)],
             ['Peak force (N)', fmt(yours.metrics.peak_force_N), fmt(original.metrics.peak_force_N)],
             ['Largest lean (deg)', fmt(yours.metrics.max_angle_deg), fmt(original.metrics.max_angle_deg)],
-            ['Stable up to this pendulum mass factor', factor(mass), factor(massOriginal)],
+            ['Linear model stable up to this pendulum mass factor', factor(mass), factor(massOriginal)],
             ['Stable up to this update period (s)', fmt(period), fmt(periodOriginal)],
           ] },
         ],
-        status: 'The gain is computed in your browser by Ackermann’s formula. No force limit or rail here.',
+        status: ['The gain is computed in your browser by Ackermann’s formula. No force limit or rail here.', ...chosen.warnings].join(' '),
       };
     },
   },
@@ -339,6 +339,7 @@ export const experiments = {
           ...stateCharts(runs),
           { title: 'Effort against settling time, undisturbed step', x: '2 % settling time (s)', y: 'peak |F| (N)', series: all.map((r, i) => ({ name: r.label, points: r.metrics.settling_2pct_s === null ? [] : [[r.metrics.settling_2pct_s, r.metrics.peak_force_N]], markers: i === 0 ? 'x' : 'o', color: i === 0 ? 'b' : 'a' })) },
         ],
+        status: v.push && v.horizon <= 30 ? 'The push at 30 s is not inside this run, so it is never applied.' : '',
         table: metricTable(runs, [...COMMON, ['Rise (s)', (m) => fmt(m.rise_10_90_s)], ['2 % settling (s)', (m) => fmt(m.settling_2pct_s)], ['Overshoot (%)', (m) => fmt(m.overshoot_pct)], ['RMS F (N)', (m) => fmt(m.rms_force_N)], ['∫F² dt (N²s)', (m, r) => fmt(squared(r))]]),
       };
     },
@@ -369,7 +370,7 @@ export const experiments = {
       return {
         runs, rig: true, rail: RAIL_M,
         charts: [...stateCharts(runs, { p: limitLines(RAIL_M, 'rail') }), timeChart('External push (not an actuator command)', 'N', [runs[0]], (r) => r.disturbance)],
-        table: metricTable(runs, [...COMMON, ['RMS F (N)', (m) => fmt(m.rms_force_N)], ['Recovery after push (s)', (m) => fmt(m.recovery_after_s)]]),
+        table: metricTable(runs, [...COMMON, ['RMS F (N)', (m) => fmt(m.rms_force_N)], ['Recovery after push', (m) => (m.disturbance_outcome === 'recovered' ? `${fmt(m.recovery_after_s)} s` : m.disturbance_outcome ?? 'no push')]]),
         status: 'Gains are those designed for the nominal plant; they are not redesigned here.',
       };
     },
@@ -415,18 +416,23 @@ export const experiments = {
   },
   geometry: {
     title: 'Where the output is measured changes its zeros',
-    controls: [num('r', 'Height r of the output point, y = p − r sin θ (m)', 1, 0, 4, 0.05), pick('damping', 'Damping in the zero calculation', '1', [['1', 'nominal'], ['0', 'none'], ['1000', '1000 × nominal']])],
+    controls: [num('r', 'Height r of the output point, y = p − r sin θ (m)', 1, 0, 4, 0.05), pick('damping', 'Rotational damping γ', '1', [['1', 'nominal'], ['0', 'none'], ['1000', '1000 × nominal']])],
     run(v, { design, lab }) {
-      const p = derived(design.plant), gamma = design.plant.gamma * Number(v.damping);
-      const numerator = [p.Jt - p.h * v.r, gamma, -p.h * p.g];
-      const zeros = quadraticRoots(...numerator);
-      const mu = p.Mt * p.Jt - p.h ** 2;
-      const response = bode((Math.abs(numerator[0]) < 1e-9 ? numerator.slice(1) : numerator).map((c) => c / mu), lab.tf.position.den, -4, 2);
-      const marks = frequencyMarks(lab.open_loop_poles, zeros, 1e-4);
-      const labelled = poleZero('Zeros of y / F', lab.open_loop_poles, zeros);
-      labelled.series[0].labels = rootLabels('p', lab.open_loop_poles.map(([re, im]) => (Math.abs(re) < 0.01 ? [re, 0] : [re, im])));
+      const plant = plantWith(design, { gamma: Number(v.damping) });
+      const p = derived(plant);
+      const zeros = quadraticRoots(p.Jt - p.h * v.r, p.gamma, -p.h * p.g);
+      const tf = transferFunction(plant, v.r);
+      // root iteration leaves rounding dust on the pole at the origin and on real poles
+      const poles = roots(tf.den).map((r) => r.map((v) => (Math.abs(v) < 1e-9 ? 0 : v)));
+      const response = bode(tf.num, tf.den, -4, 2);
+      const marks = frequencyMarks(poles, zeros, 1e-4);
+      const labelled = poleZero('Zeros of y / F', poles, zeros);
+      labelled.series[0].labels = rootLabels('p', poles);
       if (labelled.series[1]) labelled.series[1].labels = rootLabels('z', zeros);
-      const run = execute(design, 'LQR R=0.01', { reference: 1, horizon: 12, dynamics: 'linear' }, 'linear LQR step');
+      // the linear model of the selected plant, under the gain designed for nominal damping
+      const selected = { ...design, ...stateSpace(plant) };
+      const run = execute(selected, 'LQR R=0.01', { reference: 1, horizon: 12, dynamics: 'linear', plant }, 'linear LQR step');
+      const closed = eigenvalues(closedLoop(selected.A, selected.B, design.controllers['LQR R=0.01'].K));
       const output = (r) => r.x[0] - v.r * Math.sin(r.x[1]);
       return {
         runs: [run], rig: false,
@@ -437,7 +443,7 @@ export const experiments = {
           { title: 'Closed-loop 1 m step: two outputs', x: 'time (s)', y: 'm', time: true, series: [{ name: 'cart position p', points: series(run, (r) => r.x[0]), color: 'a' }, { name: 'output y', points: series(run, output), color: 'b', dash: true }] },
         ],
         tables: [{ head: ['Mark', 'Frequency (rad/s)', 'What it is'], rows: marks.map((m) => [m.name, format(m.x), `${m.word}${m.rightHalfPlane ? ', in the right half-plane' : ', in the left half-plane'}`]) },
-          { head: ['Quantity', 'Value'], rows: [['Zeros (1/s)', rootText(zeros)], ['Zeros in the right half-plane', String(zeros.filter((z) => z[0] > 1e-9).length)], ['Height where the s² term vanishes, Jt / h (m)', format(p.Jt / p.h)], ['Lowest y in the first 2 s (m)', fmt(Math.min(...run.data.filter((r) => r.t <= 2).map(output)))]] }],
+          { head: ['Quantity', 'Value'], rows: [['Zeros (1/s)', rootText(zeros)], ['Zeros in the right half-plane', String(zeros.filter((z) => z[0] > 1e-9).length)], ['Height where the s² term vanishes, Jt / h (m)', format(p.Jt / p.h)], ['Lowest y in the first 2 s (m)', fmt(Math.min(...run.data.filter((r) => r.t <= 2).map(output)))], ['Poles (1/s)', rootText(poles)], ['Closed-loop step: gain designed at nominal damping, poles with this damping (1/s)', rootText(closed)]] }],
         status: 'The plant is unstable open loop: the curves are the transfer function on the imaginary axis, not a response you could measure.',
       };
     },
@@ -509,7 +515,7 @@ export const experiments = {
           ['Settles in time', (m, r) => { const s = settled(r); return `${verdict(s !== null && s <= v.settle)} (${fmt(s, ' s')})`; }],
           ['Stays on rail and upright', (m) => verdict(m.reason === 'horizon')],
           ['Never saturates', (m) => `${verdict(m.saturation_s === 0)} (peak command ${format(m.peak_command_N)} N)`],
-          ['Back in the bands after a 20 N push at 40 s', (m) => `${verdict(m.recovered)} (${fmt(m.recovery_after_s, ' s')})`],
+          ['Back in the bands after a 20 N push at 40 s', (m) => `${verdict(m.recovered)} (${m.disturbance_outcome === 'recovered' ? fmt(m.recovery_after_s, ' s') : m.disturbance_outcome})`],
         ]),
         status: 'One scenario and one set of numbers: a pass here is not a robustness guarantee.',
       };

@@ -1,7 +1,17 @@
-// Same definitions as src/cartpendulum/metrics.py (version 1).
+// Same definitions as src/cartpendulum/metrics.py (version 2).
 import { HORIZON } from './simulate.js';
 
 const maxAbs = (values) => values.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+// largest magnitude of the defined values; null if the force was never defined
+const peak = (values) => (values.some(Number.isFinite) ? maxAbs(values.filter(Number.isFinite)) : null);
+
+export function disturbanceOutcome(run, pulse, recovered) {
+  if (pulse.force === 0 || pulse.duration <= 0 || pulse.start >= run.end - 1e-9 || pulse.start + pulse.duration <= 0) return 'not applied';
+  if (run.reason !== HORIZON) return 'run ended early';
+  // a push still acting when the run ends has not been recovered from
+  if (pulse.start + pulse.duration > run.end + 1e-9) return 'not recovered';
+  return recovered ? 'recovered' : 'not recovered';
+}
 
 export function evaluate(design, run, pulse = null) {
   const d = run.data, complete = run.reason === HORIZON, span = run.end - d[0].t;
@@ -14,9 +24,9 @@ export function evaluate(design, run, pulse = null) {
   const out = {
     reason: run.reason,
     end_s: run.end,
-    peak_force_N: maxAbs(d.map((r) => r.applied)),
-    peak_command_N: maxAbs(d.map((r) => r.command)),
-    rms_force_N: span > 0 ? Math.sqrt(square / span) : Math.abs(d[0].applied),
+    peak_force_N: peak(d.map((r) => r.applied)),
+    peak_command_N: peak(d.map((r) => r.command)),
+    rms_force_N: d.every((r) => Number.isFinite(r.applied)) ? (span > 0 ? Math.sqrt(square / span) : Math.abs(d[0].applied)) : null,
     max_cart_m: maxAbs(d.map((r) => r.x[0])),
     max_angle_deg: (maxAbs(d.map((r) => r.x[1])) * 180) / Math.PI,
     final_state: [...d.at(-1).x],
@@ -53,14 +63,17 @@ export function evaluate(design, run, pulse = null) {
   }
   if (pulse) {
     out.recovery_after_s = null;
+    out.disturbance_outcome = disturbanceOutcome(run, pulse, out.recovered);
     const stop = pulse.start + pulse.duration;
-    if (complete && out.recovered) {
+    if (out.disturbance_outcome === 'not applied') out.recovered = false;
+    if (out.disturbance_outcome === 'recovered') {
       const last = d.findLastIndex((r, i) => !inside[i] && r.t >= stop);
       out.recovery_after_s = (last < 0 ? stop : d[last + 1].t) - stop;
     }
   }
   if (!complete) out.status = run.reason;
   else if (ref) out.status = out.settling_2pct_s === null ? 'not settled by horizon' : 'position settled';
+  else if (out.disturbance_outcome === 'not applied') out.status = 'push not applied';
   else out.status = out.recovered ? 'recovered' : 'not recovered by horizon';
   return out;
 }

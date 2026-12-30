@@ -11,7 +11,7 @@ lab: estimation
 <div class="card"><p>command <em>u</em> → limit → <em>F</em> → <strong>(+ push)</strong> → cart</p></div>
 <h2>The mathematics</h2>
 <p>Sample every $h$ seconds and hold: $x_{k+1}=(A_d-B_dK)x_k$ with $A_d=e^{Ah}$, $B_d=\int_0^he^{A\tau}B\,d\tau$. The loop is stable while every eigenvalue lies inside the unit circle. The boundary is {{period.pp}} s for pole placement, {{period.r001}} s for LQR $R=0.01$ and {{period.r01}} s for $R=0.1$.</p>
-<p>For mismatch, keep $K$ and recompute $A,B$ with a scaled parameter. Pole placement becomes unstable about {{mismatch.pp.m}} % above the nominal pendulum mass; LQR $R=0.01$ only at {{mismatch.lqr.m}} times it.</p>
+<p>For mismatch, keep $K$ and recompute $A,B$ with a scaled parameter. Pole placement becomes unstable about {{mismatch.pp.m}} % above the nominal pendulum mass; LQR $R=0.01$ only at {{mismatch.lqr.m}} times it. These are numerical results for these gains on this linear model, one parameter or period varied at a time; they are not margins of the nonlinear system or of another configuration.</p>
 <h2>Experiment</h2>
 <div id="xp-perturbation" data-experiment="perturbation"></div>
 <h2>What it shows, and what it does not</h2>

@@ -229,6 +229,30 @@ def new_features(browser, base):
         const r = t.getBoundingClientRect(); return r.left < box.left - 1 || r.right > box.right + 1; }).map((t) => t.textContent); })""")
     expect(not clipped, f"labels cut off: {clipped}")
 
+    # damping changes the poles shown, not only the zeros
+    poles = lambda: page.locator("#xp-geometry tr:has(td:text-is('Poles (1/s)')) td").nth(1).inner_text()
+    nominal_poles = poles()
+    page.locator("select#xp-geometry-damping").select_option("1000")
+    page.wait_for_timeout(500)
+    expect("2.68" in nominal_poles and "2.73" in poles() and "2.64" in poles(), f"poles with damping: {nominal_poles} / {poles()}")
+
+    page.goto(base + "labs/controllers.html", wait_until="networkidle")
+    compare = page.locator("#xp-comparison")
+    compare.locator("#xp-comparison-push").focus()
+    page.keyboard.press("End")
+    compare.locator("#xp-comparison-horizon").focus()
+    page.keyboard.press("Home")  # 20 s: the push at 30 s is never applied
+    page.wait_for_timeout(500)
+    expect("never applied" in compare.locator(".xp-status").first.inner_text(), "unapplied push is not reported")
+    place = page.locator("#xp-placement")
+    for name in ("w1", "w2"):
+        place.locator(f"#xp-placement-{name}").focus()
+        page.keyboard.press("Home")
+    for name in ("s1", "s2"):
+        place.locator(f"#xp-placement-{name}").evaluate("(e) => { e.value = 0.5; e.dispatchEvent(new Event('input')); }")
+    page.wait_for_timeout(500)
+    expect("repeated" in place.locator(".xp-status").first.inner_text(), "repeated poles are not flagged")
+
     page.goto(base + "learn/13-angle-only.html", wait_until="networkidle")
     paradox = page.locator("#xp-paradox")
     paradox.locator("select#xp-paradox-rail").select_option("2.5")

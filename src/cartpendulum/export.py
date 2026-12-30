@@ -16,7 +16,7 @@ BUCKETS = 80
 STATE = ("p_m", "theta_rad", "v_m_s", "omega_rad_s")
 SUMMARY = ("status", "reason", "end_s", "peak_force_N", "peak_command_N", "rms_force_N", "max_cart_m",
            "max_angle_deg", "saturation_fraction", "rise_10_90_s", "settling_2pct_s", "overshoot_pct",
-           "min_position_m", "recovered", "recovery_after_s")
+           "min_position_m", "recovered", "recovery_after_s", "disturbance_outcome")
 
 
 def columns(trace) -> dict:
@@ -39,8 +39,17 @@ def keep_indices(cols: dict, size: int, buckets: int = BUCKETS) -> np.ndarray:
     return np.array(sorted(keep))
 
 
+class Exact:
+    """A value that `clean` leaves as it is: configurations keep the precision their identifiers need."""
+
+    def __init__(self, value):
+        self.value = value
+
+
 def clean(value):
-    """Plain JSON types, floats rounded to DIGITS significant figures."""
+    """Plain JSON types, floats rounded to DIGITS significant figures; an undefined force (NaN) is null."""
+    if isinstance(value, Exact):
+        return value.value
     if isinstance(value, dict):
         return {k: clean(v) for k, v in value.items()}
     if isinstance(value, (list, tuple, np.ndarray)):
@@ -48,7 +57,7 @@ def clean(value):
     if isinstance(value, np.generic):
         value = value.item()
     if isinstance(value, float):
-        return float(f"{value:.{DIGITS}g}")
+        return None if value != value else float(f"{value:.{DIGITS}g}")
     return value
 
 
@@ -58,6 +67,9 @@ def run_entry(label, trace, record, thin=True) -> dict:
              "settings": {"reference_m": trace.reference, "horizon_s": trace.horizon, "force_cap_N": trace.cap,
                           "rail_m": options.get("rail"), "angle_limit_rad": options.get("angle_limit")},
              "events": [{"type": trace.reason, "t_s": trace.end}]}
+    for key in E.CONFIG_KEYS:
+        if key in entry and isinstance(entry[key], (dict, list)):
+            entry[key] = Exact(entry[key])
     cols = columns(trace)
     keep = keep_indices(cols, len(trace.t)) if thin else slice(None)
     entry["samples_full"] = len(trace.t)
@@ -76,13 +88,14 @@ def studies(thin: bool = True) -> dict:
         "benchmark": {"runs": runs(E.benchmark())},
         "stress": {"runs": runs(E.stress()),
                    "reversal_force_N": {str(a): model.fall_reversal_force(np.deg2rad(a), nominal()) for a in stress["angles_deg"]}},
-        "threshold_sweep": {"rows": list(E.threshold_sweep())},
+        "threshold_sweep": {"rows": list(E.threshold_sweep()), "configurations": Exact(E.sweep_configurations())},
         "angle_only": {"runs": runs(E.angle_only())},
         "disturbance": {"runs": runs(E.disturbance())},
         "sampling": {"runs": runs(E.sampling()),
                      "critical_period_s": {n: E.critical_sampling_period(n) for n in stress["controllers"]}},
         "mismatch": {"rows": list(E.mismatch())},
-        "estimation": {"runs": runs(E.estimation()), "seed_spread": E.estimation_seed_spread()},
+        "estimation": {"runs": runs(E.estimation()), "seed_spread": E.estimation_seed_spread(),
+                       "seed_spread_configuration": Exact(E.seed_spread_configuration())},
     }
 
 

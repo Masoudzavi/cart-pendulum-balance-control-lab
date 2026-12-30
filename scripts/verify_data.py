@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from cartpendulum import export, labdata, parity  # noqa: E402
+from cartpendulum import experiments, export, labdata, parity  # noqa: E402
 from cartpendulum.verify import check_run, check_trace, differences  # noqa: E402
 
 DATA = ROOT / "site" / "data"
@@ -33,6 +33,21 @@ def stored_consistency() -> list:
             for path in export.write_csv(Path(tmp), name, payload):
                 if path.read_bytes() != (DATA / path.name).read_bytes():
                     problems.append(f"{path.name} does not follow from {name}.json")
+    return problems + identifiers()
+
+
+def identifiers() -> list:
+    """Every stored run identifier, computed again from nothing but the stored JSON."""
+    of, problems = experiments.run_id_of, []
+    for name in export.STUDIES:
+        payload = load(name)
+        problems += [f"{name} {r['label']}: identifier does not follow from the stored configuration"
+                     for r in payload.get("runs", []) if of(experiments.configuration(r)) != r["run_id"]]
+    sweep, estimation = load("threshold_sweep"), load("estimation")
+    problems += [f"sweep row {row['run_id']}: identifier does not follow from the stored configuration" for row in sweep["rows"]
+                 if of(experiments.sweep_row_configuration(sweep["configurations"], row)) != row["run_id"]]
+    problems += [f"seed {row['seed']}: identifier does not follow from the stored configuration" for row in estimation["seed_spread"]
+                 if of(experiments.seed_configuration(estimation["seed_spread_configuration"], row["seed"])) != row["run_id"]]
     return problems
 
 

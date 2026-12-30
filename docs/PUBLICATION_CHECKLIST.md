@@ -31,3 +31,5 @@ State on 29 December 2026. The repository is pushed to a private GitHub reposito
 - [x] README image captured from the site itself.
 - [x] Third-party licence texts included (`THIRD_PARTY.md`).
 - [x] Release candidate 2: lesson contracts, stronger data verification, standalone checks.
+- [x] Release candidate 3: second-review findings corrected (`review/RC3_CORRECTIVE_REPORT.md`).
+- [ ] The author's review of `corrective/1.0.0rc3` and approval to merge.

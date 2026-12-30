@@ -4,12 +4,17 @@ rise_10_90_s      first 10 % to first 90 % crossing of the reference step, inter
 settling_2pct_s   first sample after the last 2 % violation; None if the run stopped or never settled
 peak/rms_force_N  applied actuator force
 recovered         horizon completed and every sample of the final window inside all four bands
-recovery_after_s  first time after the pulse ended from which all samples stay inside the bands
+disturbance_outcome  only with a pulse: not applied, run ended early, recovered or not recovered
+recovery_after_s  only if the outcome is recovered: first time after the pulse ended from which all samples
+                  stay inside the bands
 """
 import numpy as np
 
 from .config import load
 from .simulation import HORIZON, Trace
+
+NOT_APPLIED, CUT_SHORT = "not applied", "run ended early"
+RECOVERED, NOT_RECOVERED = "recovered", "not recovered"
 
 
 def bands() -> np.ndarray:
@@ -27,6 +32,31 @@ def _first_crossing(t, y, level):
     return float(t[i - 1] + (level - y[i - 1]) * (t[i] - t[i - 1]) / (y[i] - y[i - 1]))
 
 
+def _peak(u):
+    """Largest magnitude of the defined values; None if the force was never defined."""
+    defined = np.abs(u[np.isfinite(u)])
+    return float(np.max(defined)) if len(defined) else None
+
+
+def _rms(u, t):
+    if not np.all(np.isfinite(u)):
+        return None
+    span = t[-1] - t[0]
+    return float(np.sqrt(np.trapezoid(u * u, t) / span)) if span > 0 else float(abs(u[0]))
+
+
+def disturbance_outcome(trace: Trace, pulse, recovered: bool) -> str:
+    """NOT_APPLIED, CUT_SHORT, RECOVERED or NOT_RECOVERED, decided in physical time."""
+    if pulse.force == 0 or pulse.duration <= 0 or pulse.start >= trace.end - 1e-9 or pulse.start + pulse.duration <= 0:
+        return NOT_APPLIED
+    if trace.reason != HORIZON:
+        return CUT_SHORT
+    # a push still acting when the run ends has not been recovered from
+    if pulse.start + pulse.duration > trace.end + 1e-9:
+        return NOT_RECOVERED
+    return RECOVERED if recovered else NOT_RECOVERED
+
+
 def evaluate(trace: Trace, pulse=None) -> dict:
     t, x, u = trace.t, trace.x, trace.applied
     complete = trace.reason == HORIZON
@@ -34,9 +64,9 @@ def evaluate(trace: Trace, pulse=None) -> dict:
     out = {
         "reason": trace.reason,
         "end_s": trace.end,
-        "peak_force_N": float(np.max(np.abs(u))),
-        "peak_command_N": float(np.max(np.abs(trace.command))),
-        "rms_force_N": float(np.sqrt(np.trapezoid(u * u, t) / span)) if span > 0 else float(abs(u[0])),
+        "peak_force_N": _peak(u),
+        "peak_command_N": _peak(trace.command),
+        "rms_force_N": _rms(u, t),
         "max_cart_m": float(np.max(np.abs(x[:, 0]))),
         "max_angle_deg": float(np.rad2deg(np.max(np.abs(x[:, 1])))),
         "final_state": [float(v) for v in x[-1]],
@@ -73,8 +103,11 @@ def evaluate(trace: Trace, pulse=None) -> dict:
         out["recovered"] = bool(np.all(inside[t >= trace.end - window - 1e-9]))
     if pulse is not None:
         out["recovery_after_s"] = None
+        out["disturbance_outcome"] = outcome = disturbance_outcome(trace, pulse, out["recovered"])
         stop = pulse.start + pulse.duration
-        if complete and out["recovered"]:
+        if outcome == NOT_APPLIED:
+            out["recovered"] = False
+        if outcome == RECOVERED:
             outside = np.flatnonzero(~inside & (t >= stop))
             first = t[outside[-1] + 1] if len(outside) else stop
             out["recovery_after_s"] = float(first - stop)
@@ -83,6 +116,8 @@ def evaluate(trace: Trace, pulse=None) -> dict:
         out["status"] = trace.reason
     elif r:
         out["status"] = "position settled" if out["settling_2pct_s"] is not None else "not settled by horizon"
+    elif out.get("disturbance_outcome") == NOT_APPLIED:
+        out["status"] = "push not applied"
     else:
         out["status"] = "recovered" if out["recovered"] else "not recovered by horizon"
     return out

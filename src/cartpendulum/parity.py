@@ -9,7 +9,7 @@ TILT = float(np.deg2rad(30))
 
 
 def design_data() -> dict:
-    """Everything the browser engine needs. It never synthesises gains itself."""
+    """Everything the browser engine needs. It receives these gains; only the placement experiment designs its own."""
     plant = nominal()
     A, B = linear.state_space(plant)
     cfg = load("scenarios")["estimation"]

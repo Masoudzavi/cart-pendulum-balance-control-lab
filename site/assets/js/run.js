@@ -33,6 +33,6 @@ export function download(run) {
 export function csv(run) {
   const head = 't_s,p_m,theta_rad,v_m_s,omega_rad_s,command_N,applied_N,disturbance_N';
   const est = run.data[0].estimate ? ',estimate_p_m,estimate_theta_rad,estimate_v_m_s,estimate_omega_rad_s' : '';
-  const rows = run.data.map((r) => [r.t, ...r.x, r.command, r.applied, r.disturbance, ...(r.estimate ?? [])].join(','));
+  const rows = run.data.map((r) => [r.t, ...r.x, r.command, r.applied, r.disturbance, ...(r.estimate ?? [])].map((v) => (Number.isFinite(v) ? v : '')).join(','));
   return `# run_id ${run.id}; ${run.reason} at ${run.end} s; configuration in the JSON download\n${head}${est}\n${rows.join('\n')}\n`;
 }
