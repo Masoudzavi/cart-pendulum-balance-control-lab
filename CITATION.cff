@@ -6,6 +6,9 @@ authors:
   - family-names: Esmaeili
     given-names: Masoud
 version: 1.0.0
+date-released: 2026-12-30
+repository-code: https://github.com/Masoudzavi/cart-pendulum-balance-control-lab
+url: https://masoudzavi.github.io/cart-pendulum-balance-control-lab/
 license:
   - MIT
   - CC-BY-4.0

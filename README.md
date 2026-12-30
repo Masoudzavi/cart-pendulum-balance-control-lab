@@ -11,6 +11,8 @@ once the force is limited, the track ends, the plant is not quite the model and 
 A static website with 14 lessons, 7 laboratories that run the model in the browser and 16 figures, on top of
 a Python reference engine. Everything is numerical simulation; nothing has been run on hardware.
 
+**[Open the interactive laboratory](https://masoudzavi.github.io/cart-pendulum-balance-control-lab/)** · [Release v1.0.0](https://github.com/Masoudzavi/cart-pendulum-balance-control-lab/releases/tag/v1.0.0)
+
 ## Model
 
 With M<sub>t</sub> = M + m, J<sub>t</sub> = J + ml² and h = ml, angle θ measured from upright:
@@ -51,7 +53,7 @@ Stability limits are for one set of gains on the linear model, varying one quant
 
 ## Demonstration
 
-No hosted demonstration yet. To run the site locally, from a clone:
+The site is at <https://masoudzavi.github.io/cart-pendulum-balance-control-lab/>. To run it locally, from a clone:
 
 ```
 python -m http.server --directory site

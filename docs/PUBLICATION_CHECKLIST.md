@@ -1,12 +1,12 @@
 # Publication checklist
 
-State on 30 December 2026, version 1.0.0. The repository is pushed to a private GitHub repository; nothing is published.
+State on 30 December 2026, version 1.0.0. The repository and the website are public.
 
 ## Blockers: each needs your decision or an action that has not been authorised
 
 - [x] Licences chosen and added: MIT for code, CC BY 4.0 for text, figures and data (`licensing/LICENSING.md`).
-- [ ] **Right to publish a rebuild** of the 2025 coursework study. Confirm that no course or university
-      rule forbids it.
+- [x] **Right to publish a rebuild** of the 2025 coursework study: confirmed by the author on 30 December
+      2026. This is the author's confirmation, not a check made from documents.
 - [x] Private push and hosted CI: green on Linux and Windows, Python 3.11 and 3.12,
       Edge and Firefox.
 - [ ] **Identifier-scan secret** (`STUDENT_ID_PATTERN`) in the repository settings, if you want CI to scan.
@@ -21,8 +21,10 @@ State on 30 December 2026, version 1.0.0. The repository is pushed to a private 
 
 ## Only after separate approval
 
-- [ ] Make the repository public; enable Pages (needs a Pages workflow or setting, not yet created).
-- [ ] Add the live link to the README, tag a release, update the profile.
+- [x] Repository public and Pages enabled, approved by the author on 30 December 2026.
+- [x] Live site checked: every file identical to the repository, all pages and experiments load.
+- [x] Live link in the README; `v1.0.0` tag and release, approved by the author.
+- [ ] Portfolio and profile entry.
 
 ## Done
 
