@@ -1,7 +1,7 @@
 # Corrective release report: 1.0.0rc3
 
 30 December 2026. Branch `corrective/1.0.0rc3`, from `main` at `f58971b` plus the licence commit `93c2403`.
-Nothing is merged, published or tagged. This report supersedes `FINAL_RELEASE_CANDIDATE_REPORT.md`, which
+The author approved merging it into `main` on 30 December 2026. Nothing is published or tagged. This report supersedes `FINAL_RELEASE_CANDIDATE_REPORT.md`, which
 describes 1.0.0rc2.
 
 ## Findings
@@ -107,5 +107,4 @@ addresses and private paths with no hit.
 ## Remaining publication conditions
 
 1. The author's right to publish a rebuild of the 2025 coursework study.
-2. The author's review of this branch, then approval to merge.
-3. Separate approval for making the repository public, enabling Pages or any release or tag.
+2. Separate approval for making the repository public, enabling Pages or any release or tag.
