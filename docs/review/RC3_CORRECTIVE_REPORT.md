@@ -72,7 +72,17 @@ No tolerance or existing assertion was loosened.
 
 ## Hosted CI
 
-Recorded after the branch is pushed.
+Commit `b324420`, run 52726260779: all six jobs passed.
+
+| Job | Result |
+|---|---|
+| Ubuntu and Windows, Python 3.11 and 3.12 | 259 passed, 1 skipped; 66 JavaScript tests; data verified; three validation scripts, sweep 300 of 300 |
+| Windows, Edge (Chromium 159) | 28 pages, 168 visits, 88 downloads, 200 % zoom, 0 problems |
+| Windows, Firefox 162 | 28 pages, 168 visits, 88 downloads, 0 problems |
+
+Python 3.11, Ubuntu and Firefox were run in CI only in this round. The identifier scan is skipped there, since no
+secret is stored on GitHub; it was run locally, and the CI log was searched for the identifier, personal
+addresses and private paths with no hit.
 
 ## Other changes
 
